@@ -26,16 +26,17 @@ Most rental sites give you a generic walk score, or a straight line on a map. pa
 
 - **Colour-coded listings.** Each home is marked walkable, grocery only, transit only or neither.
 - **Your walk time.** Switch between 10, 15 and 20 minutes and every pin is scored again.
+- **Your definition of walkable.** Grocery and transit count by default. In settings you can also require a pharmacy, library or hospital, or drop what you don't need.
 - **Filters.** Max rent, bedrooms, bathrooms and walkable only.
 - **Check any address.** Type one in or use your location to score it the same way as a listing.
 - **Import a Kijiji ad.** Paste a link to add it to your own map. It is saved only in your browser.
-- **Map layers.** Grocery stores, transit stops and the walk zones behind the scores.
+- **Map layers.** Show grocery stores, transit stops, pharmacies, libraries and hospitals.
 - **Fresh listings.** A GitHub Action updates the Kijiji catalog every 4 days.
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="public/images/screenshot-sidebar-filters.png" alt="Rent, bedroom and bathroom filters with map layers" /></td>
-    <td width="50%" valign="top"><img src="public/images/screenshot-sidebar-kijiji.png" alt="Kijiji listing list and link import" /></td>
+    <td width="50%" valign="top"><img src="public/images/screenshot-sidebar-filters.png" alt="Rent, bedroom and bathroom filters with listings and map layers" /></td>
+    <td width="50%" valign="top"><img src="public/images/screenshot-sidebar-settings.png" alt="Settings for what counts as walkable, map style and walk zones" /></td>
   </tr>
 </table>
 
@@ -55,11 +56,11 @@ flowchart LR
 ```
 
 1. **Walk zones.** OpenRouteService works out how far you can walk from each grocery store and major transit hub in 10, 15 and 20 minutes, along real pedestrian routes.
-2. **Scoring.** A home is near groceries if it is inside a store's zone. It is near transit if it is inside a hub's zone, or close enough to any OC Transpo stop after allowing for detours. It is **walkable** when both are true.
+2. **Scoring.** A home is near groceries if it is inside a store's zone. It is near transit if it is inside a hub's zone, or close enough to any OC Transpo stop after allowing for detours. It is **walkable** when both are true, unless you change what counts in settings.
 3. **Listings.** The Python pipeline scrapes Kijiji, removes dead ads, updates prices and stores 10-minute scores in Supabase.
 4. **Map.** The browser uses the same rules for other walk times, checked addresses and imported ads. If Supabase is down, the map loads a saved copy of the listings.
 
-The `~6 min` times on listing cards are estimates based on straight-line distance. The walkable label comes from the zones.
+The `~6 min` times on listing cards are estimates based on straight-line distance. The grocery and transit labels come from the zones and stops above. Pharmacies, libraries and hospitals have no zones, so they use the straight-line estimate.
 
 ## Tech stack
 
@@ -135,6 +136,7 @@ Run each one with `python -m padestrian <command>`.
 | `seed-db` | Load `data/listings.json` into Supabase |
 | **Map data** | |
 | `fetch-groceries` | Refresh grocery stores from OpenStreetMap |
+| `fetch-amenities` | Refresh hospitals, pharmacies and libraries from OpenStreetMap |
 | `build-essentials` | Export stops, stores and transit hubs |
 | `build-transit-hubs` | Export only the transit hubs |
 | `build-zones` | Build walk zones (`--minutes 15`, `--transit`) |
@@ -161,4 +163,4 @@ See [data/README.md](data/README.md) for where each dataset comes from and how t
 
 ## Credits
 
-Transit data from [OC Transpo](https://www.octranspo.com). Grocery data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Walk zones from [OpenRouteService](https://openrouteservice.org).
+Transit data from [OC Transpo](https://www.octranspo.com). Grocery, hospital, pharmacy and library data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Walk zones from [OpenRouteService](https://openrouteservice.org).

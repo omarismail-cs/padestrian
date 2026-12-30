@@ -535,16 +535,29 @@ _NUMBERED_ADDRESS_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Words that end or rule out a street name: "5 minutes walk to the best place".
+# The first group only counts right after the number, because of streets like Prince of Wales Drive.
+_NOT_STREET_RE = re.compile(
+    r"(?:^\d+\s+(?:days?|weeks?|months?|years?|walk|of|for)"
+    r"|\s(?:minutes?|mins?|hours?|km|met(?:er|re)s?|beds?|bedrooms?|bdrms?|baths?|bathrooms?|washrooms?"
+    r"|apartments?|apt|units?|parking|steps?|stops?|blocks?|near|from|at|in|on|to|with|and|or|is|are|away))\b.*",
+    re.IGNORECASE | re.DOTALL,
+)
+
 
 def _has_civic_number(address: str) -> bool:
     return bool(re.search(r"^\s*\d{1,5}\s+\S+", address))
 
 
 def _extract_numbered_address(text: str) -> str | None:
-    m = _NUMBERED_ADDRESS_RE.search(text)
-    if not m:
-        return None
-    return m.group(1).strip()
+    start = 0
+    while m := _NUMBERED_ADDRESS_RE.search(text, start):
+        street = _NUMBERED_ADDRESS_RE.match(_NOT_STREET_RE.sub("", m.group(1)))
+        if street:
+            return street.group(1).strip()
+        # Not an address: carry on after this number
+        start = m.start() + len(m.group(1).split()[0])
+    return None
 
 
 def _best_address_query(address: Any, title: Any, description: Any) -> str | None:

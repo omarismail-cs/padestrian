@@ -97,7 +97,7 @@ Open <http://localhost:3000>.
 
 You only need this to scrape and score your own listings.
 
-1. Copy `.env.example` to `.env` and fill in the Mapbox and Supabase keys. `ORS_API_KEY` is only for building new walk zones.
+1. Copy `.env.example` to `.env` and fill in the Mapbox and Supabase keys. The website reads listings with the public `SUPABASE_ANON_KEY`; only the pipeline needs the service role key. `ORS_API_KEY` is only for building new walk zones.
 2. Run [`001_listings.sql`](supabase/migrations/001_listings.sql) in the Supabase SQL editor.
 3. Install the package and copy the walk zones to where the pipeline reads them:
 

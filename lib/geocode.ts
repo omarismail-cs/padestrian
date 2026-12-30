@@ -12,23 +12,34 @@ type MapboxFeature = {
   relevance?: number
   place_name?: string
   text?: string
+  address?: string
   geometry?: { coordinates?: number[] }
 }
 
-const HOUSE_NUMBER_RE = /^(\d+)\s/
-
-function queryHouseNumber(query: string): string | null {
-  const m = HOUSE_NUMBER_RE.exec(query.trim())
-  return m ? m[1] : null
+/** The leading number or two; "204 1475 Carling Ave" has a unit and a house number. */
+function queryHouseNumbers(query: string): string[] {
+  const m = /^\s*(\d+)[a-z]?[\s-]+(?:(\d+)[a-z]?(?=[\s-]))?/i.exec(query)
+  return m ? [m[1], m[2]].filter(Boolean) : []
 }
 
-function acceptFeature(query: string, feat: MapboxFeature): boolean {
+/** Usually one number, but "123A" gives 123 and "123-125" gives both ends. */
+function featureHouseNumbers(feat: MapboxFeature): string[] {
+  const label =
+    feat.address || /^\s*(\d+[a-z]?(?:-\d+[a-z]?)?)\s/i.exec(feat.place_name ?? "")?.[1]
+  return String(label ?? "").match(/\d+/g) ?? []
+}
+
+function acceptFeature(query: string, feat: MapboxFeature, typing = false): boolean {
   const relevance = Number(feat.relevance ?? 0)
   if (relevance < 0.72) return false
-  const house = queryHouseNumber(query)
-  if (!house) return true
-  const label = feat.place_name || feat.text || ""
-  if (label.includes(house)) return true
+  const asked = queryHouseNumbers(query)
+  if (asked.length === 0) return true
+  const found = featureHouseNumbers(feat)
+  // While typing, "147 Carling" should still suggest 1475 Carling
+  if (found.length > 0) {
+    return found.some((f) => asked.some((n) => (typing ? f.startsWith(n) : f === n)))
+  }
+  // Mapbox sometimes omits the number but still has a strong match
   return relevance >= 0.85
 }
 
@@ -122,7 +133,7 @@ export async function suggestAddresses(
   const results: GeocodeResult[] = []
 
   for (const feat of features) {
-    if (!acceptFeature(trimmed, feat)) continue
+    if (!acceptFeature(trimmed, feat, true)) continue
     const hit = featureToResult(feat, trimmed)
     if (!hit || seen.has(hit.label)) continue
     seen.add(hit.label)

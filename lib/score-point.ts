@@ -346,7 +346,7 @@ export async function rescoreFeatureCollection(
     }
   })
 
-  return { type: "FeatureCollection", features }
+  return { ...fc, features }
 }
 
 export async function scorePoint(

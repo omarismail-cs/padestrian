@@ -27,12 +27,19 @@ def _in_bbox(lon: float, lat: float) -> bool:
     return min_lon <= lon <= max_lon and min_lat <= lat <= max_lat
 
 
-_HOUSE_NUMBER_RE = re.compile(r"^(\d+)\s")
+def _query_house_numbers(query: str) -> list[str]:
+    """The leading number or two; "204 1475 Carling Ave" has a unit and a house number."""
+    m = re.match(r"\s*(\d+)[a-z]?[\s-]+(?:(\d+)[a-z]?(?=[\s-]))?", query, re.IGNORECASE)
+    return [n for n in m.groups() if n] if m else []
 
 
-def _query_house_number(query: str) -> str | None:
-    m = _HOUSE_NUMBER_RE.match(query.strip())
-    return m.group(1) if m else None
+def _feature_house_numbers(feat: dict[str, Any]) -> list[str]:
+    """Usually one number, but "123A" gives 123 and "123-125" gives both ends."""
+    label = str(feat.get("address") or "")
+    if not label:
+        m = re.match(r"\s*(\d+[a-z]?(?:-\d+[a-z]?)?)\s", str(feat.get("place_name") or ""), re.IGNORECASE)
+        label = m.group(1) if m else ""
+    return re.findall(r"\d+", label)
 
 
 def _accept_feature(query: str, feat: dict[str, Any]) -> bool:
@@ -40,12 +47,12 @@ def _accept_feature(query: str, feat: dict[str, Any]) -> bool:
     relevance = float(feat.get("relevance") or 0)
     if relevance < 0.72:
         return False
-    house = _query_house_number(query)
-    if not house:
+    asked = _query_house_numbers(query)
+    if not asked:
         return True
-    label = feat.get("place_name") or feat.get("text") or ""
-    if house in label:
-        return True
+    found = _feature_house_numbers(feat)
+    if found:
+        return any(n in asked for n in found)
     # Mapbox sometimes omits the number but still has a strong match.
     return relevance >= 0.85
 

@@ -15,9 +15,13 @@ const MAX_PAGE_BYTES = 8 * 1024 * 1024
 const STREET_TOKEN_RE =
   /(?:street|st|avenue|ave|road|rd|drive|dr|lane|ln|crescent|cres|boulevard|blvd|way|place|pl|court|ct|terrace|terr|parkway|pkwy|circle|cir|gate|path|trail|trl)/i
 const NUMBERED_ADDRESS_RE = new RegExp(
-  `\\b(\\d{1,5}\\s+[A-Za-z0-9''.-]+(?:\\s+[A-Za-z0-9''.-]+){0,6}\\s+${STREET_TOKEN_RE.source})\\b`,
+  `\\b(\\d{1,5}\\s+[A-Za-z0-9'’.-]+(?:\\s+[A-Za-z0-9'’.-]+){0,6}\\s+${STREET_TOKEN_RE.source})\\b`,
   "i",
 )
+// Words that end or rule out a street name: "5 minutes walk to the best place".
+// The first group only counts right after the number, because of streets like Prince of Wales Drive.
+const NOT_STREET_RE =
+  /(?:^\d+\s+(?:days?|weeks?|months?|years?|walk|of|for)|\s(?:minutes?|mins?|hours?|km|met(?:er|re)s?|beds?|bedrooms?|bdrms?|baths?|bathrooms?|washrooms?|apartments?|apt|units?|parking|steps?|stops?|blocks?|near|from|at|in|on|to|with|and|or|is|are|away))\b.*/is
 
 export interface KijijiRawListing {
   url: string
@@ -377,8 +381,14 @@ function normalizeAddress(value: unknown): string | null {
 }
 
 function extractNumberedAddress(text: string): string | null {
-  const m = NUMBERED_ADDRESS_RE.exec(text)
-  return m ? m[1].trim() : null
+  let rest = text
+  for (let m = NUMBERED_ADDRESS_RE.exec(rest); m; m = NUMBERED_ADDRESS_RE.exec(rest)) {
+    const street = NUMBERED_ADDRESS_RE.exec(m[1].replace(NOT_STREET_RE, ""))
+    if (street) return street[1].trim()
+    // Not an address: carry on after this number
+    rest = rest.slice(m.index + m[1].split(/\s/)[0].length)
+  }
+  return null
 }
 
 function bestAddressQuery(address: unknown, title: unknown, description: unknown): string | null {

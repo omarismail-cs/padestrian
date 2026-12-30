@@ -164,5 +164,5 @@ export function mergeListingsWithPersonal(
   const features = [...catalog, ...saved]
   if (custom) features.push(custom)
 
-  return { type: "FeatureCollection", features }
+  return { ...base, features }
 }

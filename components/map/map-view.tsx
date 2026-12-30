@@ -94,6 +94,9 @@ interface MapViewProps {
   focusListing: MapFocusListing | null
   focusListingKey: number
   onLocateMe?: (lon: number, lat: number) => void
+  /** Bumped by Retry so everything that needs walk data loads it again */
+  scoreAttempt: number
+  onRetryScoring: () => void
 }
 
 /** Same as grocery POI popups — scalar offset works with Mapbox anchor-bottom */
@@ -112,6 +115,8 @@ export function MapView({
   focusListing,
   focusListingKey,
   onLocateMe,
+  scoreAttempt,
+  onRetryScoring,
 }: MapViewProps) {
   const mapRef = useRef<MapRef>(null)
   const mapInteractingRef = useRef(false)
@@ -120,11 +125,13 @@ export function MapView({
   const popupHoverRef = useRef(false)
 
   const [baseListings, setBaseListings] = useState<GeoJSON.FeatureCollection | null>(null)
+  const [scoredListings, setScoredListings] = useState<GeoJSON.FeatureCollection | null>(null)
   const [listings, setListings] = useState<GeoJSON.FeatureCollection | null>(null)
   const [groceries, setGroceries] = useState<GeoJSON.FeatureCollection | null>(null)
   const [stops,     setStops]     = useState<GeoJSON.FeatureCollection | null>(null)
   const [smokeData, setSmokeData] = useState<GeoJSON.FeatureCollection | null>(null)
   const [hasScores, setHasScores] = useState(false)
+  const [scoreError, setScoreError] = useState(false)
   const [groceryIconReady, setGroceryIconReady] = useState(false)
   const [houseIconReady, setHouseIconReady] = useState(false)
 
@@ -233,13 +240,15 @@ export function MapView({
   useEffect(() => {
     if (!layers.smoke) return
     let cancelled = false
-    void fetchWalkZoneLayers(filters.walkMinutes).then((data) => {
-      if (!cancelled) setSmokeData(data)
-    })
+    fetchWalkZoneLayers(filters.walkMinutes)
+      .then((data) => {
+        if (!cancelled) setSmokeData(data)
+      })
+      .catch(() => console.warn("Walk zones failed to load"))
     return () => {
       cancelled = true
     }
-  }, [layers.smoke, filters.walkMinutes])
+  }, [layers.smoke, filters.walkMinutes, scoreAttempt])
 
   // Lazy-load transit stops when that layer is turned on
   useEffect(() => {
@@ -253,27 +262,40 @@ export function MapView({
 
   useEffect(() => {
     if (!baseListings) return
+    // The API already serves 10-minute scores
+    if (filters.walkMinutes === 10) {
+      setScoredListings(baseListings)
+      setScoreError(false)
+      return
+    }
     let cancelled = false
-
-    void (async () => {
-      let fc = baseListings
-      if (filters.walkMinutes !== 10) {
-        fc = await rescoreFeatureCollection(baseListings, filters.walkMinutes)
-      }
-      if (cancelled) return
-      const merged = mergeListingsWithPersonal(fc, savedKijijiImports, customListing)
-      setListings(merged)
-      const anyScores = merged.features.some((f) => {
-        const p = f.properties
-        return p != null && ("near_grocery" in p || "near_transit" in p)
+    rescoreFeatureCollection(baseListings, filters.walkMinutes)
+      .then((fc) => {
+        if (cancelled) return
+        setScoredListings(fc)
+        setScoreError(false)
       })
-      if (anyScores) setHasScores(true)
-    })()
-
+      .catch(() => {
+        if (cancelled) return
+        // Leave the current pins in place and offer a retry
+        setScoredListings((prev) => prev ?? baseListings)
+        setScoreError(true)
+      })
     return () => {
       cancelled = true
     }
-  }, [baseListings, customListing, savedKijijiImports, filters.walkMinutes])
+  }, [baseListings, filters.walkMinutes, scoreAttempt])
+
+  useEffect(() => {
+    if (!scoredListings) return
+    const merged = mergeListingsWithPersonal(scoredListings, savedKijijiImports, customListing)
+    setListings(merged)
+    const anyScores = merged.features.some((f) => {
+      const p = f.properties
+      return p != null && ("near_grocery" in p || "near_transit" in p)
+    })
+    if (anyScores) setHasScores(true)
+  }, [scoredListings, customListing, savedKijijiImports])
 
   useEffect(() => {
     if (listings) onListingsChange?.(listings)
@@ -500,6 +522,21 @@ export function MapView({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
+      {scoreError && (
+        <div
+          role="alert"
+          className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-border bg-card/95 px-4 py-2.5 text-sm text-foreground shadow-lg"
+        >
+          <span>Couldn&apos;t load {filters.walkMinutes}-min walk data. Pins may be out of date.</span>
+          <button
+            type="button"
+            className="shrink-0 cursor-pointer font-medium underline underline-offset-2"
+            onClick={onRetryScoring}
+          >
+            Retry
+          </button>
+        </div>
+      )}
       <NavigationControl position="bottom-right" />
       {onLocateMe && (
         <GeolocateControl

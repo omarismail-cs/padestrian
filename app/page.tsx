@@ -76,6 +76,7 @@ export default function Page() {
   const [flyToCustomKey, setFlyToCustomKey] = useState(0)
   const [focusListing, setFocusListing] = useState<MapFocusListing | null>(null)
   const [focusListingKey, setFocusListingKey] = useState(0)
+  const [scoreAttempt, setScoreAttempt] = useState(0)
   const [selectedKijijiId, setSelectedKijijiId] = useState<string | null>(null)
 
   useEffect(() => {
@@ -118,7 +119,7 @@ export default function Page() {
     return () => {
       cancelled = true
     }
-  }, [filters.walkMinutes, customListing])
+  }, [filters.walkMinutes, customListing, scoreAttempt])
 
   useEffect(() => {
     if (!savedKijijiImports.length) return
@@ -154,7 +155,7 @@ export default function Page() {
     return () => {
       cancelled = true
     }
-  }, [filters.walkMinutes, savedKijijiImports])
+  }, [filters.walkMinutes, savedKijijiImports, scoreAttempt])
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark")
@@ -280,6 +281,8 @@ export default function Page() {
           focusListing={focusListing}
           focusListingKey={focusListingKey}
           onLocateMe={handleLocateMe}
+          scoreAttempt={scoreAttempt}
+          onRetryScoring={() => setScoreAttempt((n) => n + 1)}
         />
       )}
       <FilterPanel

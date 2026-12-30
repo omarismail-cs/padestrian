@@ -15,7 +15,7 @@ _DETOUR_FACTOR = 1.35
 
 def walk_threshold_meters(minutes: float) -> float:
     """Crow-flies distance that usually fits within `minutes` of walking."""
-    return minutes * _METERS_PER_MINUTE * _DETOUR_FACTOR
+    return minutes * _METERS_PER_MINUTE / _DETOUR_FACTOR
 
 
 def haversine_meters(lon1: float, lat1: float, lon2: float, lat2: float) -> float:

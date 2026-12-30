@@ -37,8 +37,13 @@ type PolyFeature = Feature<Polygon | MultiPolygon>
 
 type ZoneCacheEntry = { polys: PolyFeature[]; source: string }
 
-const groceryPolysCache = new Map<number, ZoneCacheEntry>()
-const transitPolysCache = new Map<number, ZoneCacheEntry>()
+interface ScoringData {
+  grocery: ZoneCacheEntry
+  transit: ZoneCacheEntry
+  stops: Array<[number, number]>
+}
+
+const scoringDataCache = new Map<number, Promise<ScoringData>>()
 let stopsCache: Array<[number, number]> | null = null
 
 export function minuteTag(minutes: number): string {
@@ -47,7 +52,7 @@ export function minuteTag(minutes: number): string {
 }
 
 function walkThresholdMeters(minutes: number): number {
-  return minutes * METERS_PER_MINUTE * DETOUR_FACTOR
+  return minutes * METERS_PER_MINUTE / DETOUR_FACTOR
 }
 
 function haversineMeters(lon1: number, lat1: number, lon2: number, lat2: number): number {
@@ -84,6 +89,7 @@ function resolveFetchUrl(url: string): string {
   return `${base}${url}`
 }
 
+/** Null only when the file does not exist; a failed download throws so it is never cached as "no data". */
 async function fetchGeoJson(url: string): Promise<FeatureCollection | null> {
   if (url.startsWith("/data/")) {
     const fromDisk = await readPublicGeoJson(url)
@@ -92,10 +98,12 @@ async function fetchGeoJson(url: string): Promise<FeatureCollection | null> {
 
   try {
     const resp = await fetch(resolveFetchUrl(url))
-    if (!resp.ok) return null
+    if (resp.status === 404) return null
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`)
     return (await resp.json()) as FeatureCollection
-  } catch {
-    return null
+  } catch (err) {
+    console.warn(`[score-point] Failed to load ${url}`, err)
+    throw new ScoringDataError("Could not load walk data. Check your connection and try again.")
   }
 }
 
@@ -177,6 +185,10 @@ async function loadStops(): Promise<Array<[number, number]>> {
       }
     }
   }
+  // Without stops, places near transit would be reported as not near transit
+  if (coords.length === 0) {
+    throw new ScoringDataError("Transit stop data is not available.")
+  }
   stopsCache = coords
   return coords
 }
@@ -239,35 +251,28 @@ function scorePointSync(
   }
 }
 
-async function ensureZoneCaches(minutes: number): Promise<{
-  grocery: ZoneCacheEntry
-  transit: ZoneCacheEntry
-  stops: Array<[number, number]>
-}> {
-  if (!groceryPolysCache.has(minutes)) {
-    groceryPolysCache.set(
-      minutes,
-      await resolveZonePolygons("grocery", minutes, "grocery_zone"),
-    )
-  }
-  if (!transitPolysCache.has(minutes)) {
-    transitPolysCache.set(
-      minutes,
-      await resolveZonePolygons("transit", minutes, "transit_zone"),
-    )
-  }
-
-  const grocery = groceryPolysCache.get(minutes)!
-  const transit = transitPolysCache.get(minutes)!
-
+async function loadScoringData(minutes: number): Promise<ScoringData> {
+  const [grocery, transit, stops] = await Promise.all([
+    resolveZonePolygons("grocery", minutes, "grocery_zone"),
+    resolveZonePolygons("transit", minutes, "transit_zone"),
+    loadStops(),
+  ])
   if (grocery.polys.length === 0) {
     throw new ScoringDataError(
       "Grocery walk zones are not available. Run the data pipeline (build-zones) and deploy zone GeoJSON to /data.",
     )
   }
-
-  const stops = await loadStops()
   return { grocery, transit, stops }
+}
+
+/** Callers share one load, so every pin updates or fails together. Failures are not kept. */
+function ensureZoneCaches(minutes: number): Promise<ScoringData> {
+  const cached = scoringDataCache.get(minutes)
+  if (cached) return cached
+  const loading = loadScoringData(minutes)
+  scoringDataCache.set(minutes, loading)
+  loading.catch(() => scoringDataCache.delete(minutes))
+  return loading
 }
 
 export async function preloadScoringData(minutes: number): Promise<void> {

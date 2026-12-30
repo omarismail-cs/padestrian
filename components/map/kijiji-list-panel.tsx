@@ -101,7 +101,7 @@ function KijijiListRow({
           </span>
           <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
             {rentLabel ? <span>{rentLabel}</span> : null}
-            {hint ? <span className="italic">{hint}</span> : null}
+            {hint ? <span>{hint}</span> : null}
           </span>
         </span>
       </button>
@@ -127,7 +127,7 @@ function SavedLinksList({
 
   return (
     <div className="mb-2 overflow-hidden rounded-lg border border-border/80 bg-secondary/30">
-      <div className="border-b border-border/60 px-3 py-2 text-[11px] text-muted-foreground">
+      <div className="border-b border-border/60 px-3 py-2 text-xs text-muted-foreground">
         Your saved links ({listItems.length})
       </div>
       <ul className="max-h-36 overflow-y-auto overscroll-contain py-1" aria-label="Saved Kijiji links">
@@ -193,7 +193,7 @@ export function KijijiListPanel({
               id="kijiji-list-sort"
               value={sort}
               onChange={(e) => setSort(e.target.value as KijijiListSort)}
-              className="w-full cursor-pointer bg-transparent text-[11px] text-muted-foreground outline-none"
+              className="w-full cursor-pointer bg-transparent text-xs text-muted-foreground outline-none"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -215,7 +215,7 @@ export function KijijiListPanel({
               />
             ))}
           </ul>
-          <div className="border-t border-border/60 px-3 py-2 text-[11px] text-muted-foreground">
+          <div className="border-t border-border/60 px-3 py-2 text-xs text-muted-foreground">
             {total} listing{total === 1 ? "" : "s"} · {walkable} walkable
           </div>
         </div>

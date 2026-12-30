@@ -35,7 +35,7 @@
       <img src="public/images/screenshot-sidebar-walktime.png" alt="padestrian header, address check, and walk-time slider" width="100%" />
     </td>
     <td width="33%" align="center" valign="top">
-      <img src="public/images/screenshot-sidebar-filters.png" alt="Max rent, bedrooms, legend, layers, and listing sources" width="100%" />
+      <img src="public/images/screenshot-sidebar-filters.png" alt="Max rent, bedrooms, bathrooms, and map layers" width="100%" />
     </td>
     <td width="34%" align="center" valign="top">
       <img src="public/images/screenshot-sidebar-kijiji.png" alt="Kijiji live listings and personal URL import" width="100%" />

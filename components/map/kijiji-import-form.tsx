@@ -110,13 +110,13 @@ export function KijijiImportForm({ onImported, disabled }: KijijiImportFormProps
         )}
         aria-label="Kijiji listing URLs to import"
       />
-      <p className="mt-1.5 text-[10px] text-muted-foreground">
+      <p className="mt-1.5 text-xs text-muted-foreground">
         Saved on this device only. Up to 3 URLs per import.
       </p>
       {message ? (
         <p
           className={cn(
-            "mt-1 text-[11px]",
+            "mt-1 text-xs",
             state === "error" ? "text-red-400" : "text-brand-muted dark:text-brand",
           )}
         >

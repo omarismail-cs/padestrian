@@ -24,26 +24,34 @@ function formatLastUpdated(iso: string): string {
   return `${days} day${days === 1 ? "" : "s"} ago`
 }
 
+const CAN_REFRESH = process.env.NODE_ENV !== "production"
+
 const LAYER_ICON_SLOT = "flex w-6 shrink-0 items-center justify-center"
 
 function WalkZonesIcon() {
   return (
-    <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden>
-      <path
-        d="M10 2.5 16.5 7.25 14 16.5 6 16.5 3.5 7.25Z"
-        fill="none"
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
+      <circle
+        cx="12"
+        cy="12"
+        r="10.8"
+        fill="#84cc16"
+        fillOpacity="0.22"
         stroke="#84cc16"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
+        strokeWidth="1.8"
+        strokeDasharray="3.4 2.25"
       />
-      <path
-        d="M10 6 13.5 9 12 14 8 14 6.5 9Z"
-        fill="none"
-        stroke="#8b5cf6"
-        strokeWidth="1.25"
-        strokeLinejoin="round"
-        opacity="0.9"
-      />
+      <g transform="translate(4.08 4.08) scale(0.66)" className="text-[#4d7c0f] dark:text-[#84cc16]">
+        <circle cx="13" cy="4" r="2.2" fill="currentColor" />
+        <path
+          d="M12.3 8.3 11 14l3.3 2.7.9 4.3M11 14l-1.2 3.6L7.2 21M12.3 8.3 8.7 10.2 7.8 13.3M12.3 8.3l2.3 3.2 3 .9"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </g>
     </svg>
   )
 }
@@ -469,9 +477,9 @@ export function FilterPanel({
 
         {/* Scrollable content */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="p-5 space-y-5 pb-4">
+          <div className="space-y-6 p-5">
             <div className="relative z-30" style={section(120)}>
-              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground dark:text-zinc-300 mb-3">
+              <div className="text-sm font-medium text-foreground mb-3">
                 Check an address
               </div>
               <AddressSearch
@@ -486,168 +494,170 @@ export function FilterPanel({
 
             {/* Filters section */}
             <div style={section(165)}>
-              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground dark:text-zinc-300 mb-4">
+              <div className="text-sm font-medium text-foreground mb-3">
                 Filters
               </div>
 
-              {/* Walkable toggle */}
-              <div className="flex items-center justify-between py-2">
-                <div className="flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-brand" />
-                  <span className="text-sm font-medium text-foreground">Walkable only</span>
-                </div>
-                <PedestrianToggle
-                  checked={filters.walkableOnly}
-                  onCheckedChange={(checked) =>
-                    onFiltersChange({ ...filters, walkableOnly: checked })
-                  }
-                  ariaLabel="Toggle walkable only"
-                />
-              </div>
-
-              {/* Walk time slider */}
-              <div className="py-4 space-y-3">
+              <div className="space-y-5">
+                {/* Walkable toggle */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground dark:text-zinc-300">Walk time</span>
-                  <span className="text-sm font-medium text-foreground tabular-nums">
-                    {filters.walkMinutes} min
-                  </span>
-                </div>
-                <Slider
-                  value={[filters.walkMinutes]}
-                  min={MIN_WALK_MINUTES}
-                  max={MAX_WALK_MINUTES}
-                  step={WALK_MINUTES_STEP}
-                  onValueChange={([value]) =>
-                    onFiltersChange({
-                      ...filters,
-                      walkMinutes: clampWalkMinutes(value),
-                    })
-                  }
-                  className="w-full"
-                />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>10 min</span>
-                  <span>15 min</span>
-                  <span>20 min</span>
-                </div>
-              </div>
-
-              {/* Max rent slider */}
-              <div className="py-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-muted-foreground dark:text-zinc-300">Max rent</span>
-                  {isEditingMaxRent ? (
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      value={maxRentInput}
-                      onChange={(e) => setMaxRentInput(e.target.value)}
-                      onBlur={applyMaxRentInput}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter") applyMaxRentInput()
-                        if (e.key === "Escape") {
-                          setIsEditingMaxRent(false)
-                          setMaxRentInput("")
-                        }
-                      }}
-                      autoFocus
-                      className="h-7 w-24 rounded-md border border-border bg-background px-2 text-right text-sm font-medium text-foreground tabular-nums outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
-                      aria-label="Max rent"
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsEditingMaxRent(true)
-                        setMaxRentInput(String(filters.maxRent))
-                      }}
-                      className="rounded px-1 py-0.5 text-sm font-medium text-foreground tabular-nums hover:bg-secondary"
-                      aria-label="Edit max rent"
-                    >
-                      {filters.maxRent >= MAX_RENT ? "Any" : `$${filters.maxRent.toLocaleString()}`}
-                    </button>
-                  )}
-                </div>
-                <div className="relative h-9 flex items-center">
-                  <div
-                    className="pointer-events-none absolute inset-x-0 flex h-7 items-end gap-px"
-                    aria-hidden
-                  >
-                    {rentHistogram.map((count, i) => (
-                      <div
-                        key={i}
-                        className="flex-1 rounded-t-[2px] bg-brand/50 dark:bg-brand/20"
-                        style={{
-                          height: `${(count / rentHistogramMax) * 100}%`,
-                          minHeight: count > 0 ? 2 : 0,
-                        }}
-                      />
-                    ))}
+                  <div className="flex items-center gap-2">
+                    <div className="w-2.5 h-2.5 rounded-full bg-brand" />
+                    <span className="text-sm font-medium text-foreground">Walkable only</span>
                   </div>
-                  <Slider
-                    value={[filters.maxRent]}
-                    min={MIN_RENT}
-                    max={MAX_RENT}
-                    step={RENT_STEP}
-                    onValueChange={([value]) =>
-                      onFiltersChange({ ...filters, maxRent: clampRent(value) })
+                  <PedestrianToggle
+                    checked={filters.walkableOnly}
+                    onCheckedChange={(checked) =>
+                      onFiltersChange({ ...filters, walkableOnly: checked })
                     }
-                    className="relative z-10 w-full"
+                    ariaLabel="Toggle walkable only"
                   />
                 </div>
-                <div className="flex justify-between text-xs text-muted-foreground">
-                  <span>$1,000</span>
-                  <span>$3,500+</span>
-                </div>
-              </div>
 
-              {/* Bedrooms */}
-              <div className="py-2 space-y-3">
-                <span className="text-sm text-muted-foreground dark:text-zinc-300">Bedrooms</span>
-                <div className="flex gap-1.5">
-                  {bedOptions.map((opt) => (
-                    <button
-                      key={opt.value}
-                      onClick={() => toggleBedOption(opt.value)}
-                      className={cn(
-                        "flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150",
-                        filters.beds.includes(opt.value)
-                          ? "bg-foreground text-background"
-                          : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
-                      )}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
+                {/* Walk time slider */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground dark:text-zinc-300">Walk time</span>
+                    <span className="text-sm font-medium text-foreground tabular-nums">
+                      {filters.walkMinutes} min
+                    </span>
+                  </div>
+                  <Slider
+                    value={[filters.walkMinutes]}
+                    min={MIN_WALK_MINUTES}
+                    max={MAX_WALK_MINUTES}
+                    step={WALK_MINUTES_STEP}
+                    onValueChange={([value]) =>
+                      onFiltersChange({
+                        ...filters,
+                        walkMinutes: clampWalkMinutes(value),
+                      })
+                    }
+                    className="w-full"
+                  />
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>10 min</span>
+                    <span>15 min</span>
+                    <span>20 min</span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Bathrooms */}
-              <div className="py-2 space-y-3">
-                <span className="text-sm text-muted-foreground dark:text-zinc-300">Bathrooms</span>
-                <div className="flex gap-1.5">
-                  {bathOptions.map((opt) => (
-                    <button
-                      key={opt.value}
-                      onClick={() => toggleBathOption(opt.value)}
-                      className={cn(
-                        "flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-150",
-                        filters.baths.includes(opt.value)
-                          ? "bg-foreground text-background"
-                          : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
-                      )}
+                {/* Max rent slider */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-muted-foreground dark:text-zinc-300">Max rent</span>
+                    {isEditingMaxRent ? (
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={maxRentInput}
+                        onChange={(e) => setMaxRentInput(e.target.value)}
+                        onBlur={applyMaxRentInput}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") applyMaxRentInput()
+                          if (e.key === "Escape") {
+                            setIsEditingMaxRent(false)
+                            setMaxRentInput("")
+                          }
+                        }}
+                        autoFocus
+                        className="h-7 w-24 rounded-md border border-border bg-background px-2 text-right text-sm font-medium text-foreground tabular-nums outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring"
+                        aria-label="Max rent"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsEditingMaxRent(true)
+                          setMaxRentInput(String(filters.maxRent))
+                        }}
+                        className="rounded px-1 py-0.5 text-sm font-medium text-foreground tabular-nums hover:bg-secondary"
+                        aria-label="Edit max rent"
+                      >
+                        {filters.maxRent >= MAX_RENT ? "Any" : `$${filters.maxRent.toLocaleString()}`}
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative flex h-10 items-end">
+                    <div
+                      className="pointer-events-none absolute inset-x-0 bottom-2 flex h-7 items-end gap-px"
+                      aria-hidden
                     >
-                      {opt.label}
-                    </button>
-                  ))}
+                      {rentHistogram.map((count, i) => (
+                        <div
+                          key={i}
+                          className="flex-1 rounded-t-[2px] bg-brand/50 dark:bg-brand/20"
+                          style={{
+                            height: `${(count / rentHistogramMax) * 100}%`,
+                            minHeight: count > 0 ? 2 : 0,
+                          }}
+                        />
+                      ))}
+                    </div>
+                    <Slider
+                      value={[filters.maxRent]}
+                      min={MIN_RENT}
+                      max={MAX_RENT}
+                      step={RENT_STEP}
+                      onValueChange={([value]) =>
+                        onFiltersChange({ ...filters, maxRent: clampRent(value) })
+                      }
+                      className="relative z-10 w-full"
+                    />
+                  </div>
+                  <div className="flex justify-between text-xs text-muted-foreground">
+                    <span>$1,000</span>
+                    <span>$3,500+</span>
+                  </div>
+                </div>
+
+                {/* Bedrooms */}
+                <div className="space-y-2">
+                  <span className="block text-sm text-muted-foreground dark:text-zinc-300">Bedrooms</span>
+                  <div className="flex gap-1.5">
+                    {bedOptions.map((opt) => (
+                      <button
+                        key={opt.value}
+                        onClick={() => toggleBedOption(opt.value)}
+                        className={cn(
+                          "flex-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
+                          filters.beds.includes(opt.value)
+                            ? "bg-foreground text-background"
+                            : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bathrooms */}
+                <div className="space-y-2">
+                  <span className="block text-sm text-muted-foreground dark:text-zinc-300">Bathrooms</span>
+                  <div className="flex gap-1.5">
+                    {bathOptions.map((opt) => (
+                      <button
+                        key={opt.value}
+                        onClick={() => toggleBathOption(opt.value)}
+                        className={cn(
+                          "flex-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
+                          filters.baths.includes(opt.value)
+                            ? "bg-foreground text-background"
+                            : "bg-secondary text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
+                        )}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Layers section */}
-            <div className="mt-2 pt-3 border-t border-border" style={section(260)}>
-              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground dark:text-zinc-300 mb-3">
+            <div className="border-t border-border pt-5" style={section(260)}>
+              <div className="text-sm font-medium text-foreground mb-3">
                 Layers
               </div>
               <div className="space-y-0.5">
@@ -656,11 +666,11 @@ export function FilterPanel({
                     <div className={LAYER_ICON_SLOT}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src="/images/grocery-icon.png"
+                        src="/images/grocery-badge.png"
                         alt=""
-                        width={18}
-                        height={18}
-                        className="h-[18px] w-[18px] object-contain"
+                        width={20}
+                        height={20}
+                        className="size-5"
                       />
                     </div>
                     <span className="text-sm text-muted-foreground dark:text-zinc-300">Grocery stores</span>
@@ -676,9 +686,13 @@ export function FilterPanel({
                 <label className="flex items-center justify-between py-1.5">
                   <div className="flex items-center gap-2 min-w-0">
                     <div className={LAYER_ICON_SLOT}>
-                      <div
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{ background: "#0ea5e9" }}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/images/transit-badge.png"
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="size-5"
                       />
                     </div>
                     <span className="text-sm text-muted-foreground dark:text-zinc-300">Transit stops</span>
@@ -706,16 +720,11 @@ export function FilterPanel({
                     ariaLabel="Toggle walk zones layer"
                   />
                 </label>
-                <div className="pt-2 mt-1 border-t border-border/70">
-                  <div className="text-[11px] uppercase tracking-wider text-muted-foreground dark:text-zinc-400 mb-1.5">
-                    Listing sources
-                  </div>
-                </div>
                 <div>
                   <label className="flex items-center justify-between py-1.5">
                     <div className="flex min-w-0 items-center gap-1">
                       <span className="text-sm text-muted-foreground dark:text-zinc-300">
-                        Kijiji/live listings
+                        Kijiji listings
                       </span>
                       <button
                         type="button"
@@ -740,9 +749,9 @@ export function FilterPanel({
                         )}
                       </button>
 
-                      {/* Refresh button group */}
+                      {/* Refresh button group: the route only runs locally */}
                       <div
-                        className="relative flex items-center"
+                        className={cn("relative flex items-center", !CAN_REFRESH && "hidden")}
                         ref={modeMenuRef}
                       >
                         {/* Main refresh icon */}
@@ -878,7 +887,7 @@ export function FilterPanel({
                   )}
 
                   {kijijiListOpen ? (
-                    <div className="ml-7">
+                    <div>
                       <KijijiListPanel
                         items={kijijiListItems}
                         savedItems={savedKijijiImports}
@@ -894,8 +903,8 @@ export function FilterPanel({
             </div>
 
             {/* Map style */}
-            <div className="pt-3 border-t border-border" style={section(280)}>
-              <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground dark:text-zinc-300 mb-3">
+            <div className="border-t border-border pt-5" style={section(280)}>
+              <div className="text-sm font-medium text-foreground mb-3">
                 Map style
               </div>
               <div

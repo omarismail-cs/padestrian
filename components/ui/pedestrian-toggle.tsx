@@ -68,27 +68,20 @@ function PedestrianToggle({
       onClick={() => onCheckedChange(!checked)}
       className={cn(
         'relative inline-flex h-7 w-12 cursor-pointer items-center justify-center rounded-full border',
-        'transition-[background-color,border-color,box-shadow,scale] duration-[420ms] active:scale-95',
+        'transition-[background-color,border-color,scale] duration-[420ms] active:scale-95',
         EASE,
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
         checked
-          ? 'border-brand/60 bg-brand/15 shadow-[0_0_14px_color-mix(in_srgb,var(--brand)_35%,transparent)]'
-          : 'border-[#d88758]/45 bg-[#d88758]/10 shadow-[0_0_14px_transparent]',
+          ? 'border-brand-muted/50 bg-brand/25 dark:border-brand/50 dark:bg-brand/15'
+          : 'border-[#d88758]/45 bg-[#d88758]/10',
         className,
       )}
     >
-      <span
-        className={cn(
-          'absolute inset-0 rounded-full shadow-[inset_0_0_10px_color-mix(in_srgb,var(--brand)_45%,transparent)] transition-opacity duration-[420ms] motion-reduce:transition-none',
-          EASE,
-          checked ? 'opacity-100' : 'opacity-0',
-        )}
-      />
       {/* Both icons stay mounted so they crossfade instead of swapping */}
       <span className="relative z-10 h-5 w-5 flex-shrink-0">
         <span
           className={cn(
-            'absolute inset-0 flex items-center justify-center text-brand transition-[opacity,scale,rotate] duration-[420ms] motion-reduce:transition-none',
+            'absolute inset-0 flex items-center justify-center text-brand-muted dark:text-brand transition-[opacity,scale,rotate] duration-[420ms] motion-reduce:transition-none',
             EASE,
             checked ? 'scale-100 rotate-0 opacity-100' : 'scale-50 -rotate-12 opacity-0',
           )}

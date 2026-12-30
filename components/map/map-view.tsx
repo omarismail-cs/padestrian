@@ -17,6 +17,7 @@ import {
   passesListingFilters,
 } from "@/lib/listing-filters"
 import type { Basemap } from "@/lib/basemap"
+import { annotateNearestPois } from "@/lib/nearest-poi"
 import {
   fetchWalkZoneLayers,
   rescoreFeatureCollection,
@@ -44,7 +45,10 @@ const LAYER_TRANSIT_COLOR = "#0ea5e9"  // sky   — transit stop pins
 const LAYER_SMOKE_TRANSIT = "#8b5cf6"  // violet — transit walk zone fill
 const LAYER_SMOKE_GROCERY = "#84cc16"  // lime   — grocery walk zone fill
 
-// Pre-tinted house PNGs (same approach as teal grocery-icon.png)
+/** Below this zoom, stops are too dense for badges */
+const STOP_BADGE_ZOOM = 14.5
+
+// Pre-tinted house PNGs (homes are diamonds; stores and stops are round badges)
 const HOUSE_ICONS = [
   { id: "house-walkable", url: "/images/house-walkable.png" },
   { id: "house-grocery", url: "/images/house-grocery.png?v=amber" },
@@ -133,6 +137,7 @@ export function MapView({
   const [hasScores, setHasScores] = useState(false)
   const [scoreError, setScoreError] = useState(false)
   const [groceryIconReady, setGroceryIconReady] = useState(false)
+  const [transitIconReady, setTransitIconReady] = useState(false)
   const [houseIconReady, setHouseIconReady] = useState(false)
 
   const loadMapIcons = useCallback(() => {
@@ -142,11 +147,11 @@ export function MapView({
     const loadIcon = (
       id: string,
       url: string,
-      onReady: () => void,
+      onReady: (loaded: boolean) => void,
       pixelRatio = 2,
     ) => {
       if (map.hasImage(id)) {
-        onReady()
+        onReady(true)
         return
       }
       map.loadImage(url, (err, image) => {
@@ -155,11 +160,12 @@ export function MapView({
         } else if (!map.hasImage(id)) {
           map.addImage(id, image, { pixelRatio })
         }
-        onReady()
+        onReady(!err && Boolean(image))
       })
     }
 
-    loadIcon("grocery-icon", "/images/grocery-icon.png", () => setGroceryIconReady(true))
+    loadIcon("grocery-badge", "/images/grocery-badge.png", setGroceryIconReady, 4)
+    loadIcon("transit-badge", "/images/transit-badge.png", setTransitIconReady, 4)
 
     let houseLoaded = 0
     const onHouseIconReady = () => {
@@ -178,6 +184,7 @@ export function MapView({
 
     const syncIcons = () => {
       setGroceryIconReady(false)
+      setTransitIconReady(false)
       setHouseIconReady(false)
       loadMapIcons()
     }
@@ -185,7 +192,7 @@ export function MapView({
     map.on("style.load", syncIcons)
     // Catch style.load if it finished before this effect ran
     map.once("idle", () => {
-      if (!map.hasImage("grocery-icon")) syncIcons()
+      if (!map.hasImage("grocery-badge")) syncIcons()
     })
 
     return () => {
@@ -288,13 +295,21 @@ export function MapView({
 
   useEffect(() => {
     if (!scoredListings) return
+    let cancelled = false
     const merged = mergeListingsWithPersonal(scoredListings, savedKijijiImports, customListing)
     setListings(merged)
+    // Show pins right away; nearest store/stop details follow once that data loads
+    void annotateNearestPois(merged).then((annotated) => {
+      if (!cancelled) setListings(annotated)
+    })
     const anyScores = merged.features.some((f) => {
       const p = f.properties
       return p != null && ("near_grocery" in p || "near_transit" in p)
     })
     if (anyScores) setHasScores(true)
+    return () => {
+      cancelled = true
+    }
   }, [scoredListings, customListing, savedKijijiImports])
 
   useEffect(() => {
@@ -456,8 +471,10 @@ export function MapView({
     const p = info.properties
 
     if (isListingFeature(p)) {
+      // The popup may have opened before scores or walk times were ready
+      const current = listings?.features.find((f) => String(f.properties?.id) === String(p.id))
       return (
-        <ListingPopupCard properties={p} showBadge={hasScores || isCustomListing(p.source)} />
+        <ListingPopupCard properties={{ ...p, ...current?.properties }} showBadge={hasScores || isCustomListing(p.source)} />
       )
     }
 
@@ -498,6 +515,10 @@ export function MapView({
     return <p className="text-foreground text-sm">No details</p>
   }
 
+  const showGroceries = Boolean(groceries && layers.groceries && groceryIconReady)
+  // Keep stops under the grocery badges, whichever layer was turned on first
+  const stopsBeforeId = showGroceries ? "groceries-symbol" : undefined
+
   return (
     <Map
       ref={mapRef}
@@ -512,6 +533,7 @@ export function MapView({
         "listings-symbol",
         "groceries-symbol",
         "stops-circle",
+        "stops-symbol",
         "smoke-centers",
         "smoke-zones-fill",
       ]}
@@ -571,14 +593,14 @@ export function MapView({
       )}
 
       {/* ── Groceries (custom store icon) ─────────────────────────── */}
-      {groceries && layers.groceries && groceryIconReady && (
+      {groceries && showGroceries && (
         <Source id="groceries" type="geojson" data={groceries}>
           <Layer
             id="groceries-symbol"
             type="symbol"
+            slot="top"
             layout={{
-              "icon-image": "grocery-icon",
-              "icon-anchor": "bottom",
+              "icon-image": "grocery-badge",
               "icon-size": [
                 "interpolate", ["linear"], ["zoom"],
                 10, 0.55,
@@ -592,13 +614,16 @@ export function MapView({
         </Source>
       )}
 
-      {/* ── Transit stops — individual dots, visible only when zoomed in ── */}
+      {/* ── Transit stops — dots, then badges once there is room for them ── */}
       {stops && layers.transit && (
         <Source id="stops" type="geojson" data={stops}>
           <Layer
             id="stops-circle"
             type="circle"
+            slot="top"
+            beforeId={stopsBeforeId}
             minzoom={11}
+            maxzoom={transitIconReady ? STOP_BADGE_ZOOM : 24}
             paint={{
               "circle-radius": [
                 "interpolate", ["linear"], ["zoom"],
@@ -608,9 +633,28 @@ export function MapView({
               ],
               "circle-color": LAYER_TRANSIT_COLOR,
               "circle-stroke-width": 0,
-              "circle-opacity": 1,
+              "circle-emissive-strength": 1,
             }}
           />
+          {transitIconReady && (
+            <Layer
+              id="stops-symbol"
+              type="symbol"
+              slot="top"
+              beforeId={stopsBeforeId}
+              minzoom={STOP_BADGE_ZOOM}
+              layout={{
+                "icon-image": "transit-badge",
+                "icon-size": [
+                  "interpolate", ["linear"], ["zoom"],
+                  STOP_BADGE_ZOOM, 0.55,
+                  18, 0.9,
+                ],
+                "icon-allow-overlap": true,
+                "icon-ignore-placement": true,
+              }}
+            />
+          )}
         </Source>
       )}
 
@@ -620,6 +664,7 @@ export function MapView({
           <Layer
             id="smoke-zones-fill"
             type="fill"
+            slot="middle"
             filter={["in", ["get", "role"], ["literal", ["transit_zone", "grocery_zone"]]]}
             paint={{
               "fill-color": [
@@ -628,12 +673,14 @@ export function MapView({
                 "grocery_zone", LAYER_SMOKE_GROCERY,
                 "#94a3b8",
               ],
-              "fill-opacity": 0.15,
+              "fill-opacity": 0.12,
+              "fill-emissive-strength": 1,
             }}
           />
           <Layer
             id="smoke-zones-outline"
             type="line"
+            slot="middle"
             filter={["in", ["get", "role"], ["literal", ["transit_zone", "grocery_zone"]]]}
             paint={{
               "line-width": 1.5,
@@ -642,11 +689,13 @@ export function MapView({
                 LAYER_SMOKE_GROCERY,
               ],
               "line-opacity": 0.6,
+              "line-emissive-strength": 1,
             }}
           />
           <Layer
             id="smoke-centers"
             type="circle"
+            slot="middle"
             filter={["==", ["get", "role"], "center"]}
             paint={{
               "circle-radius": 5,
@@ -656,6 +705,7 @@ export function MapView({
               ],
               "circle-stroke-width": 2,
               "circle-stroke-color": "rgba(0,0,0,0.2)",
+              "circle-emissive-strength": 1,
             }}
           />
         </Source>

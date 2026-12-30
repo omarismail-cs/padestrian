@@ -77,11 +77,11 @@ Scraped with `python -m padestrian scrape-listings`; snapshot in `listings.kijij
 - **New scrapes:** `normalize_listing` parses baths from attribute text, title, description, and URL slug.
 - **Existing JSON** (title + URL only): `python -m padestrian backfill-bathrooms --fetch` reads each ad’s `vip-attributes-section` over HTTP (e.g. `1 Bathrooms`), then `validate-listings` and `filter-listings`.
 
-**In-app refresh:** The sidebar has a refresh button next to "Kijiji/live listings" with two modes — *Prune* (remove dead ads + rescore) and *Prune + scrape* (also fetch new ads). Calls `/api/refresh-kijiji` which streams step-by-step progress while chaining the Python CLI commands. Requires a local Python environment.
+**In-app refresh:** The sidebar has a refresh button next to "Kijiji listings" with two modes — *Prune* (remove dead ads + rescore) and *Prune + scrape* (also fetch new ads). Calls `/api/refresh-kijiji` which streams step-by-step progress while chaining the Python CLI commands. Requires a local Python environment.
 
 ### Personal Kijiji import (saved on your device)
 
-Paste specific Kijiji listing URLs in the sidebar under **Kijiji/live listings** (expand the list). Imports are **not** added to the public Supabase catalog — they are stored in your browser (`localStorage`), same idea as the custom address pin.
+Paste specific Kijiji listing URLs in the sidebar under **Kijiji listings** (expand the list). Imports are **not** added to the public Supabase catalog — they are stored in your browser (`localStorage`), same idea as the custom address pin.
 
 | Path | Role |
 |------|------|

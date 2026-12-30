@@ -1,6 +1,7 @@
-import { ExternalLink } from "lucide-react"
+import { Apple, Bus, ExternalLink, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { isCustomListing } from "@/lib/custom-listing"
+import { estimateWalkMinutes } from "@/lib/nearest-poi"
 
 type WalkabilityBadge = "walkable" | "grocery" | "transit" | "neither"
 
@@ -20,6 +21,34 @@ function walkabilityBadge(props: Record<string, unknown>): WalkabilityBadge {
   if (props.near_grocery) return "grocery"
   if (props.near_transit) return "transit"
   return "neither"
+}
+
+interface WalkLine {
+  icon: LucideIcon
+  label: string
+  minutes: number
+  name: string
+  near: boolean
+}
+
+/** "~6 min · Loblaws" rows for the nearest grocery store and transit stop. */
+function walkLines(props: Record<string, unknown>): WalkLine[] {
+  const budget = Number(props.walk_minutes) || 10
+  const lines: WalkLine[] = []
+  const add = (icon: LucideIcon, label: string, meters: unknown, name: unknown, near: unknown) => {
+    const m = Number(meters)
+    if (meters == null || !Number.isFinite(m) || !name) return
+    lines.push({
+      icon,
+      label,
+      minutes: estimateWalkMinutes(m, Boolean(near), budget),
+      name: String(name),
+      near: Boolean(near),
+    })
+  }
+  add(Apple, "Nearest grocery", props.nearest_grocery_m, props.nearest_grocery_name, props.near_grocery)
+  add(Bus, "Nearest transit stop", props.nearest_transit_m, props.nearest_transit_name, props.near_transit)
+  return lines
 }
 
 function stripNeighborhood(address: string, neighborhood?: string | null): string {
@@ -91,6 +120,7 @@ export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProp
   const beds = formatBedrooms(properties.bedrooms)
   const baths = formatBathrooms(properties.bathrooms)
   const badge = walkabilityBadge(properties)
+  const walks = showBadge ? walkLines(properties) : []
 
   const rawAddress = String(properties.address || properties.title || "").trim()
   const { street, cityLine } = splitAddressLines(
@@ -106,18 +136,37 @@ export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProp
       {showBadge ? (
         <span
           className={cn(
-            "mb-4 inline-block rounded-md px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em]",
+            "mb-3 inline-block rounded-md px-2 py-1 text-xs font-medium",
             BADGE_CLASS[badge],
           )}
         >
           {badge === "walkable"
-            ? "WALKABLE"
+            ? "Walkable"
             : badge === "grocery"
-              ? "GROCERY ONLY"
+              ? "Grocery only"
               : badge === "transit"
-                ? "TRANSIT ONLY"
-                : "NOT WALKABLE"}
+                ? "Transit only"
+                : "Not walkable"}
         </span>
+      ) : null}
+
+      {walks.length > 0 ? (
+        <ul className="mb-4 space-y-1.5" aria-label="Estimated walk times">
+          {walks.map(({ icon: Icon, label, minutes, name, near }, i) => (
+            <li
+              key={i}
+              className={cn(
+                "flex items-center gap-2 text-xs",
+                near ? "text-foreground" : "text-muted-foreground/70",
+              )}
+            >
+              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="sr-only">{label}:</span>
+              <span className="shrink-0 font-medium tabular-nums">~{minutes} min</span>
+              <span className="min-w-0 truncate text-muted-foreground">· {name}</span>
+            </li>
+          ))}
+        </ul>
       ) : null}
 
       {showRent ? (
@@ -147,13 +196,13 @@ export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProp
       {(street || cityLine) && (
         <>
           {showRent || showContact ? (
-            <hr className="my-5 border-0 border-t border-border" />
+            <hr className="my-4 border-0 border-t border-border" />
           ) : showBadge ? (
             <hr className="my-4 border-0 border-t border-border" />
           ) : null}
           <div
             className={cn(
-              "space-y-1.5 text-sm leading-relaxed text-muted-foreground",
+              "space-y-0.5 text-sm text-muted-foreground",
               listingUrl ? "" : "pb-0.5",
             )}
           >
@@ -168,7 +217,7 @@ export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProp
           href={listingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="listing-popup-cta mt-5"
+          className="listing-popup-cta mt-4"
         >
           View listing
           <ExternalLink width={12} height={12} aria-hidden />

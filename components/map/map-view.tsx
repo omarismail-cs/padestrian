@@ -56,13 +56,13 @@ const LAYER_SMOKE_GROCERY = "#84cc16"  // lime   — grocery walk zone fill
 /** Below this zoom, stops are too dense for badges */
 const STOP_BADGE_ZOOM = 14.5
 
-// Pre-tinted house PNGs (homes are diamonds; stores and stops are round badges)
+// Pre-tinted house PNGs (homes are house shapes; stores and stops are round badges)
 const HOUSE_ICONS = [
-  { id: "house-walkable", url: "/images/house-walkable.png" },
-  { id: "house-grocery", url: "/images/house-grocery.png?v=amber" },
-  { id: "house-transit", url: "/images/house-transit.png" },
-  { id: "house-neither", url: "/images/house-neither.png" },
-  { id: "house-default", url: "/images/house-default.png" },
+  { id: "house-walkable", url: "/images/home-walkable.png" },
+  { id: "house-grocery", url: "/images/home-grocery.png" },
+  { id: "house-transit", url: "/images/home-transit.png" },
+  { id: "house-neither", url: "/images/home-neither.png" },
+  { id: "house-default", url: "/images/home-default.png" },
 ] as const
 
 interface Filters {
@@ -84,6 +84,7 @@ interface PopupInfo {
   latitude: number
   properties: Record<string, unknown>
   layerId: string
+  zoom: number
 }
 
 export interface MapFocusListing {
@@ -113,6 +114,18 @@ interface MapViewProps {
 
 /** Same as grocery POI popups — scalar offset works with Mapbox anchor-bottom */
 const POI_POPUP_OFFSET = 12
+
+/** Zoom → house icon scale */
+const HOUSE_SIZE_STOPS = [10, 0.6, 14, 0.9, 18, 1.2] as const
+const HOUSE_ICON_PX = 28
+const FOCUS_ZOOM = 15
+
+/** Puts the card on the roof. It has to touch the house, or moving the mouse to the card closes it. */
+function listingPopupOffset(zoom: number): number {
+  const [z0, s0, , , z1, s1] = HOUSE_SIZE_STOPS // evenly spaced, so one line is enough
+  const t = Math.min(1, Math.max(0, (zoom - z0) / (z1 - z0)))
+  return HOUSE_ICON_PX * (s0 + t * (s1 - s0)) - 3
+}
 
 export function MapView({
   filters,
@@ -193,7 +206,7 @@ export function MapView({
       if (houseLoaded >= HOUSE_ICONS.length) setHouseIconReady(true)
     }
     for (const { id, url } of HOUSE_ICONS) {
-      loadIcon(id, url, onHouseIconReady)
+      loadIcon(id, url, onHouseIconReady, 4)
     }
   }, [])
 
@@ -368,7 +381,7 @@ export function MapView({
     if (!map) return
     map.flyTo({
       center: [focusListing.lon, focusListing.lat],
-      zoom: 15,
+      zoom: FOCUS_ZOOM,
       duration: 1200,
     })
     setPopupInfo({
@@ -376,6 +389,7 @@ export function MapView({
       latitude: focusListing.lat,
       properties: focusListing.properties,
       layerId: "listings-symbol",
+      zoom: FOCUS_ZOOM,
     })
   }, [focusListing, focusListingKey])
 
@@ -387,7 +401,7 @@ export function MapView({
     if (!map) return
     map.flyTo({
       center: [coords[0], coords[1]],
-      zoom: 15,
+      zoom: FOCUS_ZOOM,
       duration: 1200,
     })
     const p = customListing.properties ?? {}
@@ -396,6 +410,7 @@ export function MapView({
       latitude: coords[1],
       properties: p,
       layerId: "listings-symbol",
+      zoom: FOCUS_ZOOM,
     })
   }, [customListing, flyToCustomKey])
 
@@ -505,6 +520,7 @@ export function MapView({
       latitude,
       properties: feature.properties || {},
       layerId: feature.layer?.id || "",
+      zoom: event.target.getZoom(),
     })
   }, [tryDismissPopup])
 
@@ -645,9 +661,7 @@ export function MapView({
               "icon-anchor": "bottom",
               "icon-size": [
                 "interpolate", ["linear"], ["zoom"],
-                10, 0.55,
-                14, 0.85,
-                18, 1.1,
+                ...HOUSE_SIZE_STOPS,
               ],
               "icon-allow-overlap": true,
               "icon-ignore-placement": true,
@@ -810,7 +824,7 @@ export function MapView({
           onClose={() => setPopupInfo(null)}
           closeButton={false}
           closeOnClick={false}
-          offset={POI_POPUP_OFFSET}
+          offset={isListingPopup(popupInfo) ? listingPopupOffset(popupInfo.zoom) : POI_POPUP_OFFSET}
           className={
             isListingFeature(popupInfo.properties)
               ? "padestrian-listing-popup"

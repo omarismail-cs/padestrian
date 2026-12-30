@@ -465,11 +465,6 @@ export function FilterPanel({
               <span className="text-sm text-brand-muted dark:text-brand font-medium">{stats.walkable} walkable</span>
             </div>
           </div>
-          {listingsUpdatedAt && (
-            <span className="mt-2 inline-flex items-center rounded-full border border-border/60 bg-background/60 px-2.5 py-0.5 text-[11px] text-muted-foreground dark:text-zinc-400">
-              Last updated: {formatLastUpdated(listingsUpdatedAt)}
-            </span>
-          )}
         </div>
 
         {/* Scrollable content */}
@@ -874,7 +869,9 @@ export function FilterPanel({
         <div className="shrink-0 border-t border-border bg-secondary/30 px-5 py-3" style={section(300)}>
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs text-muted-foreground dark:text-zinc-400">
-              Find your car-free apartment
+              {listingsUpdatedAt
+                ? `Updated ${formatLastUpdated(listingsUpdatedAt)}`
+                : "Find your car-free apartment"}
             </p>
             <a
               href="https://github.com/omarismail-cs/Padestrian"

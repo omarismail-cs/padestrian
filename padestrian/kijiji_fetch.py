@@ -79,13 +79,17 @@ def _first_float(obj: dict[str, Any], *keys: str) -> float | None:
 def _attributes_map(listing: dict[str, Any]) -> dict[str, str]:
     out: dict[str, str] = {}
     attrs = listing.get("attributes")
+    if isinstance(attrs, dict):
+        attrs = attrs.get("all")
     if not isinstance(attrs, list):
         return out
     for item in attrs:
         if not isinstance(item, dict):
             continue
         label = _clean_text(item.get("label") or item.get("name") or item.get("key"))
-        value = _clean_text(item.get("value") or item.get("text"))
+        values = item.get("values")
+        first = values[0] if isinstance(values, list) and values else None
+        value = _clean_text(first or item.get("value") or item.get("text"))
         if label and value:
             out[label.lower()] = value
     return out
@@ -114,8 +118,9 @@ def _listing_from_apollo(apollo: dict[str, Any]) -> dict[str, Any] | None:
             attrs.get("bedrooms")
             or _first_text(listing, "bedrooms", "numberOfBedrooms", "bedroomsText")
         )
+        baths = attrs.get("bathrooms")
         bathrooms_text = (
-            attrs.get("bathrooms")
+            (f"{baths} bathrooms" if baths and baths[-1].isdigit() else baths)
             or _first_text(listing, "bathrooms", "numberOfBathrooms", "bathroomsText")
         )
 

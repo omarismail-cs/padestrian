@@ -309,7 +309,9 @@ def _pick_bed_bath_from_attribute_lines(
     for text in lines:
         low = text.lower()
         if bedrooms_text is None and (
-            "bedroom" in low or re.search(r"\bbr\b", low)
+            "bedroom" in low
+            or re.search(r"\bbr\b", low)
+            or low in ("bachelor/studio", "bachelor", "studio")
         ):
             bedrooms_text = text
         if bathrooms_text is None and (
@@ -426,23 +428,40 @@ def _parse_price(value: Any) -> int | None:
         return None
 
 
-def _parse_bedrooms(value: Any, *, title: Any, description: Any) -> int | None:
-    base = " ".join(filter(None, [_clean_text(value), _clean_text(title), _clean_text(description)]))
-    low = base.lower()
-    if "studio" in low or "bachelor" in low:
+_STUDIO_RE = re.compile(r"\b(?:studio|bachelor)s?\b")
+_BEDS_RE = re.compile(r"(?<![\d.,])(\d{1,2})[\s-]*(?:bedrooms?|beds?|bdrms?|bds?|brs?)\b")
+
+
+def _bed_count(digits: str) -> int | None:
+    beds = int(digits)
+    return beds if beds <= 10 else None
+
+
+def _parse_bedroom_field(value: Any) -> int | None:
+    """Parse Kijiji's own bedroom attribute, e.g. "2", "2 Bedrooms" or "Bachelor/Studio"."""
+    low = (_clean_text(value) or "").lower()
+    if _STUDIO_RE.search(low):
         return 0
-    m = re.search(r"(\d+)\s*(?:bed|bedroom|br)\b", low)
-    if not m:
-        m = re.search(r"\b(\d+)\s*(?:bd)\b", low)
-    if not m:
-        return None
-    try:
-        beds = int(m.group(1))
-    except ValueError:
-        return None
-    if beds < 0 or beds > 10:
-        return None
-    return beds
+    m = re.match(r"(\d{1,2})(?!\d)", low) or _BEDS_RE.search(low)
+    return _bed_count(m.group(1)) if m else None
+
+
+def _parse_bedrooms(value: Any, *, title: Any, description: Any) -> int | None:
+    """Most reliable source wins: attribute, then title, then description."""
+    beds = _parse_bedroom_field(value)
+    if beds is not None:
+        return beds
+
+    for source in (title, description):
+        low = (_clean_text(source) or "").lower()
+        # A count beats "studio", which also turns up in "yoga studio" or
+        # "studio, one and two bedroom layouts".
+        m = _BEDS_RE.search(low)
+        if m and (beds := _bed_count(m.group(1))) is not None:
+            return beds
+        if _STUDIO_RE.search(low):
+            return 0
+    return None
 
 
 _WORD_BATHS = {

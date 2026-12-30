@@ -124,13 +124,17 @@ function firstFloat(obj: Record<string, unknown>, ...keys: string[]): number | n
 
 function attributesMap(listing: Record<string, unknown>): Record<string, string> {
   const out: Record<string, string> = {}
-  const attrs = listing.attributes
+  let attrs = listing.attributes
+  if (attrs && typeof attrs === "object" && !Array.isArray(attrs)) {
+    attrs = (attrs as Record<string, unknown>).all
+  }
   if (!Array.isArray(attrs)) return out
   for (const item of attrs) {
     if (!item || typeof item !== "object") continue
     const row = item as Record<string, unknown>
     const label = cleanText(row.label ?? row.name ?? row.key)
-    const value = cleanText(row.value ?? row.text)
+    const first = Array.isArray(row.values) ? row.values[0] : null
+    const value = cleanText(first ?? row.value ?? row.text)
     if (label && value) out[label.toLowerCase()] = value
   }
   return out
@@ -171,7 +175,8 @@ function listingFromApollo(apollo: Record<string, unknown>): Partial<KijijiRawLi
       bedrooms_text:
         attrs.bedrooms ?? firstText(listing, "bedrooms", "numberOfBedrooms", "bedroomsText"),
       bathrooms_text:
-        attrs.bathrooms ??
+        // Bare counts ("1") need a unit for the text parser
+        attrs.bathrooms?.replace(/\d$/, "$& bathrooms") ??
         firstText(listing, "bathrooms", "numberOfBathrooms", "bathroomsText"),
       address:
         firstText(listing, "fullAddress", "mapAddress", "address", "streetAddress") ??
@@ -302,20 +307,37 @@ function isContactForPrice(value: unknown): boolean {
   )
 }
 
+const STUDIO_RE = /\b(?:studio|bachelor)s?\b/
+const BEDS_RE = /(?<![\d.,])(\d{1,2})[\s-]*(?:bedrooms?|beds?|bdrms?|bds?|brs?)\b/
+
+function bedCount(digits: string): number | null {
+  const beds = Number.parseInt(digits, 10)
+  return beds <= 10 ? beds : null
+}
+
+/** Kijiji's own bedroom attribute, e.g. "2", "2 Bedrooms" or "Bachelor/Studio". */
+function parseBedroomField(value: unknown): number | null {
+  const low = cleanText(value)?.toLowerCase() ?? ""
+  if (STUDIO_RE.test(low)) return 0
+  const m = /^(\d{1,2})(?!\d)/.exec(low) ?? BEDS_RE.exec(low)
+  return m ? bedCount(m[1]) : null
+}
+
+/** Most reliable source wins: attribute, then title, then description. */
 function parseBedrooms(value: unknown, title: unknown, description: unknown): number | null {
-  const base = [value, title, description]
-    .map((v) => cleanText(v))
-    .filter(Boolean)
-    .join(" ")
-    .toLowerCase()
-  if (!base) return null
-  if (base.includes("studio") || base.includes("bachelor")) return 0
-  let m = /(\d+)\s*(?:bed|bedroom|br)\b/.exec(base)
-  if (!m) m = /\b(\d+)\s*(?:bd)\b/.exec(base)
-  if (!m) return null
-  const beds = Number.parseInt(m[1], 10)
-  if (!Number.isFinite(beds) || beds < 0 || beds > 10) return null
-  return beds
+  const field = parseBedroomField(value)
+  if (field != null) return field
+
+  for (const source of [title, description]) {
+    const low = cleanText(source)?.toLowerCase() ?? ""
+    // A count beats "studio", which also turns up in "yoga studio" or
+    // "studio, one and two bedroom layouts".
+    const m = BEDS_RE.exec(low)
+    const beds = m ? bedCount(m[1]) : null
+    if (beds != null) return beds
+    if (STUDIO_RE.test(low)) return 0
+  }
+  return null
 }
 
 function parseBathrooms(value: unknown, title: unknown, description: unknown, url: unknown): number | null {

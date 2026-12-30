@@ -65,7 +65,6 @@ interface LayerVisibility {
   groceries: boolean
   transit: boolean
   smoke: boolean
-  staticListings: boolean
   kijijiListings: boolean
 }
 
@@ -320,10 +319,9 @@ export function MapView({
   const listingFilterExpr = useMemo(
     () =>
       buildListingMapFilter(filters, {
-        staticListings: layers.staticListings,
         kijijiListings: layers.kijijiListings,
       }) as mapboxgl.FilterSpecification,
-    [filters, layers.staticListings, layers.kijijiListings],
+    [filters, layers.kijijiListings],
   )
 
   const listingIconExpr = useMemo((): mapboxgl.DataDrivenPropertyValueSpecification<string> => {
@@ -351,7 +349,6 @@ export function MapView({
   useEffect(() => {
     if (!listings) return
     const layerState = {
-      staticListings: layers.staticListings,
       kijijiListings: layers.kijijiListings,
     }
     const features = listings.features.filter((f) => {
@@ -362,7 +359,7 @@ export function MapView({
     const total = features.length
     const walkable = features.filter(f => f.properties?.eligible).length
     onStatsUpdate(total, walkable)
-  }, [filters, listings, layers.staticListings, layers.kijijiListings, onStatsUpdate])
+  }, [filters, listings, layers.kijijiListings, onStatsUpdate])
 
   const isListingPopup = useCallback((info: PopupInfo | null) => {
     if (!info) return false

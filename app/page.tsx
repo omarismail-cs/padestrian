@@ -59,7 +59,6 @@ export default function Page() {
     groceries: true,
     transit: false,
     smoke: false,
-    staticListings: false,
     kijijiListings: true,
   })
 

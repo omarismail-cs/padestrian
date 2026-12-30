@@ -60,7 +60,7 @@ padestrian puts that in one place: hover a pin, see rent and address, know at a 
 ## Features
 
 - **Interactive Mapbox map** with dark/light theme, rent and bedroom filters, **walk-time slider (10 / 15 / 20 min)**, and a “walkable only” toggle  
-- **Live Kijiji listings** (count varies; GitHub Actions scrapes and prunes every 4 days) plus an optional **180-listing demo set** from City of Ottawa address points  
+- **Live Kijiji listings** (count varies; GitHub Actions scrapes and prunes every 4 days)  
 - **Color-coded house markers**: walkable, grocery-only, transit-only, or neither (updates when you change walk time)  
 - **Grocery + transit + walk-zone layers** you can turn on and off  
 - **Listing cards** on hover (price, beds/baths, address, Kijiji link when available)  
@@ -79,7 +79,7 @@ padestrian puts that in one place: hover a pin, see rent and address, know at a 
 | Frontend | Next.js 16, React 19, Mapbox GL, Tailwind, Turf.js (client walk scoring), Supabase |
 | **Backend / data** | Python 3.11+, Shapely, httpx, Playwright (Kijiji), Supabase (PostGIS listings) |
 | **Routing & map APIs** | OpenRouteService (walk isochrones, CLI), Mapbox (tiles + geocoding + address autocomplete) |
-| **Data sources** | OC Transpo GTFS, OpenStreetMap groceries, City of Ottawa address points |
+| **Data sources** | OC Transpo GTFS, OpenStreetMap groceries |
 
 ---
 
@@ -103,7 +103,7 @@ flowchart TB
     M --> S
 ```
 
-1. **Listings** live in **Supabase** (scraped Kijiji + demo municipal coords); the map loads them via `/api/listings`.
+1. **Listings** live in **Supabase** (scraped from Kijiji); the map loads them via `/api/listings`.
 2. **Groceries** come from OpenStreetMap; **transit stops** from OC Transpo GTFS.
 3. **Walk zones** are built with OpenRouteService: pedestrian routing for a chosen time budget (default **10 min**; **15** and **20** in the UI), drawn as polygons around each store and curated transit hubs.
 4. Each listing is scored: near grocery? near transit? **eligible** only when both are true. Batch scoring runs at 10 min into the database; moving the **walk-time slider** re-scores all pins in the browser with the same rules.
@@ -167,7 +167,6 @@ Open **http://localhost:3000**. Dataset details, Kijiji scrape/prune workflow, a
 | `seed-db` | Import `listings.json` into Supabase (one-time bootstrap) |
 | `export-listings` | Export active Supabase listings to GeoJSON |
 | `validate-listings` | Validate catalog + export map layer |
-| `seed-listings` | Generate the demo rental set |
 | `scrape-listings` | Import ads from Kijiji |
 | `import-kijiji` | Import specific Kijiji URLs (stdout GeoJSON; `--to-db` for owner catalog) |
 | `prune-kijiji` | Drop listings no longer active on Kijiji and refresh price/beds/baths on the rest |

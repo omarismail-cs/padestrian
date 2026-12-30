@@ -63,34 +63,12 @@ Re-run the command after refreshing raw GTFS or Overpass exports.
 
 ## listings.json / listings.geojson
 
-**Live catalog:** Kijiji + demo listings are stored in **Supabase** (`listings` table with PostGIS points). The map loads them via `GET /api/listings`. Static `public/data/listings-scored.geojson` remains as a fallback when Supabase is not configured.
-
-Demo rental catalog for Ottawa (~180 mock listings). **Not live scrapes** — seeded for demos and recruiter loads.
+**Live catalog:** Kijiji listings are stored in **Supabase** (`listings` table with PostGIS points). The map loads them via `GET /api/listings`. Static `public/data/listings-scored.geojson` remains as a fallback when Supabase is not configured.
 
 | File | Role |
 |------|------|
 | `listings.json` | Source catalog (`id`, address, `lat`/`lon`, `rent_cad`, `bedrooms`, …) |
 | `listings.geojson` | Map layer (generated) |
-
-```bash
-# Best: City of Ottawa municipal address points (download CSV from open data)
-python -m padestrian import-municipal-addresses --csv "~/Downloads/Municipal_Address_....csv"
-python -m padestrian seed-listings --source municipal
-python -m padestrian validate-listings
-python -m padestrian filter-listings
-```
-
-Pins use the same pattern as transit stops and groceries: **coordinates come from the source dataset**, not forward geocoding.
-
-| Source | Dataset |
-|--------|---------|
-| **municipal** (recommended) | City address points CSV → `X`/`Y` (Web Mercator) + `FULL_ADDRESS_EN` |
-| osm | Overpass building + `addr:*` tags |
-| geocode | Mapbox forward geocode (legacy) |
-
-Alternative OSM path: `fetch-osm-residential` then `seed-listings --source osm`.
-
-`municipal-addresses.geojson` and the raw CSV are gitignored (large). Commit `listings.json` / `listings.geojson` for demos.
 
 ### Kijiji (live) listings
 

@@ -63,7 +63,7 @@ def catalog_row_to_db(row: dict[str, Any], *, active: bool = True) -> dict[str, 
         "bedrooms": int(row["bedrooms"]),
         "bathrooms": float(row["bathrooms"]) if row.get("bathrooms") is not None else None,
         "neighborhood": str(row.get("neighborhood") or ""),
-        "source": str(row.get("source") or "demo"),
+        "source": str(row.get("source") or "kijiji"),
         "url": row.get("url"),
         "active": active,
         "updated_at": _now_iso(),
@@ -84,7 +84,7 @@ def db_row_to_catalog(row: dict[str, Any]) -> dict[str, Any]:
         "lon": float(row["lon"]),
         "rent_cad": int(row["rent_cad"]),
         "bedrooms": int(row["bedrooms"]),
-        "source": row.get("source") or "demo",
+        "source": row.get("source") or "kijiji",
     }
     if row.get("title"):
         out["title"] = row["title"]

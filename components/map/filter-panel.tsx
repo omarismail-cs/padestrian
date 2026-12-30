@@ -60,7 +60,6 @@ interface LayerVisibility {
   groceries: boolean
   transit: boolean
   smoke: boolean
-  staticListings: boolean
   kijijiListings: boolean
 }
 
@@ -140,7 +139,7 @@ function clampWalkMinutes(value: number): WalkMinutes {
 
 function buildRentHistogram(
   fc: FeatureCollection | null,
-  layers: { staticListings: boolean; kijijiListings: boolean },
+  layers: { kijijiListings: boolean },
 ): number[] {
   const bins = Array(RENT_HISTOGRAM_BINS).fill(0)
   if (!fc?.features?.length) return bins
@@ -152,11 +151,7 @@ function buildRentHistogram(
     if (String(p.source ?? "").toLowerCase() === "custom") continue
     if (p.rent_cad == null) continue
 
-    const isKijiji =
-      String(p.source ?? "").toLowerCase() === "kijiji" ||
-      String(p.source ?? "").toLowerCase() === "kijiji-saved"
-    if (isKijiji && !layers.kijijiListings) continue
-    if (!isKijiji && !layers.staticListings) continue
+    if (!layers.kijijiListings) continue
 
     const rent = Number(p.rent_cad)
     if (!Number.isFinite(rent) || rent < MIN_RENT) continue
@@ -314,19 +309,17 @@ export function FilterPanel({
   const kijijiListItems = useMemo(
     () =>
       buildKijijiListItems(listingsData, filters, {
-        staticListings: layers.staticListings,
         kijijiListings: layers.kijijiListings,
       }),
-    [listingsData, filters, layers.staticListings, layers.kijijiListings],
+    [listingsData, filters, layers.kijijiListings],
   )
 
   const rentHistogram = useMemo(
     () =>
       buildRentHistogram(listingsData, {
-        staticListings: layers.staticListings,
         kijijiListings: layers.kijijiListings,
       }),
-    [listingsData, layers.staticListings, layers.kijijiListings],
+    [listingsData, layers.kijijiListings],
   )
 
   const rentHistogramMax = useMemo(
@@ -718,18 +711,6 @@ export function FilterPanel({
                     Listing sources
                   </div>
                 </div>
-                <label className="flex items-center justify-between py-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-muted-foreground dark:text-zinc-300">Static listings</span>
-                  </div>
-                  <PedestrianToggle
-                    checked={layers.staticListings}
-                    onCheckedChange={(checked) =>
-                      onLayersChange({ ...layers, staticListings: checked })
-                    }
-                    ariaLabel="Toggle static listings source"
-                  />
-                </label>
                 <div>
                   <label className="flex items-center justify-between py-1.5">
                     <div className="flex min-w-0 items-center gap-1">

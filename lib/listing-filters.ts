@@ -1,4 +1,4 @@
-import { isCustomListing, isSavedKijijiListing } from "@/lib/custom-listing"
+import { isCustomListing } from "@/lib/custom-listing"
 import type { WalkMinutes } from "@/lib/score-point"
 
 export interface ListingFilterState {
@@ -10,7 +10,6 @@ export interface ListingFilterState {
 }
 
 export interface ListingLayerState {
-  staticListings: boolean
   kijijiListings: boolean
 }
 
@@ -18,10 +17,7 @@ function passesSourceToggles(
   source: unknown,
   layers: ListingLayerState,
 ): boolean {
-  if (isCustomListing(source)) return true
-  if (isSavedKijijiListing(source)) return layers.kijijiListings
-  const isKijiji = String(source ?? "").toLowerCase() === "kijiji"
-  return (layers.kijijiListings && isKijiji) || (layers.staticListings && !isKijiji)
+  return isCustomListing(source) || layers.kijijiListings
 }
 
 function selectedTokens(values: string[] | undefined): string[] {
@@ -84,28 +80,8 @@ export function buildListingMapFilter(
 ): unknown {
   const exprs: unknown[] = ["all"]
 
-  const showStatic = layers.staticListings
-  const showKijiji = layers.kijijiListings
-
-  if (!showStatic && !showKijiji) {
-    exprs.push([
-      "any",
-      ["==", ["get", "source"], "custom"],
-      ["==", ["get", "source"], "kijiji-saved"],
-    ])
-  } else if (showStatic && !showKijiji) {
-    exprs.push([
-      "all",
-      ["!=", ["get", "source"], "kijiji"],
-      ["!=", ["get", "source"], "kijiji-saved"],
-    ])
-  } else if (!showStatic && showKijiji) {
-    exprs.push([
-      "any",
-      ["==", ["get", "source"], "kijiji"],
-      ["==", ["get", "source"], "kijiji-saved"],
-      ["==", ["get", "source"], "custom"],
-    ])
+  if (!layers.kijijiListings) {
+    exprs.push(["==", ["get", "source"], "custom"])
   }
 
   if (filters.walkableOnly) {

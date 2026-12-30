@@ -41,7 +41,6 @@ public/data/overpass-groceries.ql
 public/data/listings.json
 public/data/listings.geojson
 public/data/listings.kijiji.json
-public/data/listings.static.json
 public/data/groceries.geojson
 
 # OS / editor

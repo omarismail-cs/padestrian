@@ -24,11 +24,8 @@ from padestrian.listings import (
     listings_to_features,
     load_catalog,
     validate_catalog,
-    write_seed_catalog,
 )
 from padestrian.fetch_groceries import export_groceries_geojson
-from padestrian.municipal_addresses import import_municipal_geojson
-from padestrian.osm_addresses import OSM_RESIDENTIAL_PATH, export_osm_residential_geojson
 from padestrian.prune_kijiji import run_prune_kijiji
 from padestrian.scraper import (
     _parse_bathrooms,
@@ -44,7 +41,6 @@ from padestrian.paths import (
     LISTINGS_GEOJSON_PATH,
     LISTINGS_JSON_PATH,
     LISTINGS_SCORED_PATH,
-    MUNICIPAL_POINTS_PATH,
     STOPS_GEOJSON_PATH,
     STOPS_GTFS_PATH,
 )
@@ -56,7 +52,6 @@ def _print_stats(label: str, stats: dict[str, int]) -> None:
         print(f"  {key}: {value}")
 
 
-STATIC_LISTINGS_PATH = LISTINGS_JSON_PATH.with_name("listings.static.json")
 KIJIJI_LISTINGS_PATH = LISTINGS_JSON_PATH.with_name("listings.kijiji.json")
 
 
@@ -151,50 +146,6 @@ def cmd_smoke_isochrone(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_fetch_osm_residential(args: argparse.Namespace) -> int:
-    """Download OSM buildings with addr tags (cached for seed-listings)."""
-    stats = export_osm_residential_geojson(force=args.force)
-    print(f"Wrote {OSM_RESIDENTIAL_PATH} ({stats['features_written']} addresses)")
-    return 0
-
-
-def cmd_import_municipal(args: argparse.Namespace) -> int:
-    """Import City of Ottawa municipal address CSV → municipal-addresses.geojson."""
-    csv_path = args.csv.resolve() if args.csv else None
-    print(f"Importing municipal addresses from {csv_path or 'auto-detect'}...")
-    try:
-        stats = import_municipal_geojson(csv_path=csv_path, force=args.force)
-    except FileNotFoundError as exc:
-        print(exc, file=sys.stderr)
-        return 1
-    _print_stats("Municipal addresses", stats)
-    print(f"  -> {MUNICIPAL_POINTS_PATH}")
-    print("\nNext: python -m padestrian seed-listings --source municipal")
-    return 0
-
-
-def _default_seed_source() -> str:
-    if MUNICIPAL_POINTS_PATH.is_file():
-        return "municipal"
-    return "osm"
-
-
-def cmd_seed_listings(args: argparse.Namespace) -> int:
-    """Generate data/listings.json with demo Ottawa rentals."""
-    source = args.source or _default_seed_source()
-    if args.no_geocode and source in ("osm", "municipal"):
-        source = "jitter"
-    path = write_seed_catalog(count=args.count, source=source)
-    try:
-        shutil.copy2(path, STATIC_LISTINGS_PATH)
-    except OSError as exc:
-        print(f"Warning: failed to snapshot static listings to {STATIC_LISTINGS_PATH}: {exc}", file=sys.stderr)
-    print(f"Wrote {path} ({args.count} listings, source={source})")
-    print(f"Static snapshot: {STATIC_LISTINGS_PATH}")
-    print("Run: python -m padestrian validate-listings")
-    return 0
-
-
 def cmd_validate_listings(_args: argparse.Namespace) -> int:
     """Validate listings.json and export listings.geojson for the map."""
     try:
@@ -256,7 +207,7 @@ def cmd_fetch_groceries(_args: argparse.Namespace) -> int:
 
 
 def cmd_validate_scoring(args: argparse.Namespace) -> int:
-    """Compare manual validation CSV against listings-scored.geojson."""
+    """Compare the walk scorer against the hand-checked validation CSV."""
     try:
         results, summary = run_validation(csv_path=args.csv or None)
     except FileNotFoundError as exc:
@@ -664,29 +615,6 @@ def cmd_prune_kijiji(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_use_listings(args: argparse.Namespace) -> int:
-    """Switch active data/listings.json between static and kijiji snapshots."""
-    src = STATIC_LISTINGS_PATH if args.source == "static" else KIJIJI_LISTINGS_PATH
-    if not src.is_file():
-        print(f"Missing snapshot: {src}", file=sys.stderr)
-        if args.source == "static":
-            print("Run: python -m padestrian seed-listings --source municipal", file=sys.stderr)
-        else:
-            print("Run: python -m padestrian scrape-listings --pages 1 --max 20", file=sys.stderr)
-        return 1
-    try:
-        LISTINGS_JSON_PATH.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, LISTINGS_JSON_PATH)
-    except OSError as exc:
-        print(f"Failed to switch listings: {exc}", file=sys.stderr)
-        return 1
-    print(f"Active listings set to: {args.source}")
-    print(f"  from: {src}")
-    print(f"  to  : {LISTINGS_JSON_PATH}")
-    print("Next: python -m padestrian validate-listings && python -m padestrian filter-listings")
-    return 0
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="padestrian",
@@ -783,57 +711,6 @@ def main(argv: list[str] | None = None) -> int:
     )
     hubs_parser.set_defaults(func=cmd_build_transit_hubs)
 
-    fetch_osm_parser = subparsers.add_parser(
-        "fetch-osm-residential",
-        help="Cache OSM residential addresses (used by seed-listings)",
-    )
-    fetch_osm_parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Re-download from Overpass even if cache exists",
-    )
-    fetch_osm_parser.set_defaults(func=cmd_fetch_osm_residential)
-
-    import_mun_parser = subparsers.add_parser(
-        "import-municipal-addresses",
-        help="Import Ottawa municipal address CSV (authoritative coords for seed-listings)",
-    )
-    import_mun_parser.add_argument(
-        "--csv",
-        type=Path,
-        default=None,
-        help="Path to Municipal_Address CSV (default: data/ or ~/Downloads)",
-    )
-    import_mun_parser.add_argument(
-        "--force",
-        action="store_true",
-        help="Rebuild GeoJSON even if cache exists",
-    )
-    import_mun_parser.set_defaults(func=cmd_import_municipal)
-
-    seed_listings_parser = subparsers.add_parser(
-        "seed-listings",
-        help="Generate demo data/listings.json (Ottawa mock rentals)",
-    )
-    seed_listings_parser.add_argument(
-        "--count",
-        type=int,
-        default=180,
-        help="Number of listings (default: 180)",
-    )
-    seed_listings_parser.add_argument(
-        "--source",
-        choices=("municipal", "osm", "geocode", "jitter"),
-        default=None,
-        help="municipal=Ottawa address points (default if imported); osm; geocode; jitter",
-    )
-    seed_listings_parser.add_argument(
-        "--no-geocode",
-        action="store_true",
-        help="Deprecated: same as --source jitter",
-    )
-    seed_listings_parser.set_defaults(func=cmd_seed_listings)
-
     validate_listings_parser = subparsers.add_parser(
         "validate-listings",
         help="Validate listings.json and export listings.geojson",
@@ -854,7 +731,7 @@ def main(argv: list[str] | None = None) -> int:
 
     val_score_parser = subparsers.add_parser(
         "validate-scoring",
-        help="Compare data/validation_30_filled.csv to listings-scored.geojson",
+        help="Compare the walk scorer to data/validation_30_filled.csv",
     )
     val_score_parser.add_argument(
         "--csv",
@@ -1003,18 +880,6 @@ def main(argv: list[str] | None = None) -> int:
         help="Output GeoJSON path (default: data/listings-scored.geojson)",
     )
     export_listings_parser.set_defaults(func=cmd_export_listings)
-
-    use_parser = subparsers.add_parser(
-        "use-listings",
-        help="Switch active listings.json between static and kijiji snapshots",
-    )
-    use_parser.add_argument(
-        "--source",
-        choices=("static", "kijiji"),
-        required=True,
-        help="Which snapshot to activate",
-    )
-    use_parser.set_defaults(func=cmd_use_listings)
 
     check_parser = subparsers.add_parser(
         "check-mapbox",

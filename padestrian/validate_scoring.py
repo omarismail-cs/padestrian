@@ -1,14 +1,14 @@
-"""Compare manual validation CSV against listings-scored.geojson."""
+"""Compare the walk scorer against hand-checked addresses in the validation CSV."""
 
 from __future__ import annotations
 
 import csv
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from padestrian.paths import DATA_DIR, LISTINGS_SCORED_PATH
+from padestrian.filter_listings import WalkScorer
+from padestrian.paths import DATA_DIR
 
 VALIDATION_CSV = DATA_DIR / "validation_30_filled.csv"
 
@@ -68,18 +68,6 @@ def _app_class(props: dict) -> str:
     return "neither"
 
 
-def _index_scored(path: Path) -> dict[tuple[float, float], dict]:
-    fc = json.loads(path.read_text(encoding="utf-8"))
-    out: dict[tuple[float, float], dict] = {}
-    for feat in fc.get("features") or []:
-        coords = feat.get("geometry", {}).get("coordinates") or []
-        if len(coords) < 2:
-            continue
-        key = (round(float(coords[1]), 5), round(float(coords[0]), 5))
-        out[key] = feat
-    return out
-
-
 def _pr(pairs: list[tuple[bool, bool]]) -> dict[str, float | int]:
     tp = sum(1 for truth, pred in pairs if truth and pred)
     fp = sum(1 for truth, pred in pairs if not truth and pred)
@@ -92,27 +80,17 @@ def _pr(pairs: list[tuple[bool, bool]]) -> dict[str, float | int]:
 
 def run_validation(
     csv_path: Path | None = None,
-    scored_path: Path = LISTINGS_SCORED_PATH,
 ) -> tuple[list[RowResult], dict]:
     csv_path = csv_path or VALIDATION_CSV
     if not csv_path.is_file():
         raise FileNotFoundError(f"Missing {csv_path}")
-    if not scored_path.is_file():
-        raise FileNotFoundError(f"Missing {scored_path}. Run filter-listings first.")
 
-    by_key = _index_scored(scored_path)
+    scorer = WalkScorer(10.0)
     results: list[RowResult] = []
 
     with csv_path.open(encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            lat = float(row["lat"])
-            lon = float(row["lon"])
-            key = (round(lat, 5), round(lon, 5))
-            feat = by_key.get(key)
-            if feat is None:
-                continue
-
-            props = feat.get("properties") or {}
+            props = scorer.score(float(row["lon"]), float(row["lat"]))
             notes = (row.get("notes") or "").replace("\n", " ").strip()
             mt = _parse_bool_col(row.get("manual_transit_10"))
             mg = _parse_bool_col(row.get("manual_grocery_10"))
@@ -161,7 +139,7 @@ def run_validation(
 
 
 def print_report(results: list[RowResult], summary: dict) -> None:
-    print(f"Validation rows matched: {summary['rows']}")
+    print(f"Validation rows scored: {summary['rows']}")
     print(f"Overall class accuracy: {summary['class_accuracy']:.0%}\n")
 
     for label, key in (

@@ -107,6 +107,47 @@ def _resolve_zone_source(
     return [], "none"
 
 
+class WalkScorer:
+    """Zones and stops for one walk budget, loaded once and reused per point."""
+
+    def __init__(self, minutes: float = 10.0) -> None:
+        self.minutes = minutes
+        self.grocery_polys, self.grocery_source = _resolve_zone_source(
+            "grocery", minutes, smoke_roles={"grocery_zone"}
+        )
+        self.transit_polys, self.transit_source = _resolve_zone_source(
+            "transit", minutes, smoke_roles={"transit_zone"}
+        )
+        self.stops = load_stop_coordinates(STOPS_GEOJSON_PATH)
+        # Without these every listing would quietly score as not walkable
+        if not self.grocery_polys:
+            raise FileNotFoundError("No grocery walk zones. Run: python -m padestrian build-zones")
+        if not self.stops:
+            raise FileNotFoundError(
+                f"No transit stops in {STOPS_GEOJSON_PATH}. "
+                "Run: python -m padestrian build-essentials"
+            )
+
+    def score(self, lon: float, lat: float) -> dict[str, Any]:
+        point = Point(lon, lat)
+        near_grocery = _point_in_any(point, self.grocery_polys)
+        near_transit, transit_via = score_near_transit(
+            lon,
+            lat,
+            in_transit_zone=_point_in_any(point, self.transit_polys),
+            stops=self.stops,
+            minutes=self.minutes,
+        )
+        return {
+            "near_grocery": near_grocery,
+            "near_transit": near_transit,
+            "eligible": near_grocery and near_transit,
+            "walk_minutes": self.minutes,
+            "transit_via": transit_via,
+            "nearest_stop_m": round(nearest_stop_meters(lon, lat, self.stops)),
+        }
+
+
 def score_listings(
     listings_path: Path = LISTINGS_GEOJSON_PATH,
     output_path: Path = LISTINGS_SCORED_PATH,
@@ -131,18 +172,11 @@ def score_listings(
         with listings_path.open(encoding="utf-8") as f:
             fc = json.load(f)
 
-    grocery_polys, grocery_src = _resolve_zone_source(
-        "grocery", minutes, smoke_roles={"grocery_zone"}
-    )
-    transit_polys, transit_src = _resolve_zone_source(
-        "transit", minutes, smoke_roles={"transit_zone"}
-    )
-    stops = load_stop_coordinates(STOPS_GEOJSON_PATH)
-
+    scorer = WalkScorer(minutes)
     stats = FilterStats(
-        grocery_zone_source=grocery_src,
-        transit_zone_source=transit_src,
-        transit_stop_count=len(stops),
+        grocery_zone_source=scorer.grocery_source,
+        transit_zone_source=scorer.transit_source,
+        transit_stop_count=len(scorer.stops),
     )
 
     scored_features: list[dict[str, Any]] = []
@@ -153,27 +187,8 @@ def score_listings(
             continue
 
         lon, lat = geom["coordinates"]
-        pt = Point(lon, lat)
-        near_g = _point_in_any(pt, grocery_polys)
-        in_zone = _point_in_any(pt, transit_polys)
-        near_t, transit_via = score_near_transit(
-            lon,
-            lat,
-            in_transit_zone=in_zone,
-            stops=stops,
-            minutes=minutes,
-        )
-        eligible = near_g and near_t
-
-        props = dict(feature.get("properties") or {})
-        props["near_grocery"] = near_g
-        props["near_transit"] = near_t
-        props["eligible"] = eligible
-        props["walk_minutes"] = minutes
-        props["transit_via"] = transit_via
-        stop_dist = nearest_stop_meters(lon, lat, stops)
-        if stop_dist is not None:
-            props["nearest_stop_m"] = round(stop_dist)
+        score = scorer.score(lon, lat)
+        props = {**(feature.get("properties") or {}), **score}
 
         scored_features.append(
             {
@@ -187,28 +202,18 @@ def score_listings(
         if listings_backend() == "supabase":
             listing_id = props.get("id") or feature.get("id")
             if listing_id:
-                score_updates.append(
-                    {
-                        "id": str(listing_id),
-                        "near_grocery": near_g,
-                        "near_transit": near_t,
-                        "eligible": eligible,
-                        "walk_minutes": minutes,
-                        "transit_via": transit_via or None,
-                        "nearest_stop_m": props.get("nearest_stop_m"),
-                    }
-                )
+                score_updates.append({"id": str(listing_id), **score})
 
         stats.total += 1
-        if near_g:
+        if score["near_grocery"]:
             stats.near_grocery += 1
-        if near_t:
+        if score["near_transit"]:
             stats.near_transit += 1
-            if transit_via == "zone":
+            if score["transit_via"] == "zone":
                 stats.near_transit_via_zone += 1
-            elif transit_via == "nearest_stop":
+            elif score["transit_via"] == "nearest_stop":
                 stats.near_transit_via_stop += 1
-        if eligible:
+        if score["eligible"]:
             stats.eligible += 1
 
     if listings_backend() == "supabase":
@@ -222,8 +227,8 @@ def score_listings(
                 "generator": "padestrian filter-listings",
                 "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "walk_minutes": minutes,
-                "grocery_zone_source": grocery_src,
-                "transit_zone_source": transit_src,
+                "grocery_zone_source": scorer.grocery_source,
+                "transit_zone_source": scorer.transit_source,
                 "transit_stop_count": stats.transit_stop_count,
                 "transit_walk_threshold_m": round(walk_threshold_meters(minutes)),
                 "near_transit_via_zone": stats.near_transit_via_zone,

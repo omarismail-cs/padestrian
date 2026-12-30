@@ -123,8 +123,15 @@ def fetch_active_listings() -> list[dict[str, Any]]:
 
 
 def fetch_kijiji_ids() -> set[str]:
+    """Active Kijiji ids. Deactivated ads are left out so a relisted one is scraped again."""
     client = get_client()
-    rows = _select_all(client.table("listings").select("id").like("id", "kijiji-%"))
+    rows = _select_all(
+        client.table("listings")
+        .select("id")
+        .eq("active", True)
+        .like("id", "kijiji-%")
+        .order("id")
+    )
     return {str(r["id"]) for r in rows if r.get("id")}
 
 
@@ -171,6 +178,17 @@ def deactivate_listings(ids: list[str]) -> int:
         client.table("listings").update({"active": False, "updated_at": _now_iso()}).in_("id", batch).execute()
         updated += len(batch)
     return updated
+
+
+def update_listing_fields(changes: list[dict[str, Any]]) -> None:
+    """Patch only the given fields; each dict must include id."""
+    if not changes:
+        return
+    client = get_client()
+    for change in changes:
+        patch = {k: v for k, v in change.items() if k != "id"}
+        patch["updated_at"] = _now_iso()
+        client.table("listings").update(patch).eq("id", change["id"]).execute()
 
 
 def update_scores_batch(updates: list[dict[str, Any]]) -> None:

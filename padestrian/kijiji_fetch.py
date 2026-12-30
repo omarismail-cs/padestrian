@@ -14,6 +14,9 @@ from padestrian.prune_kijiji import _DEFAULT_HEADERS, _NEXT_DATA_RE, redirected_
 from padestrian.scraper import (
     _clean_text,
     _kijiji_attribute_lines_from_html,
+    _parse_bathrooms,
+    _parse_bedroom_field,
+    _parse_price,
     _pick_bed_bath_from_attribute_lines,
     extract_kijiji_id,
 )
@@ -244,6 +247,21 @@ def parse_listing_raw_from_html(html: str, url: str) -> dict[str, Any]:
             base["lon"] = None
 
     return base
+
+
+def listing_updates_from_html(html: str, row: dict[str, Any]) -> dict[str, Any]:
+    """
+    Return the price/bed/bath fields that changed on a live ad since it was stored.
+
+    Only structured fields are trusted; anything missing keeps its stored value.
+    """
+    raw = parse_listing_raw_from_html(html, str(row.get("url") or ""))
+    fresh = {
+        "rent_cad": _parse_price(raw["price_text"]),
+        "bedrooms": _parse_bedroom_field(raw["bedrooms_text"]),
+        "bathrooms": _parse_bathrooms(raw["bathrooms_text"]),
+    }
+    return {k: v for k, v in fresh.items() if v is not None and v != row.get(k)}
 
 
 def fetch_listing_raw(

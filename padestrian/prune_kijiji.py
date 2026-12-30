@@ -1,4 +1,4 @@
-"""Detect and remove expired Kijiji listings from the catalog."""
+"""Remove expired Kijiji listings and refresh price/beds/baths on live ones."""
 
 from __future__ import annotations
 
@@ -17,7 +17,6 @@ from padestrian.paths import LISTINGS_JSON_PATH
 
 # Kijiji __NEXT_DATA__ listing statuses that mean the ad is still live.
 _ACTIVE_STATUSES = frozenset({"ACTIVE", "LIVE"})
-_REMOVED_STATUSES = frozenset({"REMOVED", "DELETED", "EXPIRED", "INACTIVE", "SOLD"})
 
 _NEXT_DATA_RE = re.compile(
     r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',
@@ -40,6 +39,7 @@ class PruneStats:
     kept: int = 0
     skipped: int = 0
     errors: int = 0
+    updated: int = 0
 
 
 def is_kijiji_listing(row: dict[str, Any]) -> bool:
@@ -116,63 +116,66 @@ def redirected_after_removal(original_url: str, response: httpx.Response) -> boo
     return False
 
 
-def is_listing_expired(url: str, client: httpx.Client) -> bool | None:
+def fetch_listing_state(url: str, client: httpx.Client) -> tuple[bool | None, str]:
     """
-    Return True if the ad appears gone, False if still live, None if unknown (keep).
+    Return (expired, html).
+
+    expired is True if the ad appears gone, False if still live, None if unknown
+    (keep). html is the ad page, empty unless the ad is live.
     """
     try:
         response = client.get(url, follow_redirects=True)
     except httpx.RequestError:
-        return None
+        return None, ""
 
     if response.status_code in (404, 410):
-        return True
+        return True, ""
     if response.status_code >= 500:
-        return None
+        return None, ""
 
     final_url = str(response.url).lower()
     if "/deleted" in final_url:
-        return True
+        return True, ""
 
     if redirected_after_removal(url, response):
-        return True
+        return True, ""
 
     if response.status_code >= 400:
-        return None
+        return None, ""
 
     status = _listing_status_from_html(response.text)
     if status is not None:
-        if status in _REMOVED_STATUSES:
-            return True
-        return status not in _ACTIVE_STATUSES
+        if status in _ACTIVE_STATUSES:
+            return False, response.text
+        return True, ""
 
-    return None
+    return None, ""
 
 
-def check_listing_expired(
+def check_listing_state(
     url: str,
     client: httpx.Client,
     *,
     max_attempts: int = 3,
     retry_pause: float = 3.0,
     listing_id: str | None = None,
-) -> bool | None:
+) -> tuple[bool | None, str]:
     """
-    Call is_listing_expired with retries when the result is inconclusive (None).
+    Call fetch_listing_state with retries when the result is inconclusive (None).
 
     Definite True/False returns immediately; only None triggers a wait and retry.
     """
     attempts = max(1, max_attempts)
     for attempt in range(1, attempts + 1):
-        result = is_listing_expired(url, client)
-        if result is not None:
-            return result
+        expired, html = fetch_listing_state(url, client)
+        if expired is not None:
+            return expired, html
         if attempt < attempts:
             pause = retry_pause * attempt
             label = listing_id or url
             print(f"  retry   {label}  ({attempt}/{attempts}, wait {pause:.0f}s)")
             time.sleep(pause)
-    return None
+    return None, ""
 
 
 def prune_kijiji_listings(
@@ -182,13 +185,16 @@ def prune_kijiji_listings(
     delay: float = 1.2,
     max_attempts: int = 3,
     retry_pause: float = 3.0,
-) -> tuple[list[dict[str, Any]], PruneStats, list[str]]:
+) -> tuple[list[dict[str, Any]], PruneStats, list[str], list[dict[str, Any]]]:
     """
-    Return (updated listings, stats, ids removed).
+    Return (updated listings, stats, ids removed, changed fields per id).
     Non-Kijiji rows are always kept.
     """
+    from padestrian.kijiji_fetch import listing_updates_from_html
+
     stats = PruneStats()
     removed_ids: list[str] = []
+    changes: list[dict[str, Any]] = []
     kept_rows: list[dict[str, Any]] = []
 
     with httpx.Client(timeout=25.0, headers=_DEFAULT_HEADERS) as client:
@@ -206,7 +212,7 @@ def prune_kijiji_listings(
                 kept_rows.append(row)
                 continue
 
-            expired = check_listing_expired(
+            expired, html = check_listing_state(
                 url,
                 client,
                 max_attempts=max_attempts,
@@ -227,16 +233,23 @@ def prune_kijiji_listings(
                 kept_rows.append(row)
             else:
                 stats.kept += 1
-                print(f"  keep    {listing_id}")
-                kept_rows.append(row)
+                changed = listing_updates_from_html(html, row)
+                if changed:
+                    stats.updated += 1
+                    changes.append({"id": listing_id, **changed})
+                    diff = ", ".join(f"{k} {row.get(k)} -> {v}" for k, v in changed.items())
+                    print(f"  update  {listing_id}  ({diff})")
+                else:
+                    print(f"  keep    {listing_id}")
+                kept_rows.append({**row, **changed})
 
             if delay > 0:
                 time.sleep(delay)
 
     if dry_run:
-        return listings, stats, removed_ids
+        return listings, stats, removed_ids, changes
 
-    return kept_rows, stats, removed_ids
+    return kept_rows, stats, removed_ids, changes
 
 
 def run_prune_kijiji(
@@ -257,7 +270,7 @@ def run_prune_kijiji(
     backend = listings_backend()
     label = "Supabase" if backend == "supabase" else str(path)
     print(f"Checking {before_kijiji} Kijiji listing(s) in {label} …")
-    updated, stats, removed_ids = prune_kijiji_listings(
+    updated, stats, removed_ids, changes = prune_kijiji_listings(
         listings,
         dry_run=dry_run,
         delay=delay,
@@ -266,15 +279,19 @@ def run_prune_kijiji(
     )
 
     if dry_run:
-        print(f"\nDry run: would remove {stats.removed}, keep {stats.kept} verified active.")
+        print(
+            f"\nDry run: would remove {stats.removed}, keep {stats.kept} verified active "
+            f"({stats.updated} with changed details)."
+        )
         if stats.errors:
             print(f"  {stats.errors} could not be verified (would keep).")
         return stats
 
     if backend == "supabase":
-        from padestrian.db import deactivate_listings
+        from padestrian.db import deactivate_listings, update_listing_fields
 
         deactivate_listings(removed_ids)
+        update_listing_fields(changes)
         print(f"\nDeactivated {stats.removed} expired; kept {stats.kept} active Kijiji ads.")
         print(f"  Active catalog: {len(updated)} listings in Supabase")
     else:
@@ -298,6 +315,7 @@ def run_prune_kijiji(
         print(f"  Catalog: {len(updated)} total listings -> {path}")
         print(f"  Kijiji snapshot ({len(kijiji_only)}): {kijiji_path}")
 
+    print(f"  Refreshed price/beds/baths on {stats.updated} listing(s)")
     if stats.errors:
         print(f"  {stats.errors} could not be verified (left in catalog).")
     print("Next: python -m padestrian validate-listings && python -m padestrian filter-listings")

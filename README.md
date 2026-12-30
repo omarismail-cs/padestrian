@@ -170,7 +170,7 @@ Open **http://localhost:3000**. Dataset details, Kijiji scrape/prune workflow, a
 | `seed-listings` | Generate the demo rental set |
 | `scrape-listings` | Import ads from Kijiji |
 | `import-kijiji` | Import specific Kijiji URLs (stdout GeoJSON; `--to-db` for owner catalog) |
-| `prune-kijiji` | Drop listings no longer active on Kijiji |
+| `prune-kijiji` | Drop listings no longer active on Kijiji and refresh price/beds/baths on the rest |
 | `backfill-bathrooms --fetch` | Fill missing Kijiji bath counts from live ad pages |
 | `validate-scoring` | Compare scores to a hand-labeled test CSV |
 | `check-mapbox` | Sanity-check your Mapbox token |

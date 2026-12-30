@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "generator": "padestrian fetch-groceries",
   "copyright": "OpenStreetMap contributors (ODbL)",
-  "timestamp": "2026-05-28T01:14:18Z",
+  "timestamp": "2026-12-30T18:31:46Z",
   "features": [
     {
       "type": "Feature",
@@ -132,11 +132,14 @@
         "brand": "Farm Boy",
         "brand:wikidata": "Q5435469",
         "brand:wikipedia": "en:Farm Boy",
-        "check_date": "2025-08-18",
+        "check_date": "2026-11-30",
+        "image:fotoshi": "gcKPe1HhblLpVSErLhvkpj3j",
         "internet_access": "wlan",
         "internet_access:fee": "no",
         "name": "Farm Boy",
-        "opening_hours": "Mo-Su 08:00-21:00",
+        "opening_hours": "Su-Fr 08:00-21:00; Sa 08:00-20:00; PH off",
+        "payment:cash": "yes",
+        "payment:debit_cards": "yes",
         "payment:mastercard": "yes",
         "payment:visa": "yes",
         "phone": "+1-613-722-7300",
@@ -148,6 +151,30 @@
         "coordinates": [
           -75.7499293,
           45.3962011
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4816373325",
+      "properties": {
+        "@id": "node/4816373325",
+        "addr:housenumber": "1059",
+        "addr:street": "Wellington Street West",
+        "check_date": "2026-08-24",
+        "check_date:opening_hours": "2023-12-17",
+        "mapillary": "1124547664711450",
+        "name": "Hintonburg Market",
+        "opening_hours": "Mo-Fr 08:00-20:00; Sa-Su 09:00-19:00",
+        "safety:mask:covid19": "yes",
+        "shop": "supermarket",
+        "wheelchair": "yes"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.7246381,
+          45.4040017
         ]
       }
     },
@@ -191,11 +218,17 @@
       "properties": {
         "@id": "node/9354054184",
         "addr:housenumber": "585",
+        "addr:postcode": "J9J 0E9",
         "addr:street": "Chemin Vanier",
         "brand": "IGA",
         "brand:wikidata": "Q3146662",
+        "check_date": "2026-09-28",
+        "check_date:opening_hours": "2026-09-28",
         "name": "IGA Extra",
-        "shop": "supermarket"
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "phone": "+1 819-439-8037",
+        "shop": "supermarket",
+        "website": "https://igadeziel.com/succursales/iga-extra-aylmer/"
       },
       "geometry": {
         "type": "Point",
@@ -258,6 +291,7 @@
         "addr:street": "Queen Street",
         "brand": "Food Basics",
         "brand:wikidata": "Q5465300",
+        "image:fotoshi": "AQkTSPDqrYeIsAQo8ymmrGl9",
         "name": "Food Basics",
         "opening_hours": "Mo-Fr 08:00-21:00; Sa,Su 08:00-20:00",
         "phone": "+1-613-940-2509",
@@ -291,6 +325,24 @@
     },
     {
       "type": "Feature",
+      "id": "node/14360964649",
+      "properties": {
+        "@id": "node/14360964649",
+        "brand": "Farm Boy",
+        "brand:wikidata": "Q5435469",
+        "name": "Farm Boy",
+        "shop": "supermarket"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.5894491,
+          45.3110549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/10315735",
       "properties": {
         "@id": "way/10315735",
@@ -298,6 +350,7 @@
         "addr:street": "Merivale Road",
         "building": "retail",
         "building:levels": "1",
+        "check_date": "2026-06-24",
         "name": "Green Fresh Supermarket",
         "name:zh": "新世界超市",
         "opening_hours": "09:00-22:00",
@@ -385,12 +438,11 @@
         "addr:postcode": "J9A 3G1",
         "addr:source": "Gatineau.ca/donneesouvertes 08Aug2015",
         "addr:street": "Boulevard du Plateau",
-        "brand": "Provigo",
-        "brand:wikidata": "Q3408306",
-        "brand:wikipedia": "fr:Provigo",
+        "brand": "Maxi",
+        "brand:wikidata": "Q3302441",
         "building": "retail",
         "building:levels": "2",
-        "name": "Provigo",
+        "name": "Maxi",
         "opening_hours": "Mo-Su 08:00-22:00",
         "operator": "Loblaw Companies Limited",
         "roof:levels": "0",
@@ -399,8 +451,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -75.7660341,
-          45.4351329
+          -75.765995,
+          45.4349192
         ]
       }
     },
@@ -450,6 +502,7 @@
         "brand:wikipedia": "fr:Super C (entreprise)",
         "building": "retail",
         "name": "Super C",
+        "opening_hours": "Mo-Su 08:00-22:00",
         "shop": "supermarket"
       },
       "geometry": {
@@ -544,14 +597,18 @@
       "properties": {
         "@id": "way/63155897",
         "addr:housenumber": "375",
+        "addr:postcode": "J9H 1A5",
         "addr:street": "Chemin d'Aylmer",
         "brand": "Provigo",
         "brand:wikidata": "Q3408306",
         "brand:wikipedia": "en:Provigo",
         "building": "retail",
+        "check_date": "2026-09-30",
+        "check_date:opening_hours": "2026-09-30",
         "contact:instagram": "provigolemarcheaylmer",
         "name": "Provigo",
         "name:fr": "Loblaws",
+        "opening_hours": "Mo-Su 08:00-21:00",
         "operator": "Loblaw Companies Limited",
         "phone": "+1-819-682-5450",
         "shop": "supermarket",
@@ -587,8 +644,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -75.5226129,
-          45.4762657
+          -75.5226452,
+          45.476271
         ]
       }
     },
@@ -817,6 +874,7 @@
         "brand:wikidata": "Q3342407",
         "building": "retail",
         "building:levels": "1",
+        "check_date": "2026-06-24",
         "name": "No Frills",
         "opening_hours": "08:00-21:00",
         "shop": "supermarket",
@@ -842,15 +900,46 @@
         "brand:wikipedia": "en:Metro Inc.",
         "building": "retail",
         "name": "Metro",
+        "opening_hours": "Mo-Su 08:00-21:00",
+        "phone": "+1 613-599-0470",
         "shop": "supermarket",
         "source": "CanVec 6.0 - NRCan",
-        "start_date": "1991..1999"
+        "start_date": "1991..1999",
+        "website": "https://www.metro.ca/en/find-a-grocery/269"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
           -75.9072565,
           45.3368786
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68609654",
+      "properties": {
+        "@id": "way/68609654",
+        "addr:housenumber": "1855",
+        "addr:street": "Carling Avenue",
+        "building": "retail",
+        "building:levels": "1",
+        "check_date": "2022-10-20",
+        "ele": "1",
+        "fotoshi:photo": "8K4kNef7NM5wdN8c77GCo7GD",
+        "mapillary": "1262380087510155",
+        "name": "Produce Depot",
+        "opening_hours": "Mo-Fr 08:00-21:00; Sa 08:00-19:00; Su 08:00-18:00",
+        "shop": "greengrocer",
+        "source": "City of Ottawa",
+        "survey:date": "2018-03-30",
+        "website": "https://www.producedepot.ca/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.756933,
+          45.376858
         ]
       }
     },
@@ -886,6 +975,7 @@
         "brand:wikidata": "Q3257626",
         "brand:wikipedia": "en:Loblaws",
         "building": "retail",
+        "check_date": "2026-09-08",
         "name": "Loblaws",
         "shop": "supermarket",
         "source": "City of Ottawa"
@@ -926,15 +1016,23 @@
       "id": "way/68661910",
       "properties": {
         "@id": "way/68661910",
-        "addr:housenumber": "1021",
+        "addr:housenumber": "1055",
+        "addr:postcode": "K1K 3B1",
         "addr:street": "St-Laurent Boulevard",
         "brand": "Marché Adonis",
         "brand:wikidata": "Q20707426",
         "building": "commercial",
-        "check_date": "2023-01-12",
+        "building:levels": "1",
+        "check_date": "2026-09-16",
+        "check_date:opening_hours": "2026-09-16",
+        "level": "1",
         "name": "Marché Adonis",
+        "name:en": "Adonis Supermarket",
+        "opening_hours": "Sa-We 08:00-20:00; Th,Fr 08:00-21:00",
+        "phone": "+1 613-778-8883",
         "shop": "supermarket",
-        "source": "City of Ottawa"
+        "source": "City of Ottawa",
+        "website": "https://www.groupeadonis.ca/en/find-us/marche-adonis-ottawa"
       },
       "geometry": {
         "type": "Point",
@@ -950,6 +1048,7 @@
       "properties": {
         "@id": "way/68710011",
         "addr:housenumber": "20",
+        "addr:postcode": "K1S 1V4",
         "addr:street": "Isabella Street",
         "brand": "Loblaws",
         "brand:wikidata": "Q3257626",
@@ -957,8 +1056,11 @@
         "building": "retail",
         "building:levels": "1",
         "name": "Loblaws",
+        "opening_hours": "Mo-Su 07:00-22:00",
+        "phone": "+1-613-232-4128",
         "shop": "supermarket",
-        "source": "City of Ottawa"
+        "source": "City of Ottawa",
+        "website": "https://www.loblaws.ca/store-locator/details/1095"
       },
       "geometry": {
         "type": "Point",
@@ -984,9 +1086,10 @@
         "brand:wikipedia": "en:Real Canadian Superstore",
         "building": "commercial",
         "building:levels": "2",
-        "check_date": "2023-10-06",
+        "check_date": "2026-08-02",
+        "image:fotoshi": "KpsHQ1tian3JMrP9dxIvPEIh;e0RdPWDJR6kaFa0GFDgY4CpH;CxKL1WZ2AFgdafxhYSz7mMqo",
         "name": "Real Canadian Superstore",
-        "opening_hours": "Mo-Su 07:00-23:00",
+        "opening_hours": "Mo-Su 07:00-23:00; PH off",
         "operator": "Loblaws",
         "phone": "+1 613-722-5890",
         "shop": "supermarket",
@@ -1040,6 +1143,7 @@
         "building": "retail",
         "building:levels": "2",
         "check_date": "2023-03-25",
+        "fotoshi:photo": "gOdcDy1OWha7uaEn6XyHQ5fc;sYZPKmLJemyk4G1x737jVPSO;T2V7rNGmp4Y8CBbtMMGizg0E",
         "mapillary": "319246002977847",
         "name": "Food Basics",
         "shop": "supermarket"
@@ -1057,7 +1161,10 @@
       "id": "way/115636060",
       "properties": {
         "@id": "way/115636060",
+        "addr:city": "Gatineau",
         "addr:housenumber": "1100",
+        "addr:postcode": "J8T 6G3",
+        "addr:province": "Québec",
         "addr:street": "Boulevard Maloney Ouest",
         "brand": "Costco",
         "brand:wikidata": "Q715583",
@@ -1065,9 +1172,10 @@
         "check_date": "2025-12-30",
         "indoor": "room",
         "level": "0",
+        "membership": "required",
         "name": "Costco",
         "name:en": "Costco Wholesale",
-        "name:fr": "Entrepôt Costco",
+        "name:fr": "Costco",
         "opening_hours": "Mo-Fr 09:00-20:30; Sa-Su 09:00-19:00; PH off",
         "operator": "Costco",
         "payment:mastercard": "yes",
@@ -1099,11 +1207,15 @@
         "brand:wikidata": "Q3302441",
         "brand:wikipedia": "en:Maxi (Canadian supermarket)",
         "building": "retail",
+        "check_date": "2026-11-08",
+        "check_date:opening_hours": "2026-11-08",
         "mapillary": "340530607677449",
         "name": "Maxi",
+        "opening_hours": "Mo-Su 08:00-22:00",
         "operator": "Loblaw Companies Limited",
+        "phone": "+1 819-777-6551",
         "shop": "supermarket",
-        "website": "https://www.maxi.ca/"
+        "website": "https://www.maxi.ca/fr/store-locator/details/8702"
       },
       "geometry": {
         "type": "Point",
@@ -1207,16 +1319,22 @@
         "@id": "way/140253332",
         "addr:city": "Gatineau",
         "addr:housenumber": "725",
+        "addr:postcode": "J8Y 6T9",
         "addr:source": "Gatineau.ca/donneesouvertes 08Aug2015",
         "addr:street": "Boulevard de la Carrière",
         "brand": "Super C",
         "brand:wikidata": "Q3504127",
         "brand:wikipedia": "en:Super C (supermarket)",
         "building": "retail",
+        "check_date": "2026-11-08",
+        "check_date:opening_hours": "2026-11-08",
         "name": "Super C",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "phone": "+1-819-595-1344",
         "shop": "supermarket",
         "source": "Bing",
-        "toilets": "yes"
+        "toilets": "yes",
+        "website": "https://www.superc.ca/trouver-une-epicerie/267"
       },
       "geometry": {
         "type": "Point",
@@ -1308,6 +1426,37 @@
     },
     {
       "type": "Feature",
+      "id": "way/144460122",
+      "properties": {
+        "@id": "way/144460122",
+        "addr:housenumber": "500",
+        "addr:postcode": "K2T 1B6",
+        "addr:street": "Earl Grey Drive",
+        "brand": "Walmart",
+        "brand:wikidata": "Q483551",
+        "brand:wikipedia": "en:Walmart",
+        "building": "retail",
+        "check_date": "2026-05-01",
+        "name": "Walmart",
+        "operator": "Walmart",
+        "operator:wikidata": "Q483551",
+        "operator:wikipedia": "en:Walmart",
+        "shop": "department_store",
+        "start_date": "1991..1999",
+        "website": "https://www.walmart.ca/en/stores-near-me/kanata-ontario-3134",
+        "website:en": "https://www.walmart.ca/en/stores-near-me/kanata-ontario-3134",
+        "website:fr": "https://www.walmart.ca/fr/magasins-pres-de-chez-moi/kanata-ontario-3134"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.9128785,
+          45.3112145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/151678438",
       "properties": {
         "@id": "way/151678438",
@@ -1380,11 +1529,13 @@
         "building:colour": "gray",
         "building:levels": "1",
         "check_date": "2025-12-06",
+        "image:fotoshi": "vTI0D8pX7PRsPXTF8aoAFyIm",
         "name": "Metro",
         "opening_hours": "Mo-Su 07:00-23:00",
         "payment:cash": "yes",
         "payment:credit_cards": "yes",
         "payment:debit_cards": "yes",
+        "ref:fotoshi": "W1zNuNbaAb4FOKUtex",
         "shop": "supermarket",
         "source": "City of Ottawa"
       },
@@ -1440,7 +1591,7 @@
         "building:levels": "2",
         "diet:kosher": "yes",
         "name": "Loblaws",
-        "opening_hours": "7:00-22:00",
+        "opening_hours": "07:00-22:00",
         "phone": "+1 613-723-3200",
         "shop": "supermarket",
         "source": "City of Ottawa",
@@ -1584,7 +1735,7 @@
         "addr:housenumber": "499",
         "addr:postcode": "J8T 0B3",
         "addr:street": "Boulevard Gréber",
-        "brand": "Metro",
+        "brand": "Super C",
         "brand:wikidata": "Q3504127",
         "brand:wikipedia": "fr:Super C (entreprise)",
         "building": "yes",
@@ -1610,15 +1761,19 @@
       "properties": {
         "@id": "way/163763103",
         "addr:housenumber": "22",
+        "addr:postcode": "J8T 4R7",
         "addr:street": "Rue des Flandres",
-        "brand": "Provigo",
-        "brand:wikidata": "Q3408306",
-        "brand:wikipedia": "en:Provigo",
+        "brand": "Maxi",
+        "brand:wikidata": "Q3302441",
         "building": "retail",
-        "name": "Provigo",
-        "opening_hours": "Mo-Su 07:00-23:00",
+        "check_date": "2026-10-06",
+        "check_date:opening_hours": "2026-10-06",
+        "name": "Maxi",
+        "opening_hours": "Mo-Su 08:00-22:00",
+        "phone": "+1 819-568-5545",
         "shop": "supermarket",
-        "source": "Bing"
+        "source": "Bing",
+        "website": "https://www.maxi.ca/fr/store-locator/details/7572"
       },
       "geometry": {
         "type": "Point",
@@ -1643,10 +1798,14 @@
         "brand:wikidata": "Q3504127",
         "building": "retail",
         "building:levels": "1",
+        "check_date": "2026-11-08",
+        "check_date:opening_hours": "2026-11-08",
         "name": "Super C",
+        "opening_hours": "Mo-Su 08:00-22:00",
         "phone": "+1 819-561-3772",
         "shop": "supermarket",
-        "source": "Bing"
+        "source": "Bing",
+        "website": "https://www.superc.ca/en/find-a-grocery/6144"
       },
       "geometry": {
         "type": "Point",
@@ -1758,6 +1917,40 @@
         "coordinates": [
           -76.121342,
           45.134167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/168125425",
+      "properties": {
+        "@id": "way/168125425",
+        "addr:city": "Gatineau",
+        "addr:housenumber": "51",
+        "addr:postcode": "J8T 0B5",
+        "addr:province": "Québec",
+        "addr:street": "Boulevard de la Gappe",
+        "brand": "Walmart",
+        "brand:wikidata": "Q483551",
+        "brand:wikipedia": "fr:Walmart",
+        "building": "retail",
+        "name": "Walmart",
+        "old_name": "Wal-Mart",
+        "opening_hours": "Mo-Fr 08:00-21:00; Sa-Su 08:00-17:00",
+        "operator": "Walmart Canada",
+        "operator:wikipedia": "fr:Walmart Canada",
+        "phone": "+1-819-246-4633",
+        "shop": "department_store",
+        "source": "http://www.walmart.ca/fr/walmart-gatineau-west-supercentre/1086",
+        "website": "https://www.walmart.ca/en/stores-near-me/gatineau-west-qc-1086",
+        "website:en": "https://www.walmart.ca/en/stores-near-me/gatineau-west-qc-1086",
+        "website:fr": "https://www.walmart.ca/fr/magasins-pres-de-chez-moi/gatineau-west-qc-1086"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.7199846,
+          45.4647762
         ]
       }
     },
@@ -2414,10 +2607,12 @@
         "brand:wikipedia": "fr:Maxi (supermarché)",
         "building": "retail",
         "building:levels": "1",
-        "check_date": "2026-04-06",
+        "check_date": "2026-09-28",
         "name": "Maxi",
         "opening_hours": "Mo-Su 08:00-22:00",
+        "phone": "+1 819-684-5995",
         "shop": "supermarket",
+        "website": "https://www.maxi.ca/fr/store-locator/details/8711",
         "wheelchair": "yes"
       },
       "geometry": {
@@ -2442,6 +2637,7 @@
         "building:start_date": "2015..2017",
         "name": "Costco",
         "operator": "Costco",
+        "roof:shape": "flat",
         "shop": "wholesale",
         "website": "https://www.costco.ca/warehouse-locations/barrhaven-nepean-on-1263.html",
         "padestrian_category": "costco_warehouse"
@@ -2568,15 +2764,14 @@
       "properties": {
         "@id": "way/449069356",
         "addr:housenumber": "700",
+        "addr:postcode": "K2L 4H4",
         "addr:street": "Terry Fox Drive",
-        "brand": "Sobeys",
-        "brand:wikidata": "Q1143340",
-        "brand:wikipedia": "en:Sobeys",
+        "brand": "Farm Boy",
+        "brand:wikidata": "Q5435469",
         "building": "retail",
-        "name": "Sobeys",
-        "shop": "supermarket",
-        "source": "City of Ottawa",
-        "start_date": "1999..2002"
+        "check_date": "2026-07-22",
+        "name": "Farm Boy",
+        "shop": "supermarket"
       },
       "geometry": {
         "type": "Point",
@@ -2623,15 +2818,18 @@
       "properties": {
         "@id": "way/466704822",
         "addr:housenumber": "1980",
+        "addr:postcode": "K1J 9L3",
         "addr:street": "Ogilvie Road",
         "brand": "Walmart",
         "brand:wikidata": "Q483551",
         "brand:wikipedia": "en:Walmart",
         "building": "commercial",
         "name": "Walmart Supercentre",
+        "opening_hours": "Mo-Su 07:00-22:00",
         "operator": "Walmart",
         "operator:wikidata": "Q483551",
         "operator:wikipedia": "en:Walmart",
+        "phone": "+1-613-842-0111",
         "shop": "supermarket",
         "toilets": "yes",
         "website": "https://www.walmart.ca/en/stores-near-me/gloucester-1158",
@@ -3154,6 +3352,34 @@
     },
     {
       "type": "Feature",
+      "id": "way/483215218",
+      "properties": {
+        "@id": "way/483215218",
+        "addr:city": "Ottawa",
+        "addr:housenumber": "2446",
+        "addr:postcode": "K1V 1A4",
+        "addr:province": "ON",
+        "addr:street": "Bank Street",
+        "building": "retail",
+        "check_date": "2026-12-12",
+        "check_date:opening_hours": "2026-12-12",
+        "email": "southbank@producedepot.ca",
+        "name": "Produce Depot",
+        "opening_hours": "Mo-Fr 08:00-19:00; Sa 08:00-19:00; Su 08:00-18:00",
+        "phone": "+1 613-521-9653",
+        "shop": "greengrocer",
+        "website": "https://producedepot.ca/"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.6453444,
+          45.3525257
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "way/484009059",
       "properties": {
         "@id": "way/484009059",
@@ -3235,7 +3461,7 @@
         "building": "commercial",
         "check_date": "2025-01-28",
         "name": "Green Fresh Supermarket Kanata",
-        "phone": "+16138310088",
+        "phone": "+1 613-831-0088",
         "shop": "supermarket",
         "source": "City of Ottawa",
         "start_date": "2011..2014"
@@ -3338,6 +3564,7 @@
         "brand:wikipedia": "en:FreshCo",
         "building": "retail",
         "building:levels": "1",
+        "check_date": "2026-06-25",
         "mapillary": "1448110682196338",
         "name": "FreshCo",
         "opening_hours": "08:00-22:00",
@@ -3417,7 +3644,7 @@
         "brand:wikipedia": "en:Metro Inc.",
         "building": "retail",
         "building:levels": "1",
-        "check_date": "2023-12-29",
+        "check_date": "2026-06-24",
         "name": "Metro",
         "opening_hours": "Mo-Fr 08:00-22:00; Sa-Su 08:00-21:00",
         "shop": "supermarket",
@@ -3456,6 +3683,32 @@
         "coordinates": [
           -75.7099384,
           45.2738865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/576378471",
+      "properties": {
+        "@id": "way/576378471",
+        "addr:housenumber": "1547",
+        "addr:street": "Merivale Road",
+        "addr:unit": "6",
+        "building": "retail",
+        "building:levels": "1",
+        "check_date": "2026-06-25",
+        "cuisine": "indian",
+        "name": "The Indian Supermarket",
+        "opening_hours": "Mo-Su 10:00-21:00",
+        "operator": "10:00-21:00",
+        "self_checkout": "no",
+        "shop": "supermarket"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.7340904,
+          45.3545989
         ]
       }
     },
@@ -3577,8 +3830,11 @@
         "brand:wikipedia": "en:Metro Inc.",
         "building": "commercial",
         "building:levels": "1",
+        "check_date": "2026-08-23",
+        "check_date:opening_hours": "2026-08-23",
         "mapillary": "138687368194530",
         "name": "Metro",
+        "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-20:00",
         "shop": "supermarket",
         "source": "City of Ottawa",
         "survey:date": "2019-04-08",
@@ -3638,8 +3894,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -75.3740026,
-          45.2570184
+          -75.3739613,
+          45.2570044
         ]
       }
     },
@@ -3656,7 +3912,7 @@
         "indoor": "room",
         "level": "0",
         "name": "Walmart Supercentre",
-        "opening_hours": "Mo-Su 7:00-22:00; PH off",
+        "opening_hours": "Mo-Su 07:00-22:00; PH off",
         "shop": "supermarket",
         "website": "https://www.walmart.ca/en/stores-near-me/ottawa-c-1200",
         "website:en": "https://www.walmart.ca/en/stores-near-me/ottawa-c-1200",
@@ -3681,6 +3937,7 @@
         "brand": "Your Independent Grocer",
         "brand:wikidata": "Q8058833",
         "brand:wikipedia": "en:Your Independent Grocer",
+        "image:fotoshi": "CjLVFQ26A4qtZbZHkuAafRH8",
         "indoor": "room",
         "level": "0",
         "name": "Your Independent Grocer",
@@ -3865,14 +4122,16 @@
       "id": "way/671009986",
       "properties": {
         "@id": "way/671009986",
+        "addr:city": "Gatineau",
         "addr:housenumber": "920",
         "addr:postcode": "J8T 3R6",
+        "addr:province": "Québec",
         "addr:street": "Boulevard Maloney Ouest",
         "brand": "Marché Adonis",
         "brand:wikidata": "Q20707426",
         "building": "retail",
         "building:levels": "1",
-        "name": "Adonis",
+        "name": "Marché Adonis",
         "opening_hours": "Sa-We 08:00-20:00; Th-Fr 08:00-21:00",
         "phone": "+1-819-317-1737",
         "roof:shape": "flat",
@@ -3894,9 +4153,12 @@
       "id": "way/692867692",
       "properties": {
         "@id": "way/692867692",
+        "check_date": "2026-06-08",
+        "contact:facebook": "lemarchewakim",
         "indoor": "room",
         "level": "0",
         "name": "Marché Wakim",
+        "phone": "+1 819-525-6555",
         "shop": "supermarket"
       },
       "geometry": {
@@ -4121,6 +4383,7 @@
         "brand:wikidata": "Q3342407",
         "brand:wikipedia": "en:No Frills (grocery store)",
         "building": "yes",
+        "fotoshi": "BHGIuOY5i7f6xbCmNj0mGmGa",
         "name": "No Frills",
         "shop": "supermarket",
         "source": "City of Ottawa"

@@ -1,0 +1,7414 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/10092414784",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/10092414784"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.653512,
+          45.427729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1036649617",
+      "properties": {
+        "name": "Ottawa Public Library - North Gower Branch",
+        "kind": "library",
+        "osm_id": "node/1036649617"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.717523,
+          45.132897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1036649623",
+      "properties": {
+        "name": "Ottawa Public Library - Ruth E. Dickinson Branch",
+        "kind": "library",
+        "osm_id": "node/1036649623"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.761747,
+          45.27984
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1036653494",
+      "properties": {
+        "name": "Ottawa Public Library - St-Laurent Branch",
+        "kind": "library",
+        "osm_id": "node/1036653494"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.64783,
+          45.4365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10713384725",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/10713384725"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.608037,
+          45.418274
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10882195152",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/10882195152"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.678376,
+          45.410173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10927013006",
+      "properties": {
+        "name": "Kanata North Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/10927013006"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.934304,
+          45.312519
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11143748357",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/11143748357"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.926302,
+          45.323419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11197664025",
+      "properties": {
+        "name": "Healthmed",
+        "kind": "pharmacy",
+        "osm_id": "node/11197664025"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.738476,
+          45.271737
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1143314023",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/1143314023"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.705708,
+          45.407189
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11461055306",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "node/11461055306"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.823627,
+          45.325014
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11860317254",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/11860317254"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.72817,
+          45.401308
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12335908486",
+      "properties": {
+        "name": "Pharmagora",
+        "kind": "pharmacy",
+        "osm_id": "node/12335908486"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.798913,
+          45.434452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12410415367",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/12410415367"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.63388,
+          45.45232
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12492670790",
+      "properties": {
+        "name": "Pharmacie Joëlle Jammal",
+        "kind": "pharmacy",
+        "osm_id": "node/12492670790"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.680007,
+          45.485802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12639712243",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/12639712243"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.632716,
+          45.452914
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12718474959",
+      "properties": {
+        "name": "Pharmacie Costco",
+        "kind": "pharmacy",
+        "osm_id": "node/12718474959"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.699622,
+          45.474815
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12718504627",
+      "properties": {
+        "name": "Costco Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/12718504627"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.603653,
+          45.435466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12997429378",
+      "properties": {
+        "name": "Chinatown ideal pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/12997429378"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.709156,
+          45.409945
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13078318595",
+      "properties": {
+        "name": "Westboro Ideal Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/13078318595"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.750026,
+          45.396873
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13441792074",
+      "properties": {
+        "name": "St. Mary Pharmacy & Family Clinic",
+        "kind": "pharmacy",
+        "osm_id": "node/13441792074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.689789,
+          45.426898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13526813503",
+      "properties": {
+        "name": "Bibliothèque Lucy-Faris",
+        "kind": "library",
+        "osm_id": "node/13526813503"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.844707,
+          45.395117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13534731206",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/13534731206"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.735146,
+          45.386211
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13799580401",
+      "properties": {
+        "name": "Ottawa Outdoor Gear Library",
+        "kind": "library",
+        "osm_id": "node/13799580401"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.706146,
+          45.413364
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13850514429",
+      "properties": {
+        "name": "Panorama Wellness Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/13850514429"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.943784,
+          45.298918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13959972910",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/13959972910"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.702652,
+          45.368138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13968682298",
+      "properties": {
+        "name": "Bookmobile Stop",
+        "kind": "library",
+        "osm_id": "node/13968682298"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.702877,
+          45.359097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14173929987",
+      "properties": {
+        "name": "Ottawa Wellness Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/14173929987"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.746048,
+          45.284855
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14181592012",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/14181592012"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.639276,
+          45.411099
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14414045050",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "node/14414045050"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.747718,
+          45.380438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14437356042",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "node/14437356042"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.913419,
+          45.281433
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1456261151",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "node/1456261151"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.784786,
+          45.437903
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1559365042",
+      "properties": {
+        "name": "Bibliothèque Aurélien-Doucet",
+        "kind": "library",
+        "osm_id": "node/1559365042"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.766462,
+          45.46015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1568040020",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/1568040020"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.133372,
+          45.142743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1586466719",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/1586466719"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.567165,
+          45.430997
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1648586101",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/1648586101"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.1401,
+          45.135538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1659867650",
+      "properties": {
+        "name": "Greenberg Families Library",
+        "kind": "library",
+        "osm_id": "node/1659867650"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.752128,
+          45.376178
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1683695246",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/1683695246"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.757007,
+          45.390351
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1722492792",
+      "properties": {
+        "name": "Proxim",
+        "kind": "pharmacy",
+        "osm_id": "node/1722492792"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.794877,
+          45.503562
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1806779203",
+      "properties": {
+        "name": "Your Independent Grocer Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/1806779203"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.697862,
+          45.270558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/1959734231",
+      "properties": {
+        "name": "SDG Library - Avonmore Branch",
+        "kind": "library",
+        "osm_id": "node/1959734231"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.971366,
+          45.171215
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2037688842",
+      "properties": {
+        "name": "First Care Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/2037688842"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.620805,
+          45.369785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2088038851",
+      "properties": {
+        "name": "Walkley Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/2088038851"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.646481,
+          45.376672
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2088038890",
+      "properties": {
+        "name": "Shas Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/2088038890"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.653534,
+          45.373587
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2104707492",
+      "properties": {
+        "name": "The Glebe Apothecary",
+        "kind": "pharmacy",
+        "osm_id": "node/2104707492"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.688661,
+          45.403248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2141421763",
+      "properties": {
+        "name": "DRUG Store Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/2141421763"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.747741,
+          45.394317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2156864665",
+      "properties": {
+        "name": "Watsons",
+        "kind": "pharmacy",
+        "osm_id": "node/2156864665"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.736405,
+          45.398617
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2450668992",
+      "properties": {
+        "name": "Ottawa Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/2450668992"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.710546,
+          45.409721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/252149567",
+      "properties": {
+        "name": "Ottawa Public Library - Nepean Centrepointe Branch",
+        "kind": "library",
+        "osm_id": "node/252149567"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.762773,
+          45.344395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2784047711",
+      "properties": {
+        "name": "Chelsea Public Library",
+        "kind": "library",
+        "osm_id": "node/2784047711"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.79578,
+          45.503978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/286076555",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "node/286076555"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.29201,
+          45.271051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2963969588",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/2963969588"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.664597,
+          45.434523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3052771004",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/3052771004"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.684506,
+          45.429059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3103074406",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "node/3103074406"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.688811,
+          45.493726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3284584512",
+      "properties": {
+        "name": "Morisset Library",
+        "kind": "library",
+        "osm_id": "node/3284584512"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.684192,
+          45.423303
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3284592300",
+      "properties": {
+        "name": "Brian Dickson Law Library",
+        "kind": "library",
+        "osm_id": "node/3284592300"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.682547,
+          45.423908
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3429368704",
+      "properties": {
+        "name": "Pharmacie La Paix",
+        "kind": "pharmacy",
+        "osm_id": "node/3429368704"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.650323,
+          45.431848
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3671177077",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/3671177077"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.693289,
+          45.412093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3690440653",
+      "properties": {
+        "name": "Proxim",
+        "kind": "pharmacy",
+        "osm_id": "node/3690440653"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.720184,
+          45.43045
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3690473477",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "node/3690473477"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.651036,
+          45.492486
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3690504281",
+      "properties": {
+        "name": "Familprix",
+        "kind": "pharmacy",
+        "osm_id": "node/3690504281"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.727467,
+          45.429967
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3690565713",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "node/3690565713"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.733324,
+          45.435196
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3690936032",
+      "properties": {
+        "name": "Clinique Sante",
+        "kind": "pharmacy",
+        "osm_id": "node/3690936032"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.742227,
+          45.447154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3959866393",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "node/3959866393"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.740445,
+          45.386099
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4143839521",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/4143839521"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.229636,
+          45.102917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4147312992",
+      "properties": {
+        "name": "Alliance Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4147312992"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.732438,
+          45.399736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4310300213",
+      "properties": {
+        "name": "Loblaws Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4310300213"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.610384,
+          45.433262
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4310300214",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "node/4310300214"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.609822,
+          45.43285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4333100646",
+      "properties": {
+        "name": "Centrum Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4333100646"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.511813,
+          45.479109
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4441647077",
+      "properties": {
+        "name": "Independent Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4441647077"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.298663,
+          45.541083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4473726477",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/4473726477"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.645078,
+          45.388058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4494695332",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/4494695332"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.692517,
+          45.430332
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4561043620",
+      "properties": {
+        "name": "Campus Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4561043620"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.680432,
+          45.421805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4631106489",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "node/4631106489"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.718683,
+          45.471169
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/465516286",
+      "properties": {
+        "name": "Ottawa Public Library - Main Branch",
+        "kind": "library",
+        "osm_id": "node/465516286"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.695443,
+          45.420291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4782968325",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "node/4782968325"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.696872,
+          45.415682
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4784909437",
+      "properties": {
+        "name": "Sobeys Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4784909437"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.455986,
+          45.469318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4833189638",
+      "properties": {
+        "name": "North Gower Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/4833189638"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.716249,
+          45.130809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5072583215",
+      "properties": {
+        "name": "Alfred Plantagenet Public Library - Plantagenet Branch",
+        "kind": "library",
+        "osm_id": "node/5072583215"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.993944,
+          45.530048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5072589077",
+      "properties": {
+        "name": "Clarence-Rockland Public Library - Rockland Branch",
+        "kind": "library",
+        "osm_id": "node/5072589077"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.285979,
+          45.549971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5201303754",
+      "properties": {
+        "name": "Casselman Public Library",
+        "kind": "library",
+        "osm_id": "node/5201303754"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.085384,
+          45.31655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5201303755",
+      "properties": {
+        "name": "The Nation Public Library - Limoges Branch",
+        "kind": "library",
+        "osm_id": "node/5201303755"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.263415,
+          45.350361
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5201303756",
+      "properties": {
+        "name": "Succursale de St-Albert Branch",
+        "kind": "library",
+        "osm_id": "node/5201303756"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.116742,
+          45.257249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5298589078",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "node/5298589078"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.755312,
+          45.44976
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5445740599",
+      "properties": {
+        "name": "Clinic Pharmacy An",
+        "kind": "pharmacy",
+        "osm_id": "node/5445740599"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.7116,
+          45.40929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5487391450",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/5487391450"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.894911,
+          45.304378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5487655880",
+      "properties": {
+        "name": "Crown Pointe Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5487655880"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.473805,
+          45.481773
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5607256222",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/5607256222"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.757796,
+          45.286644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5622429990",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5622429990"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.693874,
+          45.384464
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5654076512",
+      "properties": {
+        "name": "Pharmacie La Colombe Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5654076512"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.637427,
+          45.444882
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5667233874",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5667233874"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.655678,
+          45.438622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5667366790",
+      "properties": {
+        "name": "Respect Rx",
+        "kind": "pharmacy",
+        "osm_id": "node/5667366790"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.6686,
+          45.433495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5667458689",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/5667458689"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.681322,
+          45.430784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5668279499",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "node/5668279499"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.703099,
+          45.417704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5672984192",
+      "properties": {
+        "name": "Whitehaven Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5672984192"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.774555,
+          45.368812
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5674009492",
+      "properties": {
+        "name": "Whole Health Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5674009492"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.687321,
+          45.401449
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5676880043",
+      "properties": {
+        "name": "Opal Wellness Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5676880043"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.681507,
+          45.392166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5689366250",
+      "properties": {
+        "name": "Pharmacie St. Joseph",
+        "kind": "pharmacy",
+        "osm_id": "node/5689366250"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.52553,
+          45.471096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5691211918",
+      "properties": {
+        "name": "Longfields Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5691211918"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.744941,
+          45.284229
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5692990024",
+      "properties": {
+        "name": "Medical Pharmacies",
+        "kind": "pharmacy",
+        "osm_id": "node/5692990024"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.647666,
+          45.401365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5697750392",
+      "properties": {
+        "name": "Ottawa Trans Library",
+        "kind": "library",
+        "osm_id": "node/5697750392"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.722058,
+          45.405921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5724408343",
+      "properties": {
+        "name": "Health Treasure Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5724408343"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.75749,
+          45.286224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5724495148",
+      "properties": {
+        "name": "HealthMed Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5724495148"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.733319,
+          45.368497
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5726053117",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/5726053117"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.735128,
+          45.385347
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5731353227",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5731353227"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.799616,
+          45.335019
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5739418230",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/5739418230"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.675222,
+          45.387849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5756773437",
+      "properties": {
+        "name": "Pharm Can",
+        "kind": "pharmacy",
+        "osm_id": "node/5756773437"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.709291,
+          45.407131
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5759118145",
+      "properties": {
+        "name": "Nepean Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5759118145"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.781798,
+          45.330962
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5774046654",
+      "properties": {
+        "name": "Bayshore Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5774046654"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.805988,
+          45.355088
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5777078827",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/5777078827"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.807335,
+          45.354667
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5799962623",
+      "properties": {
+        "name": "Watson's Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5799962623"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.678041,
+          45.408697
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5820645502",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/5820645502"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.771174,
+          45.370522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5825966449",
+      "properties": {
+        "name": "Capital Home Medical Equipment",
+        "kind": "pharmacy",
+        "osm_id": "node/5825966449"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.693361,
+          45.415358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5825966865",
+      "properties": {
+        "name": "Centretown Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5825966865"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.695591,
+          45.414221
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5834483715",
+      "properties": {
+        "name": "Proactive Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5834483715"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.666349,
+          45.377098
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5834617619",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/5834617619"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.669157,
+          45.380275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5835515525",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "node/5835515525"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.712206,
+          45.40545
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5836744307",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5836744307"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.707211,
+          45.410698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5836744314",
+      "properties": {
+        "name": "HealthMed",
+        "kind": "pharmacy",
+        "osm_id": "node/5836744314"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.70801,
+          45.410354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5842916930",
+      "properties": {
+        "name": "Pharma City Drugstore",
+        "kind": "pharmacy",
+        "osm_id": "node/5842916930"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.76757,
+          45.348916
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5849261806",
+      "properties": {
+        "name": "Kilborn Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5849261806"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.671847,
+          45.384469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5849340772",
+      "properties": {
+        "name": "Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5849340772"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.670784,
+          45.376762
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5857384833",
+      "properties": {
+        "name": "Mona's Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5857384833"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.141532,
+          45.136944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5861176987",
+      "properties": {
+        "name": "Merivale Ideal Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5861176987"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.739065,
+          45.359324
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5862395151",
+      "properties": {
+        "name": "Healthmed Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5862395151"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.643308,
+          45.442765
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5880266274",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5880266274"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.369902,
+          45.257459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5887974212",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "node/5887974212"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.303573,
+          45.268875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5896600067",
+      "properties": {
+        "name": "Taylor Creek Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5896600067"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.485237,
+          45.48865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5897281203",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5897281203"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.762652,
+          45.342981
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5912940527",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5912940527"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.723124,
+          45.334859
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5959563722",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "node/5959563722"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.249284,
+          45.326243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5961900141",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/5961900141"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.496357,
+          45.458836
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5962107004",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/5962107004"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.486125,
+          45.461622
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5987362536",
+      "properties": {
+        "name": "Bibliothèque Maison du Citoyen",
+        "kind": "library",
+        "osm_id": "node/5987362536"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.710907,
+          45.427495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5994231111",
+      "properties": {
+        "name": "McArthur Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/5994231111"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.647684,
+          45.432072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6015802208",
+      "properties": {
+        "name": "Parkway Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6015802208"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.655442,
+          45.431853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6061073637",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/6061073637"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.987714,
+          45.540295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6093977207",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "node/6093977207"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.693965,
+          45.419191
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6117201981",
+      "properties": {
+        "name": "Canotek Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6117201981"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.583514,
+          45.454853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6176686027",
+      "properties": {
+        "name": "Ottawa Public Library - Constance Bay Branch",
+        "kind": "library",
+        "osm_id": "node/6176686027"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.093327,
+          45.49922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6181547523",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/6181547523"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.690236,
+          45.371932
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6187087951",
+      "properties": {
+        "name": "SDG Library - Crysler Branch",
+        "kind": "library",
+        "osm_id": "node/6187087951"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.153651,
+          45.216227
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6187145996",
+      "properties": {
+        "name": "Medicaid Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6187145996"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.150971,
+          45.216304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6196830193",
+      "properties": {
+        "name": "Woodroffe Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6196830193"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.750119,
+          45.331331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6197309349",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6197309349"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.508724,
+          45.450826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6250096434",
+      "properties": {
+        "name": "Beausejour Clinic Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6250096434"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.520572,
+          45.476792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6266683764",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/6266683764"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.54457,
+          45.46383
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6281701251",
+      "properties": {
+        "name": "Pharmacie Michel Quesnel",
+        "kind": "pharmacy",
+        "osm_id": "node/6281701251"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.700871,
+          45.472753
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6283666906",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "node/6283666906"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.698309,
+          45.479541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6337210753",
+      "properties": {
+        "name": "Healthmed Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6337210753"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.728771,
+          45.292104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6354880912",
+      "properties": {
+        "name": "Stittsville Whole Health Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6354880912"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.91613,
+          45.255291
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392120588",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392120588"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.649523,
+          45.413469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392120591",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392120591"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.678981,
+          45.384974
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392120592",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392120592"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.611153,
+          45.43154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392265075",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392265075"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.738763,
+          45.363276
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392275058",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392275058"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.719444,
+          45.464651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392308007",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392308007"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.675333,
+          45.481194
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392308018",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392308018"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.771364,
+          45.43557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392325464",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392325464"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.805601,
+          45.347419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392325471",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392325471"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.654161,
+          45.354467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392347243",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392347243"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.871628,
+          45.275281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6392347260",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6392347260"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.740226,
+          45.271732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6407082584",
+      "properties": {
+        "name": "Russell Public Library - Embrun Branch",
+        "kind": "library",
+        "osm_id": "node/6407082584"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.27263,
+          45.27651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6414973279",
+      "properties": {
+        "name": "The Medicine Shoppe",
+        "kind": "pharmacy",
+        "osm_id": "node/6414973279"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.69678,
+          45.412722
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6418676190",
+      "properties": {
+        "name": "SDG Library - Finch Branch",
+        "kind": "library",
+        "osm_id": "node/6418676190"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.087987,
+          45.14396
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6418676197",
+      "properties": {
+        "name": "SDG Library - Chesterville Branch",
+        "kind": "library",
+        "osm_id": "node/6418676197"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.22906,
+          45.101639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6475750181",
+      "properties": {
+        "name": "Richmond Village Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6475750181"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.83944,
+          45.193668
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6476526964",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/6476526964"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.846057,
+          45.190173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6504997172",
+      "properties": {
+        "name": "Proxim",
+        "kind": "pharmacy",
+        "osm_id": "node/6504997172"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.732192,
+          45.445161
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6515184063",
+      "properties": {
+        "name": "Proxim",
+        "kind": "pharmacy",
+        "osm_id": "node/6515184063"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.823675,
+          45.396154
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6516670663",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "node/6516670663"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.723429,
+          45.390876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6564734756",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/6564734756"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.087166,
+          45.313568
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6575186286",
+      "properties": {
+        "name": "Proxim — Fadila Benabdeslam",
+        "kind": "pharmacy",
+        "osm_id": "node/6575186286"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.77122,
+          45.537537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6591656114",
+      "properties": {
+        "name": "Nutrichem",
+        "kind": "pharmacy",
+        "osm_id": "node/6591656114"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.788093,
+          45.362801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6591722041",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "node/6591722041"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.662446,
+          45.369583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6591958132",
+      "properties": {
+        "name": "Wholehealth Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6591958132"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.670309,
+          45.443375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6600368485",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/6600368485"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.301733,
+          45.542032
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6621451564",
+      "properties": {
+        "name": "Trainyards Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6621451564"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.645703,
+          45.414656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6652400124",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/6652400124"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.685162,
+          45.428826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6658553177",
+      "properties": {
+        "name": "Pharmacie Michel Quesnel",
+        "kind": "pharmacy",
+        "osm_id": "node/6658553177"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.743617,
+          45.443141
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6665870118",
+      "properties": {
+        "name": "Osgoode Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6665870118"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.60351,
+          45.149133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6682365650",
+      "properties": {
+        "name": "Best Care Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6682365650"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.495405,
+          45.458912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6699497141",
+      "properties": {
+        "name": "Christian Science Reading Room",
+        "kind": "library",
+        "osm_id": "node/6699497141"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.694128,
+          45.420734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/670969104",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/670969104"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.83242,
+          45.324467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6715925957",
+      "properties": {
+        "name": "Bibliothèque Manise-Morin",
+        "kind": "library",
+        "osm_id": "node/6715925957"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.415771,
+          45.544002
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6719002788",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "node/6719002788"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.714184,
+          45.426462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6747817904",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/6747817904"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.724942,
+          45.403688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6754681491",
+      "properties": {
+        "name": "Algonquin College Library",
+        "kind": "library",
+        "osm_id": "node/6754681491"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.757624,
+          45.348413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6960840873",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "node/6960840873"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.181778,
+          45.233952
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6960899964",
+      "properties": {
+        "name": "Almonte Pharmacy & Health Centre",
+        "kind": "pharmacy",
+        "osm_id": "node/6960899964"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.183548,
+          45.232594
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6985147840",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/6985147840"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.743162,
+          45.268138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7006557390",
+      "properties": {
+        "name": "Loblaws Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7006557390"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.759346,
+          45.351751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7039167452",
+      "properties": {
+        "name": "Pharmacie Jean-François Graillon, Inc",
+        "kind": "pharmacy",
+        "osm_id": "node/7039167452"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.687704,
+          45.491174
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7177395920",
+      "properties": {
+        "name": "WholeHealth Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7177395920"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.62121,
+          45.430729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7215045267",
+      "properties": {
+        "name": "Ottawa Public Library - Greenboro Branch",
+        "kind": "library",
+        "osm_id": "node/7215045267"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.63558,
+          45.363517
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341061349",
+      "properties": {
+        "name": "Costco Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341061349"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.913757,
+          45.302888
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341061350",
+      "properties": {
+        "name": "The Drug Store Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341061350"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.928463,
+          45.268931
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341061352",
+      "properties": {
+        "name": "Sobeys Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341061352"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.933847,
+          45.358093
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341566265",
+      "properties": {
+        "name": "Drugstore Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341566265"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.866882,
+          45.282479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341566267",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/7341566267"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.908421,
+          45.335471
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341573273",
+      "properties": {
+        "name": "Green Valley Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341573273"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.704675,
+          45.376367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341573274",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341573274"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.735633,
+          45.361639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341573275",
+      "properties": {
+        "name": "Costco Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341573275"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.722461,
+          45.337424
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341573276",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341573276"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.73079,
+          45.351072
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341573277",
+      "properties": {
+        "name": "Drugstore Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341573277"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.746835,
+          45.267839
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341573278",
+      "properties": {
+        "name": "Costco Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341573278"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.783716,
+          45.268172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652359",
+      "properties": {
+        "name": "Smyth Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652359"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.624931,
+          45.401539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652360",
+      "properties": {
+        "name": "Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652360"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.624633,
+          45.417432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652362",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652362"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.696517,
+          45.414883
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652363",
+      "properties": {
+        "name": "Riverside Drugstore",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652363"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.668284,
+          45.397137
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652364",
+      "properties": {
+        "name": "Drugstore Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652364"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.663319,
+          45.372119
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652365",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652365"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.661626,
+          45.367965
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652366",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652366"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.657105,
+          45.357723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341652367",
+      "properties": {
+        "name": "Wellington Drug Store",
+        "kind": "pharmacy",
+        "osm_id": "node/7341652367"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.731418,
+          45.400081
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658229",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658229"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.214603,
+          45.507549
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658230",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658230"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.306385,
+          45.531966
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658236",
+      "properties": {
+        "name": "Walmart Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658236"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.125954,
+          45.133642
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658237",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658237"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.121188,
+          45.134483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658238",
+      "properties": {
+        "name": "Pharmacie Medici Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658238"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.427005,
+          45.422238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658239",
+      "properties": {
+        "name": "Navan Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658239"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.504489,
+          45.427948
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658240",
+      "properties": {
+        "name": "Drug Store Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658240"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.523688,
+          45.459446
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658241",
+      "properties": {
+        "name": "Orleans Integrative Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658241"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.508914,
+          45.480117
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658242",
+      "properties": {
+        "name": "Vantage Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658242"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.547779,
+          45.462096
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658243",
+      "properties": {
+        "name": "St. Laurent Medical Centre Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658243"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.640905,
+          45.429802
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658244",
+      "properties": {
+        "name": "Drugstore Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658244"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.665163,
+          45.429185
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341658245",
+      "properties": {
+        "name": "Loblaw Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7341658245"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.683913,
+          45.430494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7341745845",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "node/7341745845"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.96697,
+          45.172158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/747295198",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/747295198"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.752186,
+          45.392616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7556785024",
+      "properties": {
+        "name": "Bibliothèque Docteur-Jean-Lorrain",
+        "kind": "library",
+        "osm_id": "node/7556785024"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.602615,
+          45.488896
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/766189793",
+      "properties": {
+        "name": "Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/766189793"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.755058,
+          45.377537
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/7752634544",
+      "properties": {
+        "name": "Findlay Creek Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/7752634544"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.591645,
+          45.318755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/775320067",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/775320067"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.690402,
+          45.417704
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/795932428",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "node/795932428"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.733624,
+          45.403354
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/806038904",
+      "properties": {
+        "name": "No Frills Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/806038904"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.52284,
+          45.476325
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8870271465",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/8870271465"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.077032,
+          45.484267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9218173467",
+      "properties": {
+        "name": "Metro",
+        "kind": "pharmacy",
+        "osm_id": "node/9218173467"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.785475,
+          45.365563
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9296868312",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "node/9296868312"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.682496,
+          45.429943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9354054182",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "node/9354054182"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.807735,
+          45.419581
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/957246106",
+      "properties": {
+        "name": "Medicine Shoppe Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/957246106"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.587996,
+          45.452987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9576489725",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "node/9576489725"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.618933,
+          45.401379
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9577913201",
+      "properties": {
+        "name": "SCHS Library",
+        "kind": "library",
+        "osm_id": "node/9577913201"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.827188,
+          45.185927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9611926165",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "node/9611926165"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.683706,
+          45.224248
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9669423307",
+      "properties": {
+        "name": "Orleans Community Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/9669423307"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.521663,
+          45.472404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9674471791",
+      "properties": {
+        "name": "Pharma Land",
+        "kind": "pharmacy",
+        "osm_id": "node/9674471791"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.609711,
+          45.445595
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/968139336",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/968139336"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.699106,
+          45.418344
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/968139350",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "node/968139350"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.698076,
+          45.421092
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/968275867",
+      "properties": {
+        "name": "Real Canadian Superstore",
+        "kind": "pharmacy",
+        "osm_id": "node/968275867"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.494269,
+          45.457008
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/968789724",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "node/968789724"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.70265,
+          45.42024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9690934347",
+      "properties": {
+        "name": "Restore Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/9690934347"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.699526,
+          45.400113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9725477975",
+      "properties": {
+        "name": "Flora Medical Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/9725477975"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.692856,
+          45.410527
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9837422145",
+      "properties": {
+        "name": "Library of Parliament (interim main branch)",
+        "kind": "library",
+        "osm_id": "node/9837422145"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.698583,
+          45.422489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9937462796",
+      "properties": {
+        "name": "Ideal Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "node/9937462796"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.65845,
+          45.437147
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9984168908",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "node/9984168908"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.677766,
+          45.432292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1000909528",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/1000909528"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.359628,
+          45.25853
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1002490111",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/1002490111"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.673529,
+          45.287589
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1005621605",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/1005621605"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.130147,
+          45.143777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1005627793",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/1005627793"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.128898,
+          45.140003
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1014117765",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/1014117765"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.78537,
+          45.364157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/102512846",
+      "properties": {
+        "name": "Carleton Place Public Library",
+        "kind": "library",
+        "osm_id": "way/102512846"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.143895,
+          45.139729
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1084715401",
+      "properties": {
+        "name": "Half Moon Bay Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/1084715401"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.730416,
+          45.243102
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/111609279",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "way/111609279"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.677839,
+          45.438824
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/117384381",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/117384381"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.745251,
+          45.462599
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1236167008",
+      "properties": {
+        "name": "Ottawa Public Library - North Gloucester Branch",
+        "kind": "library",
+        "osm_id": "way/1236167008"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.600725,
+          45.438136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/126463995",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/126463995"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.77955,
+          45.328218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/128127770",
+      "properties": {
+        "name": "Library of Parliament",
+        "kind": "library",
+        "osm_id": "way/128127770"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.700257,
+          45.425514
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/132374602",
+      "properties": {
+        "name": "Pharmacie Stéphanie La Buissonnière",
+        "kind": "pharmacy",
+        "osm_id": "way/132374602"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.767029,
+          45.436621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1342129075",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/1342129075"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.690147,
+          45.37097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/143444500",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/143444500"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.73443,
+          45.360553
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1500948344",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/1500948344"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.479348,
+          45.490271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1501062337",
+      "properties": {
+        "name": "Portobello IDA Compounding Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/1501062337"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.466883,
+          45.46621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/152493248",
+      "properties": {
+        "name": "Ottawa Public Library - Rideau Branch",
+        "kind": "library",
+        "osm_id": "way/152493248"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.683168,
+          45.430122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/153886834",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/153886834"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.465873,
+          45.468063
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/154809442",
+      "properties": {
+        "name": "Ottawa Public Library - Rosemount Branch",
+        "kind": "library",
+        "osm_id": "way/154809442"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.726357,
+          45.401621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163133692",
+      "properties": {
+        "name": "Bibliothèque Guy-Sanche",
+        "kind": "library",
+        "osm_id": "way/163133692"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.682361,
+          45.484241
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163144321",
+      "properties": {
+        "name": "Hôpital de Gatineau",
+        "kind": "hospital",
+        "osm_id": "way/163144321",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.691116,
+          45.493242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163847312",
+      "properties": {
+        "name": "Pharmaprix",
+        "kind": "pharmacy",
+        "osm_id": "way/163847312"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.702506,
+          45.473275
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/166248448",
+      "properties": {
+        "name": "Bibliothèque de Riviera",
+        "kind": "library",
+        "osm_id": "way/166248448"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.724087,
+          45.470333
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/167141603",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/167141603"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.780262,
+          45.434579
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/172232251",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/172232251"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.689755,
+          45.404834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/177067737",
+      "properties": {
+        "name": "Ottawa Public Library - Carp Branch",
+        "kind": "library",
+        "osm_id": "way/177067737"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.046908,
+          45.351155
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/187061632",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/187061632"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.688077,
+          45.489114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/189115093",
+      "properties": {
+        "name": "Ottawa Public Library - Sunnyside Branch",
+        "kind": "library",
+        "osm_id": "way/189115093"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.683805,
+          45.395479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/192000680",
+      "properties": {
+        "name": "Pharmaprix",
+        "kind": "pharmacy",
+        "osm_id": "way/192000680"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.739309,
+          45.47405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/198703351",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/198703351"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.645952,
+          45.377881
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/201467083",
+      "properties": {
+        "name": "The Royal Ottawa Mental Health Centre",
+        "kind": "hospital",
+        "osm_id": "way/201467083",
+        "emergency": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.730834,
+          45.388862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/201851179",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/201851179"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.663621,
+          45.369792
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/218815747",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/218815747"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.804488,
+          45.354846
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/230610467",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/230610467"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.683893,
+          45.39431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/231265164",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/231265164"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.185595,
+          45.234865
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/233810789",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/233810789"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.83578,
+          45.320734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/237125270",
+      "properties": {
+        "name": "Saint-Vincent Hospital",
+        "kind": "hospital",
+        "osm_id": "way/237125270",
+        "emergency": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.70877,
+          45.413319
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/237458280",
+      "properties": {
+        "name": "Ottawa Public Library - Munster Branch",
+        "kind": "library",
+        "osm_id": "way/237458280"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.939155,
+          45.16522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/239254003",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/239254003"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.868441,
+          45.287335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/239366065",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/239366065"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.932677,
+          45.354512
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/244593679",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/244593679"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.516445,
+          45.475134
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/256341848",
+      "properties": {
+        "name": "Mississippi Mills Public Library - Pakenham Branch",
+        "kind": "library",
+        "osm_id": "way/256341848"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.289206,
+          45.33199
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/257107203",
+      "properties": {
+        "name": "Carleton Place & District Memorial Hospital",
+        "kind": "hospital",
+        "osm_id": "way/257107203",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.13678,
+          45.141304
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/262403196",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/262403196"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.082754,
+          45.305712
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/271325626",
+      "properties": {
+        "name": "Brunet",
+        "kind": "pharmacy",
+        "osm_id": "way/271325626"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.840099,
+          45.410947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/288954004",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/288954004"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.768319,
+          45.369605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/292836726",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/292836726"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.66024,
+          45.436292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/302467684",
+      "properties": {
+        "name": "Pharmaprix",
+        "kind": "pharmacy",
+        "osm_id": "way/302467684"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.690429,
+          45.491328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/305802674",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/305802674"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.636535,
+          45.444943
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/305804944",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/305804944"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.646286,
+          45.441786
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/306792587",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/306792587"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.933481,
+          45.35677
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/307654832",
+      "properties": {
+        "name": "Brunet",
+        "kind": "pharmacy",
+        "osm_id": "way/307654832"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.702275,
+          45.488146
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/307806051",
+      "properties": {
+        "name": "Ottawa Public Library - Alta Vista Branch",
+        "kind": "library",
+        "osm_id": "way/307806051"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.661714,
+          45.378116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/308485674",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/308485674"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.598656,
+          45.488326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/313657342",
+      "properties": {
+        "name": "The Perley and Rideau Veteran's Health Centre",
+        "kind": "hospital",
+        "osm_id": "way/313657342",
+        "emergency": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.635705,
+          45.40384
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/314352098",
+      "properties": {
+        "name": "Proxim",
+        "kind": "pharmacy",
+        "osm_id": "way/314352098"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.641113,
+          45.484172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/318061239",
+      "properties": {
+        "name": "Children's Hospital of Eastern Ontario",
+        "kind": "hospital",
+        "osm_id": "way/318061239",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.651376,
+          45.401479
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/320311619",
+      "properties": {
+        "name": "Mississippi Mills Public Library - Almonte Branch",
+        "kind": "library",
+        "osm_id": "way/320311619"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.192803,
+          45.224305
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/321396258",
+      "properties": {
+        "name": "Almonte General Hospital",
+        "kind": "hospital",
+        "osm_id": "way/321396258",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.187974,
+          45.229577
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/323715053",
+      "properties": {
+        "name": "Hôpital Montfort",
+        "kind": "hospital",
+        "osm_id": "way/323715053",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.639357,
+          45.445825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/32526958",
+      "properties": {
+        "name": "Ottawa Public Library - Fitzroy Harbour Branch",
+        "kind": "library",
+        "osm_id": "way/32526958"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.206269,
+          45.470141
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/326313356",
+      "properties": {
+        "name": "Bibliothèque Quyon",
+        "kind": "library",
+        "osm_id": "way/326313356"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.22981,
+          45.518238
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/330063477",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/330063477"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.74565,
+          45.487338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/355151993",
+      "properties": {
+        "name": "Hôpital de Hull",
+        "kind": "hospital",
+        "osm_id": "way/355151993",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.746002,
+          45.444898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/367700117",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/367700117"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.300687,
+          45.540481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/367700137",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/367700137"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.294555,
+          45.546721
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/386971729",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/386971729"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.722981,
+          45.489701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/39560779",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/39560779"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.73061,
+          45.439917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/416980104",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/416980104"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.806714,
+          45.417471
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/430081372",
+      "properties": {
+        "name": "Bibliothèque Lucien-Lalonde",
+        "kind": "library",
+        "osm_id": "way/430081372"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.73562,
+          45.442641
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/448997613",
+      "properties": {
+        "name": "Ottawa Public Library - Greely Branch",
+        "kind": "library",
+        "osm_id": "way/448997613"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.557596,
+          45.26133
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/457623249",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/457623249"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.76994,
+          45.373152
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/464610172",
+      "properties": {
+        "name": "Ottawa Public Library - Metcalfe Village Branch",
+        "kind": "library",
+        "osm_id": "way/464610172"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.469767,
+          45.229616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/469799341",
+      "properties": {
+        "name": "Ottawa Public Library - Richmond Branch",
+        "kind": "library",
+        "osm_id": "way/469799341"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.843865,
+          45.190737
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/469951580",
+      "properties": {
+        "name": "Metcalfe Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/469951580"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.473661,
+          45.235267
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/470053212",
+      "properties": {
+        "name": "Ottawa Public Library - Manotick Branch",
+        "kind": "library",
+        "osm_id": "way/470053212"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.679435,
+          45.230326
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/470053300",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/470053300"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.674565,
+          45.233821
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/470443717",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/470443717"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.751152,
+          45.268214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/470452835",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/470452835"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.718468,
+          45.274362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/470705180",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/470705180"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.4815,
+          45.451378
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/471132699",
+      "properties": {
+        "name": "Ottawa Public Library - Stittsville Branch",
+        "kind": "library",
+        "osm_id": "way/471132699"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.914962,
+          45.254218
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/471920749",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/471920749"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.911986,
+          45.283777
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/472222713",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/472222713"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.558433,
+          45.263841
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/472403372",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/472403372"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.50786,
+          45.453856
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/473049404",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/473049404"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.625971,
+          45.347658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/477536436",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/477536436"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.639233,
+          45.42295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/478374539",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/478374539"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.747489,
+          45.275172
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/478555834",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "way/478555834"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.768169,
+          45.260485
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/478740490",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "way/478740490"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.716745,
+          45.275734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/478766620",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/478766620"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.594243,
+          45.31992
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/478963167",
+      "properties": {
+        "name": "The Ottawa Hospital - Civic Campus",
+        "kind": "hospital",
+        "osm_id": "way/478963167",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.721693,
+          45.39283
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/479399879",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/479399879"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.742283,
+          45.293028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/479808953",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/479808953"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.701562,
+          45.367226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/481456198",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/481456198"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.756624,
+          45.284898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/481693147",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/481693147"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.758502,
+          45.351028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/483215102",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/483215102"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.6447,
+          45.355084
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/484346023",
+      "properties": {
+        "name": "Ottawa Public Library - Orléans Branch",
+        "kind": "library",
+        "osm_id": "way/484346023"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.523837,
+          45.45651
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/484619028",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/484619028"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.60465,
+          45.436561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/484644585",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/484644585"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.638321,
+          45.430292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/485194400",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/485194400"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.624934,
+          45.399566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/485194408",
+      "properties": {
+        "name": "Ottawa Public Library - Elmvale Acres Branch",
+        "kind": "library",
+        "osm_id": "way/485194408"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.625012,
+          45.399978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/485219145",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/485219145"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.671453,
+          45.350128
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/485239235",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/485239235"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.657489,
+          45.358835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/497963139",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "way/497963139"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.484453,
+          45.451162
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/503661840",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/503661840"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.686411,
+          45.283051
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/528170405",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/528170405"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.517126,
+          45.478249
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/537152652",
+      "properties": {
+        "name": "Centre Hospitalier Pierre-Janet",
+        "kind": "hospital",
+        "osm_id": "way/537152652",
+        "emergency": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.740117,
+          45.425837
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/537538736",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/537538736"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.931949,
+          45.268338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/545573666",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/545573666"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.780748,
+          45.324761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/551780134",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/551780134"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.733166,
+          45.353717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/560871090",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/560871090"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.682365,
+          45.223226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/562762397",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/562762397"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.66889,
+          45.379268
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/564537112",
+      "properties": {
+        "name": "Ottawa Public Library - Vernon Branch",
+        "kind": "library",
+        "osm_id": "way/564537112"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.46366,
+          45.163328
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/567230326",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/567230326"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.918778,
+          45.311374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/570367966",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/570367966"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.817827,
+          45.329515
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/573225433",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/573225433"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.731111,
+          45.344742
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/573799360",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/573799360"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.597793,
+          45.451476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/575408925",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "way/575408925"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.732729,
+          45.379647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/576122574",
+      "properties": {
+        "name": "Ottawa Public Library - Beaverbrook Branch",
+        "kind": "library",
+        "osm_id": "way/576122574"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.895375,
+          45.321889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/576378458",
+      "properties": {
+        "name": "Ottawa Public Library - Emerald Plaza Branch",
+        "kind": "library",
+        "osm_id": "way/576378458"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.733377,
+          45.354899
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/576873983",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/576873983"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.670333,
+          45.380555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/578263656",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/578263656"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.536873,
+          45.479951
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/578272905",
+      "properties": {
+        "name": "Promed Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/578272905"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.664294,
+          45.373432
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/583053809",
+      "properties": {
+        "name": "Greenboro Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/583053809"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.646596,
+          45.363937
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/583075395",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/583075395"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.643619,
+          45.354296
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/583792601",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/583792601"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.630358,
+          45.445698
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/584505156",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/584505156"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.835416,
+          45.396756
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/584815451",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/584815451"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.542123,
+          45.465059
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/587602384",
+      "properties": {
+        "name": "Ottawa Public Library - Blackburn Hamlet Branch",
+        "kind": "library",
+        "osm_id": "way/587602384"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.564447,
+          45.430619
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/587769304",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/587769304"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.562647,
+          45.431131
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/587955604",
+      "properties": {
+        "name": "Baseline Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/587955604"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.787485,
+          45.341653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/590820287",
+      "properties": {
+        "name": "Queensway Carleton Hospital",
+        "kind": "hospital",
+        "osm_id": "way/590820287",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.807544,
+          45.335097
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/591675214",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/591675214"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.879808,
+          45.301767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/591866038",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/591866038"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.488001,
+          45.458539
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/591917940",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/591917940"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.929909,
+          45.265214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/593903174",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/593903174"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.595754,
+          45.445973
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/593971608",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/593971608"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.698213,
+          45.269397
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/599071839",
+      "properties": {
+        "name": "Marina Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/599071839"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.734607,
+          45.351349
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/603914588",
+      "properties": {
+        "name": "Click Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/603914588"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.884917,
+          45.299688
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/604059114",
+      "properties": {
+        "name": "Hunt Club Pharmacy & Compounding Centre (PharmaChoice)",
+        "kind": "pharmacy",
+        "osm_id": "way/604059114"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.649076,
+          45.353316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/604061483",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/604061483"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.645794,
+          45.348346
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/604084507",
+      "properties": {
+        "name": "Aspire Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/604084507"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.668705,
+          45.342678
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/605069156",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/605069156"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.622097,
+          45.395264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/605276183",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/605276183"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.306736,
+          45.268295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/605371383",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/605371383"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.677004,
+          45.385628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/605393487",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/605393487"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.877727,
+          45.301811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/605683130",
+      "properties": {
+        "name": "Russell Public Library - Russell Branch",
+        "kind": "library",
+        "osm_id": "way/605683130"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.360464,
+          45.261909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/607739748",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/607739748"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.639987,
+          45.427895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/617206857",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/617206857"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.67107,
+          45.383583
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/620180742",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "way/620180742"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.626791,
+          45.346438
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/620501507",
+      "properties": {
+        "name": "Guardian",
+        "kind": "pharmacy",
+        "osm_id": "way/620501507"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.644934,
+          45.441022
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/623581020",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/623581020"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.284657,
+          45.271544
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/624881275",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/624881275"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.773089,
+          45.539895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/630053621",
+      "properties": {
+        "name": "Queen's Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/630053621"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.56551,
+          45.431922
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/634367874",
+      "properties": {
+        "name": "Élisabeth Bruyère Hospital",
+        "kind": "hospital",
+        "osm_id": "way/634367874",
+        "emergency": false
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.696983,
+          45.432228
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/634491968",
+      "properties": {
+        "name": "Forest Valley Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/634491968"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.535956,
+          45.448874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/638420347",
+      "properties": {
+        "name": "Ottawa Public Library - Centennial Branch",
+        "kind": "library",
+        "osm_id": "way/638420347"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.825677,
+          45.320996
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/640151487",
+      "properties": {
+        "name": "Ottawa Public Library - Cumberland Branch",
+        "kind": "library",
+        "osm_id": "way/640151487"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.493236,
+          45.471487
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/641594853",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/641594853"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.677233,
+          45.233884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/647434539",
+      "properties": {
+        "name": "Seaway Valley Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/647434539"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.777658,
+          45.275691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/651371862",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/651371862"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.692303,
+          45.425615
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/653438005",
+      "properties": {
+        "name": "The Ottawa Hospital - General Campus",
+        "kind": "hospital",
+        "osm_id": "way/653438005",
+        "emergency": true
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.64812,
+          45.401838
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/657084214",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/657084214"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.786552,
+          45.347743
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/659154457",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/659154457"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.906856,
+          45.336572
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/661301376",
+      "properties": {
+        "name": "Proxim",
+        "kind": "pharmacy",
+        "osm_id": "way/661301376"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.704925,
+          45.474989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/663543725",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "way/663543725"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.692098,
+          45.344875
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/664536855",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/664536855"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.857155,
+          45.291751
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/668386465",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/668386465"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.038077,
+          45.344739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/668488630",
+      "properties": {
+        "name": "Michael Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/668488630"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.586783,
+          45.449798
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/670753899",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/670753899"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.789728,
+          45.362761
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671001685",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "way/671001685"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.700609,
+          45.478206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671165715",
+      "properties": {
+        "name": "St. Mary Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/671165715"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.454683,
+          45.468522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671384733",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/671384733"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.641905,
+          45.485476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671842709",
+      "properties": {
+        "name": "MacOdrum Library",
+        "kind": "library",
+        "osm_id": "way/671842709"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.699688,
+          45.381923
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671932738",
+      "properties": {
+        "name": "I.D.A.",
+        "kind": "pharmacy",
+        "osm_id": "way/671932738"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.820928,
+          45.327746
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671933057",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/671933057"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.827041,
+          45.323532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/671959566",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "way/671959566"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.596462,
+          45.48948
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/672562807",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/672562807"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.610995,
+          45.505113
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/673129220",
+      "properties": {
+        "name": "NutriChem",
+        "kind": "pharmacy",
+        "osm_id": "way/673129220"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.635879,
+          45.42301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/684966767",
+      "properties": {
+        "name": "Clarence-Rockland Public Library - Bourget Branch",
+        "kind": "library",
+        "osm_id": "way/684966767"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.157216,
+          45.436531
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/685140268",
+      "properties": {
+        "name": "Alfred Plantagenet Public Library - Curran Branch",
+        "kind": "library",
+        "osm_id": "way/685140268"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -74.994387,
+          45.495781
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68577228",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/68577228"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.490406,
+          45.469009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68577560",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/68577560"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.523832,
+          45.472158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68586552",
+      "properties": {
+        "name": "Ottawa Public Library - Vanier Branch",
+        "kind": "library",
+        "osm_id": "way/68586552"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.660504,
+          45.444381
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68586564",
+      "properties": {
+        "name": "Ottawa Public Library - Rockcliffe Park Branch",
+        "kind": "library",
+        "osm_id": "way/68586564"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.678667,
+          45.450716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68587789",
+      "properties": {
+        "name": "Ottawa Public Library - Carlingwood Branch",
+        "kind": "library",
+        "osm_id": "way/68587789"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.771983,
+          45.373182
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68607667",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/68607667"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.525454,
+          45.46135
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68609703",
+      "properties": {
+        "name": "Ottawa Public Library - Hazeldean Branch",
+        "kind": "library",
+        "osm_id": "way/68609703"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.886267,
+          45.295462
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68710118",
+      "properties": {
+        "name": "Shoppers Drug Mart",
+        "kind": "pharmacy",
+        "osm_id": "way/68710118"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.657164,
+          45.40876
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68853793",
+      "properties": {
+        "name": "Jean Coutu",
+        "kind": "pharmacy",
+        "osm_id": "way/68853793"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.700905,
+          45.462547
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/68899910",
+      "properties": {
+        "name": "Le Centre de préservation de Bibliothèque et Archives Canada",
+        "kind": "library",
+        "osm_id": "way/68899910"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.676985,
+          45.48773
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/692860045",
+      "properties": {
+        "name": "Pharmaprix",
+        "kind": "pharmacy",
+        "osm_id": "way/692860045"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.731746,
+          45.44221
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/693930835",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/693930835"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.822641,
+          45.396929
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/693945785",
+      "properties": {
+        "name": "Uniprix",
+        "kind": "pharmacy",
+        "osm_id": "way/693945785"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.833209,
+          45.394768
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/700000727",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/700000727"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.74075,
+          45.362062
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/709271113",
+      "properties": {
+        "name": "Towngate Pharmacy",
+        "kind": "pharmacy",
+        "osm_id": "way/709271113"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.647,
+          45.352801
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/709287229",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/709287229"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.640798,
+          45.501717
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/710675457",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/710675457"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.675997,
+          45.503404
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/710678750",
+      "properties": {
+        "name": "Familiprix",
+        "kind": "pharmacy",
+        "osm_id": "way/710678750"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.677181,
+          45.492789
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/738303209",
+      "properties": {
+        "name": "Remedy'sRx",
+        "kind": "pharmacy",
+        "osm_id": "way/738303209"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.290752,
+          45.332669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/762479344",
+      "properties": {
+        "name": "Pharmasave",
+        "kind": "pharmacy",
+        "osm_id": "way/762479344"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.555144,
+          45.264482
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/768807771",
+      "properties": {
+        "name": "PharmaChoice",
+        "kind": "pharmacy",
+        "osm_id": "way/768807771"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.160588,
+          45.434825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/84609915",
+      "properties": {
+        "name": "Library and Archives Canada",
+        "kind": "library",
+        "osm_id": "way/84609915"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.708089,
+          45.419817
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/854786493",
+      "properties": {
+        "name": "Bibliothèque Donalda-Charron",
+        "kind": "library",
+        "osm_id": "way/854786493"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.800465,
+          45.434459
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/88400796",
+      "properties": {
+        "name": "Bibliothèque Jean-Marie-Caron",
+        "kind": "library",
+        "osm_id": "way/88400796"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.488246,
+          45.524413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/91011312",
+      "properties": {
+        "name": "Pharmaprix",
+        "kind": "pharmacy",
+        "osm_id": "way/91011312"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.836176,
+          45.394703
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/91523396",
+      "properties": {
+        "name": "Ottawa Public Library - Osgoode Branch",
+        "kind": "library",
+        "osm_id": "way/91523396"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.602952,
+          45.147376
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/926850589",
+      "properties": {
+        "name": "Rexall",
+        "kind": "pharmacy",
+        "osm_id": "way/926850589"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.183908,
+          45.235614
+        ]
+      }
+    }
+  ],
+  "generator": "padestrian fetch-amenities",
+  "copyright": "OpenStreetMap contributors (ODbL)",
+  "timestamp": "2026-12-30T18:31:26Z"
+}

@@ -6,7 +6,7 @@ Datasets that power **Padestrian**’s walking zones: transit stops from GTFS an
 
 **Full-size grocery stores** in the Ottawa area (weekly shop), from [OpenStreetMap](https://www.openstreetmap.org).
 
-Included: `shop=supermarket` (Metro, Loblaws, Farm Boy, Sobeys, Superstore, Adonis, …) and **Costco warehouses** (`shop=wholesale`, not gas/pharmacy on the same lot).
+Included: `shop=supermarket` (Metro, Loblaws, Farm Boy, Sobeys, Superstore, Adonis, …), **Costco warehouses** (`shop=wholesale`, not gas/pharmacy on the same lot), and Walmart and Produce Depot, which OSM often tags as other shop types.
 
 Excluded by filter: Bulk Barn, spice/ethnic specialty markets, obvious mis-tags (see `padestrian/grocery_catalog.py`).
 
@@ -31,6 +31,10 @@ python -m padestrian filter-listings
 `fetch-groceries` applies the same Costco + denylist rules automatically.
 
 **Note:** If a Sobeys / Superstore / Adonis is missing, it is usually **not mapped on OSM yet** (not a bug in the query). Add or fix the building on [openstreetmap.org](https://www.openstreetmap.org), then fetch again.
+
+## Hospitals, pharmacies and libraries
+
+`python -m padestrian fetch-amenities` writes `public/data/amenities.geojson` from OpenStreetMap (ODbL). They are map layers, and count towards walkable only if a visitor turns them on in settings. The stored scores use grocery and transit only.
 
 ## GTFSExport/
 

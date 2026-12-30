@@ -294,9 +294,9 @@
         "source": "kijiji",
         "bathrooms": 1.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/we-are-open-aged-55-senior-lifestyle:-1-bedroom-apartment/1703920708",
-        "near_grocery": false,
+        "near_grocery": true,
         "near_transit": true,
-        "eligible": false,
+        "eligible": true,
         "walk_minutes": 10.0,
         "transit_via": "nearest_stop",
         "nearest_stop_m": 61
@@ -322,9 +322,9 @@
         "source": "kijiji",
         "bathrooms": 2.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/we-are-open-new-55-lifestyle-apartments:-2-bedroom/1703920709",
-        "near_grocery": false,
+        "near_grocery": true,
         "near_transit": true,
-        "eligible": false,
+        "eligible": true,
         "walk_minutes": 10.0,
         "transit_via": "nearest_stop",
         "nearest_stop_m": 61
@@ -4074,9 +4074,9 @@
         "source": "kijiji",
         "bathrooms": 1.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/new-affordable-rentals-program-hintonburg-ottawa/1745780054",
-        "near_grocery": false,
+        "near_grocery": true,
         "near_transit": true,
-        "eligible": false,
+        "eligible": true,
         "walk_minutes": 10.0,
         "transit_via": "zone",
         "nearest_stop_m": 151
@@ -4102,9 +4102,9 @@
         "source": "kijiji",
         "bathrooms": 1.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/affordable-age-55-apartments-in-westboro/1745787847",
-        "near_grocery": false,
+        "near_grocery": true,
         "near_transit": true,
-        "eligible": false,
+        "eligible": true,
         "walk_minutes": 10.0,
         "transit_via": "nearest_stop",
         "nearest_stop_m": 61
@@ -4130,9 +4130,9 @@
         "source": "kijiji",
         "bathrooms": 1.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/one-bedroom-apartment-for-rent-seniors-65/1745823883",
-        "near_grocery": false,
+        "near_grocery": true,
         "near_transit": true,
-        "eligible": false,
+        "eligible": true,
         "walk_minutes": 10.0,
         "transit_via": "zone",
         "nearest_stop_m": 135
@@ -4942,9 +4942,9 @@
         "source": "kijiji",
         "bathrooms": 2.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/502-56-bayswater-avenue-ottawa-ontario/1746957003",
-        "near_grocery": false,
+        "near_grocery": true,
         "near_transit": true,
-        "eligible": false,
+        "eligible": true,
         "walk_minutes": 10.0,
         "transit_via": "zone",
         "nearest_stop_m": 100
@@ -6334,7 +6334,7 @@
   "source": "supabase",
   "listingCount": 226,
   "generator": "padestrian export-listings",
-  "generated_at": "2026-12-30T18:21:35+00:00",
+  "generated_at": "2026-12-30T18:52:07+00:00",
   "total": 226,
-  "eligible": 146
+  "eligible": 152
 }

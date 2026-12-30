@@ -24,6 +24,8 @@ _OVERPASS_QUERY = """
 (
   nwr["shop"="supermarket"]({south},{west},{north},{east});
   nwr["shop"="wholesale"]({south},{west},{north},{east});
+  nwr["shop"="department_store"]["brand"="Walmart"]({south},{west},{north},{east});
+  nwr["shop"="greengrocer"]["name"="Produce Depot"]({south},{west},{north},{east});
 );
 out center tags;
 """
@@ -34,7 +36,7 @@ def _bbox() -> tuple[float, float, float, float]:
     return min_lat, min_lon, max_lat, max_lon
 
 
-def _element_center(element: dict[str, Any]) -> tuple[float, float] | None:
+def element_center(element: dict[str, Any]) -> tuple[float, float] | None:
     center = element.get("center")
     if center and "lon" in center and "lat" in center:
         return float(center["lon"]), float(center["lat"])
@@ -48,7 +50,7 @@ def _element_to_feature(element: dict[str, Any]) -> dict[str, Any] | None:
     if not should_include_grocery(tags):
         return None
 
-    coords = _element_center(element)
+    coords = element_center(element)
     if coords is None:
         return None
     lon, lat = coords
@@ -91,9 +93,10 @@ def _dedupe_features(features: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return list(buckets.values())
 
 
-def fetch_grocery_features_from_overpass(*, client: httpx.Client | None = None) -> list[dict[str, Any]]:
+def run_overpass_query(query: str, *, client: httpx.Client | None = None) -> list[dict[str, Any]]:
+    """Run a query (with {south},{west},{north},{east} placeholders) over the Ottawa area."""
     south, west, north, east = _bbox()
-    query = _OVERPASS_QUERY.format(south=south, west=west, north=north, east=east)
+    body = query.format(south=south, west=west, north=north, east=east).strip()
 
     owns = client is None
     if owns:
@@ -101,18 +104,26 @@ def fetch_grocery_features_from_overpass(*, client: httpx.Client | None = None) 
     try:
         resp = client.post(
             OVERPASS_URL,
-            content=query.strip(),
+            content=body,
             headers={
                 "Content-Type": "text/plain; charset=utf-8",
                 "Accept": "*/*",
-                "User-Agent": "padestrian/0.1 (grocery Overpass fetch)",
+                "User-Agent": "osm-data-client/1.0",
             },
         )
         resp.raise_for_status()
-        elements = resp.json().get("elements") or []
+        data = resp.json()
     finally:
         if owns:
             client.close()
+    # Overpass reports timeouts as a 200 with a remark and partial results
+    if "error" in str(data.get("remark") or "").lower():
+        raise RuntimeError(f"Overpass query failed: {data['remark']}")
+    return data.get("elements") or []
+
+
+def fetch_grocery_features_from_overpass(*, client: httpx.Client | None = None) -> list[dict[str, Any]]:
+    elements = run_overpass_query(_OVERPASS_QUERY, client=client)
 
     raw: list[dict[str, Any]] = []
     for element in elements:

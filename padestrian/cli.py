@@ -26,6 +26,7 @@ from padestrian.listings import (
     validate_catalog,
     validate_listing,
 )
+from padestrian.fetch_amenities import export_amenities_geojson
 from padestrian.fetch_groceries import export_groceries_geojson
 from padestrian.prune_kijiji import run_prune_kijiji
 from padestrian.scraper import (
@@ -37,6 +38,7 @@ from padestrian.scraper import (
     scrape_listing_detail,
 )
 from padestrian.paths import (
+    AMENITIES_PATH,
     GROCERIES_POINTS_PATH,
     GROCERIES_PATH,
     LISTINGS_GEOJSON_PATH,
@@ -204,6 +206,20 @@ def cmd_fetch_groceries(_args: argparse.Namespace) -> int:
     print("  python -m padestrian build-essentials")
     print("  python -m padestrian build-zones          # new Costco needs walk polygons")
     print("  python -m padestrian filter-listings")
+    return 0
+
+
+def cmd_fetch_amenities(_args: argparse.Namespace) -> int:
+    """Refresh public/data/amenities.geojson from OpenStreetMap."""
+    try:
+        counts = export_amenities_geojson()
+    except (RuntimeError, httpx.HTTPError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
+
+    for kind, count in counts.items():
+        print(f"{kind}: {count}")
+    print(f"  -> {AMENITIES_PATH}")
     return 0
 
 
@@ -673,6 +689,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Refresh groceries.geojson from OSM (supermarkets + Costco, filtered)",
     )
     fetch_groceries_parser.set_defaults(func=cmd_fetch_groceries)
+
+    fetch_amenities_parser = subparsers.add_parser(
+        "fetch-amenities",
+        help="Refresh hospitals, pharmacies and libraries from OSM",
+    )
+    fetch_amenities_parser.set_defaults(func=cmd_fetch_amenities)
 
     smoke_parser = subparsers.add_parser(
         "smoke-isochrone",

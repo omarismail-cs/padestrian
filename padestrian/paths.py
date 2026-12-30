@@ -7,6 +7,7 @@ GTFS_DIR = DATA_DIR / "GTFSExport"
 
 GROCERIES_PATH = DATA_DIR / "groceries.geojson"
 GROCERIES_POINTS_PATH = PUBLIC_DATA_DIR / "groceries-points.geojson"
+AMENITIES_PATH = PUBLIC_DATA_DIR / "amenities.geojson"
 STOPS_GTFS_PATH = GTFS_DIR / "stops.txt"
 STOPS_GEOJSON_PATH = PUBLIC_DATA_DIR / "stops.geojson"
 ISOCHRONES_DIR = DATA_DIR / "isochrones"

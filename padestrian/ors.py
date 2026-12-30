@@ -6,7 +6,7 @@ import httpx
 
 from padestrian.config import require_env
 
-ORS_ISOCHRONE_URL = "https://api.openrouteservice.org/v2/isochrones/foot-walking"
+ORS_ISOCHRONE_URL = "https://api.heigit.org/openrouteservice/v2/isochrones/foot-walking"
 
 
 def fetch_walking_isochrone(

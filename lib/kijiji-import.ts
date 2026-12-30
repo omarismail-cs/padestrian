@@ -8,6 +8,10 @@ const NEXT_DATA_RE = /<script id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s
 const JSONLD_RE =
   /<script[^>]+type=['"]application\/ld\+json['"][^>]*>(.*?)<\/script>/is
 const ACTIVE_STATUSES = new Set(["ACTIVE", "LIVE"])
+const KIJIJI_HOSTS = new Set(["kijiji.ca", "www.kijiji.ca", "m.kijiji.ca"])
+const FETCH_TIMEOUT_MS = 12_000
+const MAX_REDIRECTS = 5
+const MAX_PAGE_BYTES = 8 * 1024 * 1024
 const STREET_TOKEN_RE =
   /(?:street|st|avenue|ave|road|rd|drive|dr|lane|ln|crescent|cres|boulevard|blvd|way|place|pl|court|ct|terrace|terr|parkway|pkwy|circle|cir|gate|path|trail|trl)/i
 const NUMBERED_ADDRESS_RE = new RegExp(
@@ -69,10 +73,25 @@ export function extractKijijiId(url: string): string | null {
   return m ? m[1] : null
 }
 
+/** The server fetches these URLs, so only https on Kijiji's own hosts is allowed. */
+function isKijijiUrl(url: URL): boolean {
+  return (
+    url.protocol === "https:" &&
+    KIJIJI_HOSTS.has(url.hostname) &&
+    !url.port &&
+    !url.username &&
+    !url.password
+  )
+}
+
 export function validateKijijiListingUrl(url: string): string | null {
-  let text = url.trim()
-  if (!text.toLowerCase().includes("kijiji.ca")) return null
-  if (!text.startsWith("http")) text = `https://${text.replace(/^\/+/, "")}`
+  let text = url.trim().replace(/^http:\/\//i, "https://")
+  if (!/^https:\/\//i.test(text)) text = `https://${text.replace(/^\/+/, "")}`
+  try {
+    if (!isKijijiUrl(new URL(text))) return null
+  } catch {
+    return null
+  }
   const canonical = canonicalKijijiUrl(text)
   if (!extractKijijiId(canonical)) return null
   return canonical
@@ -442,38 +461,79 @@ const FETCH_HEADERS = {
   "Accept-Language": "en-CA,en;q=0.9",
 }
 
+/** GET a Kijiji page, checking every redirect hop and capping time and size. */
+async function fetchKijijiPage(
+  start: string,
+): Promise<{ status: number; url: string; html: string }> {
+  const signal = AbortSignal.timeout(FETCH_TIMEOUT_MS)
+  let url = new URL(start)
+
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    if (!isKijijiUrl(url)) throw new Error("Blocked non-Kijiji URL")
+    const response = await fetch(url, {
+      headers: FETCH_HEADERS,
+      redirect: "manual",
+      cache: "no-store",
+      signal,
+    })
+
+    const location = response.headers.get("location")
+    if (response.status >= 300 && response.status < 400 && location) {
+      await response.body?.cancel()
+      url = new URL(location, url)
+      continue
+    }
+
+    if (!response.ok) {
+      await response.body?.cancel()
+      return { status: response.status, url: url.href, html: "" }
+    }
+
+    const reader = response.body?.getReader()
+    const decoder = new TextDecoder()
+    let html = ""
+    let size = 0
+    while (reader) {
+      const { done, value } = await reader.read()
+      if (done) break
+      size += value.byteLength
+      if (size > MAX_PAGE_BYTES) {
+        await reader.cancel()
+        throw new Error("Kijiji page too large")
+      }
+      html += decoder.decode(value, { stream: true })
+    }
+    return { status: response.status, url: url.href, html: html + decoder.decode() }
+  }
+  throw new Error("Too many redirects")
+}
+
 export async function fetchKijijiListingRaw(url: string): Promise<KijijiRawListing> {
   const canonical = validateKijijiListingUrl(url)
   if (!canonical) {
     return emptyRaw(url, "invalid_url")
   }
 
-  let response: Response
+  let page: Awaited<ReturnType<typeof fetchKijijiPage>>
   try {
-    response = await fetch(canonical, {
-      headers: FETCH_HEADERS,
-      redirect: "follow",
-      cache: "no-store",
-    })
+    page = await fetchKijijiPage(canonical)
   } catch {
     return emptyRaw(canonical, "fetch_failed")
   }
 
-  if (response.status === 404 || response.status === 410) {
+  if (page.status === 404 || page.status === 410) {
     return emptyRaw(canonical, "listing_not_found")
   }
 
-  const finalUrl = response.url.toLowerCase()
-  if (finalUrl.includes("/deleted")) {
+  if (page.url.toLowerCase().includes("/deleted")) {
     return emptyRaw(canonical, "listing_deleted")
   }
 
-  if (!response.ok) {
-    return emptyRaw(canonical, `http_${response.status}`)
+  if (page.status < 200 || page.status >= 300) {
+    return emptyRaw(canonical, `http_${page.status}`)
   }
 
-  const html = await response.text()
-  const raw = parseListingRawFromHtml(html, canonical)
+  const raw = parseListingRawFromHtml(page.html, canonical)
   if (!raw.title && !raw.price_text) raw.error = "parse_failed"
   return raw
 }

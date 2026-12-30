@@ -19,6 +19,7 @@ from padestrian.scraper import (
 )
 
 _ACTIVE_STATUSES = frozenset({"ACTIVE", "LIVE"})
+_KIJIJI_HOSTS = frozenset({"kijiji.ca", "www.kijiji.ca", "m.kijiji.ca"})
 
 
 def canonical_kijiji_url(url: str) -> str:
@@ -30,11 +31,15 @@ def canonical_kijiji_url(url: str) -> str:
 def validate_kijiji_listing_url(url: str) -> str | None:
     """Return canonical URL when valid, else None."""
     text = url.strip()
-    if "kijiji.ca" not in text.lower():
-        return None
-    if not text.startswith("http"):
+    if not re.match(r"https?://", text, re.IGNORECASE):
         text = f"https://{text.lstrip('/')}"
-    canonical = canonical_kijiji_url(text)
+    try:
+        parts = urlsplit(text)
+    except ValueError:
+        return None
+    if parts.netloc.lower() not in _KIJIJI_HOSTS:
+        return None
+    canonical = canonical_kijiji_url(urlunsplit(("https", *parts[1:])))
     if not extract_kijiji_id(canonical):
         return None
     if "/v-apartments-condos/" not in canonical and "/v-" not in canonical:

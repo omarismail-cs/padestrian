@@ -11,11 +11,21 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Mapbox-4264FB?style=flat-square&logo=mapbox&logoColor=white" alt="Mapbox" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/nextdotjs/white" />
+    <img src="https://cdn.simpleicons.org/nextdotjs/1f2328" height="26" alt="Next.js" title="Next.js" />
+  </picture>
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/react/61DAFB" height="26" alt="React" title="React" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" height="26" alt="Tailwind CSS" title="Tailwind CSS" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/python/3776AB" height="26" alt="Python" title="Python" />
+  &nbsp;&nbsp;&nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/mapbox/white" />
+    <img src="https://cdn.simpleicons.org/mapbox/1f2328" height="26" alt="Mapbox" title="Mapbox" />
+  </picture>
 </p>
 
 ![Map of Ottawa rentals with the filter sidebar](public/images/screenshot-demo.png)

@@ -175,8 +175,8 @@ function listingFromApollo(apollo: Record<string, unknown>): Partial<KijijiRawLi
       bedrooms_text:
         attrs.bedrooms ?? firstText(listing, "bedrooms", "numberOfBedrooms", "bedroomsText"),
       bathrooms_text:
-        // Bare counts ("1") need a unit for the text parser
-        attrs.bathrooms?.replace(/\d$/, "$& bathrooms") ??
+        // Bare counts ("1", "6+") need a unit for the text parser
+        attrs.bathrooms?.replace(/(\d)\+?$/, "$1 bathrooms") ??
         firstText(listing, "bathrooms", "numberOfBathrooms", "bathroomsText"),
       address:
         firstText(listing, "fullAddress", "mapAddress", "address", "streetAddress") ??
@@ -225,7 +225,14 @@ function pickBedBath(lines: string[]): { beds: string | null; baths: string | nu
   let baths: string | null = null
   for (const text of lines) {
     const low = text.toLowerCase()
-    if (!beds && (low.includes("bedroom") || /\bbr\b/.test(low))) beds = text
+    if (
+      !beds &&
+      (low.includes("bedroom") ||
+        /\bbr\b/.test(low) ||
+        ["bachelor/studio", "bachelor", "studio"].includes(low))
+    ) {
+      beds = text
+    }
     if (!baths && (low.includes("bathroom") || low.includes(" bath") || /\bba\b/.test(low))) {
       baths = text
     }
@@ -308,7 +315,9 @@ function isContactForPrice(value: unknown): boolean {
 }
 
 const STUDIO_RE = /\b(?:studio|bachelor)s?\b/
-const BEDS_RE = /(?<![\d.,])(\d{1,2})[\s-]*(?:bedrooms?|beds?|bdrms?|bds?|brs?)\b/
+// "2+1 bedroom" and "2 + den" count as 2
+const BEDS_RE =
+  /(?<![\d.,+])(\d{1,2})(?:\s*\+\s*(?:1|den))?[\s-]*(?:bedrooms?|beds?|bdrms?|bds?|brs?)\b/
 
 function bedCount(digits: string): number | null {
   const beds = Number.parseInt(digits, 10)
@@ -332,9 +341,10 @@ function parseBedrooms(value: unknown, title: unknown, description: unknown): nu
     const low = cleanText(source)?.toLowerCase() ?? ""
     // A count beats "studio", which also turns up in "yoga studio" or
     // "studio, one and two bedroom layouts".
-    const m = BEDS_RE.exec(low)
-    const beds = m ? bedCount(m[1]) : null
-    if (beds != null) return beds
+    for (const m of low.matchAll(new RegExp(BEDS_RE, "g"))) {
+      const beds = bedCount(m[1])
+      if (beds != null) return beds
+    }
     if (STUDIO_RE.test(low)) return 0
   }
   return null

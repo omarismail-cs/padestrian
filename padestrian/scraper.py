@@ -429,7 +429,10 @@ def _parse_price(value: Any) -> int | None:
 
 
 _STUDIO_RE = re.compile(r"\b(?:studio|bachelor)s?\b")
-_BEDS_RE = re.compile(r"(?<![\d.,])(\d{1,2})[\s-]*(?:bedrooms?|beds?|bdrms?|bds?|brs?)\b")
+# "2+1 bedroom" and "2 + den" count as 2
+_BEDS_RE = re.compile(
+    r"(?<![\d.,+])(\d{1,2})(?:\s*\+\s*(?:1|den))?[\s-]*(?:bedrooms?|beds?|bdrms?|bds?|brs?)\b"
+)
 
 
 def _bed_count(digits: str) -> int | None:
@@ -456,9 +459,10 @@ def _parse_bedrooms(value: Any, *, title: Any, description: Any) -> int | None:
         low = (_clean_text(source) or "").lower()
         # A count beats "studio", which also turns up in "yoga studio" or
         # "studio, one and two bedroom layouts".
-        m = _BEDS_RE.search(low)
-        if m and (beds := _bed_count(m.group(1))) is not None:
-            return beds
+        for m in _BEDS_RE.finditer(low):
+            beds = _bed_count(m.group(1))
+            if beds is not None:
+                return beds
         if _STUDIO_RE.search(low):
             return 0
     return None

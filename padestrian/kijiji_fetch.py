@@ -22,6 +22,8 @@ from padestrian.scraper import (
 )
 
 _ACTIVE_STATUSES = frozenset({"ACTIVE", "LIVE"})
+# Monthly rents outside this range are typos or placeholders, not real changes
+_MIN_RENT, _MAX_RENT = 300, 25_000
 _KIJIJI_HOSTS = frozenset({"kijiji.ca", "www.kijiji.ca", "m.kijiji.ca"})
 
 
@@ -121,9 +123,10 @@ def _listing_from_apollo(apollo: dict[str, Any]) -> dict[str, Any] | None:
             attrs.get("bedrooms")
             or _first_text(listing, "bedrooms", "numberOfBedrooms", "bedroomsText")
         )
-        baths = attrs.get("bathrooms")
+        # Bare counts ("1", "6+") need a unit for the text parser
+        baths = (attrs.get("bathrooms") or "").rstrip("+")
         bathrooms_text = (
-            (f"{baths} bathrooms" if baths and baths[-1].isdigit() else baths)
+            (f"{baths} bathrooms" if baths[-1:].isdigit() else baths)
             or _first_text(listing, "bathrooms", "numberOfBathrooms", "bathroomsText")
         )
 
@@ -256,8 +259,9 @@ def listing_updates_from_html(html: str, row: dict[str, Any]) -> dict[str, Any]:
     Only structured fields are trusted; anything missing keeps its stored value.
     """
     raw = parse_listing_raw_from_html(html, str(row.get("url") or ""))
+    rent = _parse_price(raw["price_text"])
     fresh = {
-        "rent_cad": _parse_price(raw["price_text"]),
+        "rent_cad": rent if rent is not None and _MIN_RENT <= rent <= _MAX_RENT else None,
         "bedrooms": _parse_bedroom_field(raw["bedrooms_text"]),
         "bathrooms": _parse_bathrooms(raw["bathrooms_text"]),
     }

@@ -1,4 +1,5 @@
 import type { FeatureCollection, Point } from "geojson"
+import { walkMatch, type WalkMatch } from "@/lib/places"
 import {
   passesListingFilters,
   type ListingFilterState,
@@ -11,8 +12,7 @@ export interface KijijiListItem {
   rent_cad: number
   bedrooms: number
   eligible: boolean
-  near_grocery: boolean
-  near_transit: boolean
+  match: WalkMatch
   lon: number
   lat: number
   properties: Record<string, unknown>
@@ -74,8 +74,7 @@ export function buildKijijiListItems(
       rent_cad: Number(p.rent_cad) || 0,
       bedrooms: Number(p.bedrooms) || 0,
       eligible: Boolean(p.eligible),
-      near_grocery: Boolean(p.near_grocery),
-      near_transit: Boolean(p.near_transit),
+      match: walkMatch(p),
       lon,
       lat,
       properties: { ...p },

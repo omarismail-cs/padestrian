@@ -1,14 +1,24 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react"
+import { isDefaultNeeds, neededKinds, type Needs } from "@/lib/places"
 import { cn } from "@/lib/utils"
 
-const LEGEND_ITEMS = [
+const DEFAULT_ITEMS = [
   { src: "/images/house-walkable.png", label: "Walkable", hint: "Grocery and transit" },
   { src: "/images/house-grocery.png?v=amber", label: "Grocery only", hint: "Grocery, but not transit" },
   { src: "/images/house-transit.png", label: "Transit only", hint: "Transit, but not grocery" },
   { src: "/images/house-neither.png", label: "Neither", hint: "Neither grocery nor transit" },
-] as const
+]
+
+function legendItems(needs: Needs) {
+  if (isDefaultNeeds(needs)) return DEFAULT_ITEMS
+  const walkable = { ...DEFAULT_ITEMS[0], hint: "Near everything you chose in settings" }
+  const some = { src: DEFAULT_ITEMS[1].src, label: "Some", hint: "Near some of what you chose" }
+  const none = { src: DEFAULT_ITEMS[3].src, label: "None", hint: "Near none of what you chose" }
+  // With one choice there is no in-between
+  return neededKinds(needs).length === 1 ? [walkable, none] : [walkable, some, none]
+}
 
 const CORNERS = ["tl", "tr", "bl", "br"] as const
 type Corner = (typeof CORNERS)[number]
@@ -21,6 +31,7 @@ const DRAG_THRESHOLD_PX = 4
 
 interface MapLegendProps {
   sidebarOpen: boolean
+  needs: Needs
 }
 
 function isCorner(value: string | null): value is Corner {
@@ -57,7 +68,7 @@ function cornerStyle(corner: Corner, sidebarOpen: boolean, isMobile: boolean): C
   }
 }
 
-export function MapLegend({ sidebarOpen }: MapLegendProps) {
+export function MapLegend({ sidebarOpen, needs }: MapLegendProps) {
   const [corner, setCorner] = useState<Corner>("tl")
   const [dragging, setDragging] = useState(false)
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null)
@@ -242,7 +253,7 @@ export function MapLegend({ sidebarOpen }: MapLegendProps) {
             <span key={i} className="size-[2.5px] rounded-full bg-current" />
           ))}
         </span>
-        {LEGEND_ITEMS.map((item) => (
+        {legendItems(needs).map((item) => (
           <div
             key={item.label}
             className="flex items-center gap-1.5"

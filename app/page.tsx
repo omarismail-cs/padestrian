@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useCallback, useEffect } from "react"
+import { useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react"
+import { flushSync } from "react-dom"
 import dynamic from "next/dynamic"
 import type { Feature, FeatureCollection, Point } from "geojson"
 import { FilterPanel } from "@/components/map/filter-panel"
@@ -18,6 +19,13 @@ import {
   saveBasemapToStorage,
   type Basemap,
 } from "@/lib/basemap"
+import type { PlaceKind } from "@/lib/places"
+import {
+  DEFAULT_SETTINGS,
+  loadSettingsFromStorage,
+  saveSettingsToStorage,
+  type Settings,
+} from "@/lib/settings"
 import type { KijijiListItem } from "@/lib/kijiji-listings"
 import {
   applyScoreToSavedFeature,
@@ -55,12 +63,20 @@ export default function Page() {
     baths: ["any"],
   })
 
-  const [layers, setLayers] = useState({
-    groceries: true,
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS)
+  // Pins on the map: only for looking, separate from what the settings count as walkable
+  const [places, setPlaces] = useState<Record<PlaceKind, boolean>>({
+    grocery: true,
     transit: false,
-    smoke: false,
-    kijijiListings: true,
+    pharmacy: false,
+    library: false,
+    hospital: false,
   })
+
+  const layers = useMemo(
+    () => ({ places, smoke: settings.walkZones, kijijiListings: settings.kijijiListings }),
+    [places, settings.walkZones, settings.kijijiListings],
+  )
 
   const [stats, setStats] = useState({
     total: 0,
@@ -80,6 +96,7 @@ export default function Page() {
   const [selectedKijijiId, setSelectedKijijiId] = useState<string | null>(null)
 
   useEffect(() => {
+    setSettings(loadSettingsFromStorage())
     setBasemap(loadBasemapFromStorage())
   }, [])
 
@@ -157,17 +174,41 @@ export default function Page() {
     }
   }, [filters.walkMinutes, savedKijijiImports, scoreAttempt])
 
-  useEffect(() => {
+  // Layout effect: the theme fade needs the class set before it takes its snapshot
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark")
   }, [theme])
+
+  const handleSettingsChange = useCallback((next: Settings) => {
+    setSettings(next)
+    saveSettingsToStorage(next)
+  }, [])
 
   const handleBasemapChange = useCallback((next: Basemap) => {
     setBasemap(next)
     saveBasemapToStorage(next)
   }, [])
 
+  const themeFadeRef = useRef<ViewTransition | null>(null)
+
   const handleThemeToggle = useCallback(() => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+    const toggle = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"))
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      toggle()
+      return
+    }
+    // Fade a snapshot of the old theme out, so the map can restyle underneath without visible stutter
+    const root = document.documentElement
+    root.classList.add("theme-fade")
+    const fade = document.startViewTransition(() => flushSync(toggle))
+    themeFadeRef.current = fade
+    fade.ready.catch(() => {}) // rejects when a second click skips this fade
+    void fade.finished.finally(() => {
+      if (themeFadeRef.current === fade) root.classList.remove("theme-fade")
+    })
   }, [])
 
   const handleStatsUpdate = useCallback((total: number, walkable: number) => {
@@ -230,7 +271,7 @@ export default function Page() {
   const handleFocusKijijiListing = useCallback(
     (item: KijijiListItem) => {
       if (!layers.kijijiListings) {
-        setLayers((prev) => ({ ...prev, kijijiListings: true }))
+        handleSettingsChange({ ...settings, kijijiListings: true })
       }
       setSelectedKijijiId(item.id)
       setFocusListing({
@@ -240,7 +281,7 @@ export default function Page() {
       })
       setFocusListingKey((k) => k + 1)
     },
-    [layers.kijijiListings],
+    [layers.kijijiListings, settings, handleSettingsChange],
   )
 
   const handleImportedKijiji = useCallback((features: Feature<Point>[]) => {
@@ -271,6 +312,7 @@ export default function Page() {
         <MapView
           filters={filters}
           layers={layers}
+          needs={settings.needs}
           onStatsUpdate={handleStatsUpdate}
           theme={theme}
           basemap={basemap}
@@ -288,8 +330,10 @@ export default function Page() {
       <FilterPanel
         filters={filters}
         onFiltersChange={setFilters}
-        layers={layers}
-        onLayersChange={setLayers}
+        places={places}
+        onPlacesChange={setPlaces}
+        settings={settings}
+        onSettingsChange={handleSettingsChange}
         stats={stats}
         theme={theme}
         onThemeToggle={handleThemeToggle}

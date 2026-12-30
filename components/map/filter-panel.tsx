@@ -1,14 +1,17 @@
 "use client"
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Github, Moon, RefreshCw, Sun, X } from "lucide-react"
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Github, Moon, RefreshCw, Settings, Sun, X } from "lucide-react"
 import type { FeatureCollection, Feature, Point } from "geojson"
 import { Slider } from "@/components/ui/slider"
 import { PedestrianToggle } from "@/components/ui/pedestrian-toggle"
 import { AddressSearch } from "@/components/map/address-search"
 import { KijijiListPanel } from "@/components/map/kijiji-list-panel"
 import { MapLegend } from "@/components/map/map-legend"
-import { BASEMAP_OPTIONS, type Basemap } from "@/lib/basemap"
+import { SettingsPanel } from "@/components/map/settings-panel"
+import type { Basemap } from "@/lib/basemap"
+import { PLACES, describeNeeds, type PlaceKind } from "@/lib/places"
+import type { Settings as SettingsState } from "@/lib/settings"
 import { buildKijijiListItems, type KijijiListItem } from "@/lib/kijiji-listings"
 import type { WalkMinutes } from "@/lib/score-point"
 import { cn } from "@/lib/utils"
@@ -28,34 +31,6 @@ const CAN_REFRESH = process.env.NODE_ENV !== "production"
 
 const LAYER_ICON_SLOT = "flex w-6 shrink-0 items-center justify-center"
 
-function WalkZonesIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5" aria-hidden>
-      <circle
-        cx="12"
-        cy="12"
-        r="10.8"
-        fill="#84cc16"
-        fillOpacity="0.22"
-        stroke="#84cc16"
-        strokeWidth="1.8"
-        strokeDasharray="3.4 2.25"
-      />
-      <g transform="translate(4.08 4.08) scale(0.66)" className="text-[#4d7c0f] dark:text-[#84cc16]">
-        <circle cx="13" cy="4" r="2.2" fill="currentColor" />
-        <path
-          d="M12.3 8.3 11 14l3.3 2.7.9 4.3M11 14l-1.2 3.6L7.2 21M12.3 8.3 8.7 10.2 7.8 13.3M12.3 8.3l2.3 3.2 3 .9"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
-    </svg>
-  )
-}
-
 interface Filters {
   walkableOnly: boolean
   walkMinutes: WalkMinutes
@@ -64,18 +39,13 @@ interface Filters {
   baths: string[]
 }
 
-interface LayerVisibility {
-  groceries: boolean
-  transit: boolean
-  smoke: boolean
-  kijijiListings: boolean
-}
-
 interface FilterPanelProps {
   filters: Filters
   onFiltersChange: (filters: Filters) => void
-  layers: LayerVisibility
-  onLayersChange: (layers: LayerVisibility) => void
+  places: Record<PlaceKind, boolean>
+  onPlacesChange: (places: Record<PlaceKind, boolean>) => void
+  settings: SettingsState
+  onSettingsChange: (settings: SettingsState) => void
   stats: { total: number; walkable: number }
   theme: "light" | "dark"
   onThemeToggle: () => void
@@ -176,8 +146,10 @@ function buildRentHistogram(
 export function FilterPanel({
   filters,
   onFiltersChange,
-  layers,
-  onLayersChange,
+  places,
+  onPlacesChange,
+  settings,
+  onSettingsChange,
   stats,
   theme,
   onThemeToggle,
@@ -206,6 +178,8 @@ export function FilterPanel({
   }, [])
   const [pressed, setPressed] = useState(false)
   const [kijijiListOpen, setKijijiListOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const settingsButtonRef = useRef<HTMLButtonElement>(null)
   const logoIcon =
     theme === "dark" ? "/images/logo-icon-light.png" : "/images/logo-icon-dark.png"
   const logoLockup =
@@ -317,17 +291,25 @@ export function FilterPanel({
   const kijijiListItems = useMemo(
     () =>
       buildKijijiListItems(listingsData, filters, {
-        kijijiListings: layers.kijijiListings,
+        kijijiListings: settings.kijijiListings,
       }),
-    [listingsData, filters, layers.kijijiListings],
+    [listingsData, filters, settings.kijijiListings],
   )
+
+  // Saved links come from storage; the map's copy has the current walkable result
+  const savedItems = useMemo(() => {
+    const byId = new Map(listingsData?.features.map((f) => [String(f.properties?.id), f]))
+    return savedKijijiImports.map(
+      (f) => (byId.get(String(f.properties?.id)) as Feature<Point> | undefined) ?? f,
+    )
+  }, [listingsData, savedKijijiImports])
 
   const rentHistogram = useMemo(
     () =>
       buildRentHistogram(listingsData, {
-        kijijiListings: layers.kijijiListings,
+        kijijiListings: settings.kijijiListings,
       }),
-    [listingsData, layers.kijijiListings],
+    [listingsData, settings.kijijiListings],
   )
 
   const rentHistogramMax = useMemo(
@@ -445,14 +427,29 @@ export function FilterPanel({
             />
             <p className="mt-1 text-xs text-muted-foreground">Ottawa walkable rentals</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setIsOpen(false)}
-            className="flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:hidden"
-            aria-label="Close panel"
-          >
-            <X className="size-5" aria-hidden />
-          </button>
+          <div className="flex shrink-0 items-center">
+            <button
+              ref={settingsButtonRef}
+              type="button"
+              onClick={() => setSettingsOpen((open) => !open)}
+              className={cn(
+                "flex size-10 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+                settingsOpen && "bg-secondary text-foreground",
+              )}
+              aria-label="Settings"
+              aria-pressed={settingsOpen}
+            >
+              <Settings className="size-5" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="flex size-10 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground md:hidden"
+              aria-label="Close panel"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+          </div>
         </div>
 
         {/* Stats banner */}
@@ -476,7 +473,22 @@ export function FilterPanel({
         </div>
 
         {/* Scrollable content */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div
+          key={settingsOpen ? "settings" : "filters"}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+        >
+          {settingsOpen ? (
+            <SettingsPanel
+              settings={settings}
+              onSettingsChange={onSettingsChange}
+              basemap={basemap}
+              onBasemapChange={onBasemapChange}
+              onClose={() => {
+                setSettingsOpen(false)
+                settingsButtonRef.current?.focus()
+              }}
+            />
+          ) : (
           <div className="space-y-6 p-5">
             <div className="relative z-30" style={section(120)}>
               <div className="text-sm font-medium text-foreground mb-3">
@@ -484,6 +496,7 @@ export function FilterPanel({
               </div>
               <AddressSearch
                 walkMinutes={filters.walkMinutes}
+                needsLabel={describeNeeds(settings.needs)}
                 checkedAddress={checkedAddress}
                 isChecking={isCheckingAddress}
                 error={addressError}
@@ -655,292 +668,206 @@ export function FilterPanel({
               </div>
             </div>
 
+            {/* Listings */}
+            <div className="border-t border-border pt-5" style={section(220)}>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setKijijiListOpen((open) => !open)}
+                      className="flex items-center gap-1 text-sm font-medium text-foreground"
+                      aria-expanded={kijijiListOpen}
+                      aria-label={kijijiListOpen ? "Collapse Kijiji list" : "Expand Kijiji list"}
+                    >
+                      Kijiji listings
+                      {kijijiListOpen ? (
+                        <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+                      ) : (
+                        <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+                      )}
+                    </button>
+
+                    {/* Refresh button group: the route only runs locally */}
+                    <div
+                      className={cn("relative flex items-center", !CAN_REFRESH && "hidden")}
+                      ref={modeMenuRef}
+                    >
+                      {/* Main refresh icon */}
+                      <button
+                        type="button"
+                        title={
+                          refreshState === "done"
+                            ? refreshMessage
+                            : refreshState === "error"
+                            ? refreshMessage
+                            : refreshState === "loading"
+                            ? refreshStep
+                            : refreshMode === "scrape"
+                            ? "Prune + scrape new listings"
+                            : "Prune dead listings"
+                        }
+                        disabled={refreshState === "loading"}
+                        onClick={(e) => {
+                          e.preventDefault()
+                          e.stopPropagation()
+                          triggerRefresh(refreshMode)
+                        }}
+                        className={cn(
+                          "relative flex size-6 shrink-0 items-center justify-center rounded-md transition-colors disabled:pointer-events-none",
+                          refreshState === "idle" && "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                          refreshState === "loading" && "text-brand",
+                          refreshState === "done" && "text-brand",
+                          refreshState === "error" && "text-red-500",
+                        )}
+                        aria-label="Refresh Kijiji listings"
+                      >
+                        {/* Progress ring */}
+                        {refreshState === "loading" && (
+                          <svg
+                            className="absolute inset-0 w-full h-full -rotate-90"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                          >
+                            <circle
+                              cx="12" cy="12" r="10"
+                              stroke="currentColor"
+                              strokeOpacity="0.15"
+                              strokeWidth="2"
+                            />
+                            <circle
+                              cx="12" cy="12" r="10"
+                              stroke="currentColor"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeDasharray="62.83"
+                              strokeDashoffset="47"
+                              className="animate-spin"
+                              style={{ animationDuration: "1.4s" }}
+                            />
+                          </svg>
+                        )}
+                        {refreshState === "idle" && <RefreshCw className="h-3 w-3" />}
+                        {refreshState === "loading" && <RefreshCw className="h-3 w-3 animate-spin" style={{ animationDuration: "1.4s" }} />}
+                        {refreshState === "done" && <Check className="h-3 w-3" />}
+                        {refreshState === "error" && <X className="h-3 w-3" />}
+                      </button>
+
+                      {/* Mode picker chevron */}
+                      {refreshState === "idle" && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault()
+                            e.stopPropagation()
+                            setModeMenuOpen((o) => !o)
+                          }}
+                          className="flex h-4 w-3.5 shrink-0 items-center justify-center rounded text-muted-foreground hover:text-foreground transition-colors"
+                          aria-label="Choose refresh mode"
+                        >
+                          <ChevronDown className="h-2.5 w-2.5" />
+                        </button>
+                      )}
+
+                      {/* Dropdown */}
+                      {modeMenuOpen && (
+                        <div className="absolute left-0 top-full mt-1 z-50 w-44 rounded-lg border border-border bg-card shadow-xl py-1">
+                          {(["prune", "scrape"] as const).map((m) => (
+                            <button
+                              key={m}
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault()
+                                e.stopPropagation()
+                                triggerRefresh(m)
+                              }}
+                              className="w-full flex items-center gap-2 px-3 py-2 text-xs text-left text-foreground transition-colors hover:bg-secondary"
+                            >
+                              <span className={cn("h-1.5 w-1.5 rounded-full shrink-0", refreshMode === m ? "bg-brand" : "bg-transparent")} />
+                              {m === "prune" ? "Prune dead listings" : "Prune + scrape new"}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
+                    </div>
+                  </div>
+                  {!settings.kijijiListings && (
+                    <button
+                      type="button"
+                      onClick={() => onSettingsChange({ ...settings, kijijiListings: true })}
+                      className="shrink-0 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                    >
+                      Hidden. Show
+                    </button>
+                  )}
+                </div>
+                {/* Inline progress bar while refreshing */}
+                {refreshState === "loading" && (
+                  <div className="mt-1 mb-1.5">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-[11px] text-muted-foreground truncate">{refreshStep}</span>
+                      <span className="text-[11px] font-medium text-foreground tabular-nums shrink-0 ml-2">{refreshProgress}%</span>
+                    </div>
+                    <div className="h-1 w-full rounded-full bg-secondary overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-brand transition-all duration-500 ease-out"
+                        style={{ width: `${refreshProgress}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {(refreshState === "done" || refreshState === "error") && refreshMessage && (
+                  <p className={cn(
+                    "text-[11px] mt-1 mb-0.5",
+                    refreshState === "done" ? "text-brand-muted dark:text-brand" : "text-red-400"
+                  )}>
+                    {refreshMessage}
+                  </p>
+                )}
+
+                {kijijiListOpen ? (
+                  <div>
+                    <KijijiListPanel
+                      items={kijijiListItems}
+                      savedItems={savedItems}
+                      selectedId={selectedKijijiId}
+                      onSelect={onFocusKijijiListing}
+                      onRemoveSaved={onRemoveSavedKijiji}
+                      onImported={onImportedKijiji}
+                    />
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
             {/* Layers section */}
             <div className="border-t border-border pt-5" style={section(260)}>
               <div className="text-sm font-medium text-foreground mb-3">
                 Layers
               </div>
               <div className="space-y-0.5">
-                <label className="flex items-center justify-between py-1.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className={LAYER_ICON_SLOT}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/images/grocery-badge.png"
-                        alt=""
-                        width={20}
-                        height={20}
-                        className="size-5"
-                      />
-                    </div>
-                    <span className="text-sm text-muted-foreground dark:text-zinc-300">Grocery stores</span>
-                  </div>
-                  <PedestrianToggle
-                    checked={layers.groceries}
-                    onCheckedChange={(checked) =>
-                      onLayersChange({ ...layers, groceries: checked })
-                    }
-                    ariaLabel="Toggle grocery stores layer"
-                  />
-                </label>
-                <label className="flex items-center justify-between py-1.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className={LAYER_ICON_SLOT}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/images/transit-badge.png"
-                        alt=""
-                        width={20}
-                        height={20}
-                        className="size-5"
-                      />
-                    </div>
-                    <span className="text-sm text-muted-foreground dark:text-zinc-300">Transit stops</span>
-                  </div>
-                  <PedestrianToggle
-                    checked={layers.transit}
-                    onCheckedChange={(checked) =>
-                      onLayersChange({ ...layers, transit: checked })
-                    }
-                    ariaLabel="Toggle transit stops layer"
-                  />
-                </label>
-                <label className="flex items-center justify-between py-1.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <div className={LAYER_ICON_SLOT}>
-                      <WalkZonesIcon />
-                    </div>
-                    <span className="text-sm text-muted-foreground dark:text-zinc-300">Walk zones</span>
-                  </div>
-                  <PedestrianToggle
-                    checked={layers.smoke}
-                    onCheckedChange={(checked) =>
-                      onLayersChange({ ...layers, smoke: checked })
-                    }
-                    ariaLabel="Toggle walk zones layer"
-                  />
-                </label>
-                <div>
-                  <label className="flex items-center justify-between py-1.5">
-                    <div className="flex min-w-0 items-center gap-1">
-                      <span className="text-sm text-muted-foreground dark:text-zinc-300">
-                        Kijiji listings
-                      </span>
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault()
-                          e.stopPropagation()
-                          setKijijiListOpen((open) => !open)
-                        }}
-                        className={cn(
-                          "shrink-0 cursor-pointer text-muted-foreground transition-colors hover:text-foreground",
-                          kijijiListOpen && "text-foreground",
-                        )}
-                        aria-expanded={kijijiListOpen}
-                        aria-label={
-                          kijijiListOpen ? "Collapse Kijiji list" : "Expand Kijiji list"
-                        }
-                      >
-                        {kijijiListOpen ? (
-                          <ChevronDown className="h-3.5 w-3.5" aria-hidden />
-                        ) : (
-                          <ChevronRight className="h-3.5 w-3.5" aria-hidden />
-                        )}
-                      </button>
-
-                      {/* Refresh button group: the route only runs locally */}
-                      <div
-                        className={cn("relative flex items-center", !CAN_REFRESH && "hidden")}
-                        ref={modeMenuRef}
-                      >
-                        {/* Main refresh icon */}
-                        <button
-                          type="button"
-                          title={
-                            refreshState === "done"
-                              ? refreshMessage
-                              : refreshState === "error"
-                              ? refreshMessage
-                              : refreshState === "loading"
-                              ? refreshStep
-                              : refreshMode === "scrape"
-                              ? "Prune + scrape new listings"
-                              : "Prune dead listings"
-                          }
-                          disabled={refreshState === "loading"}
-                          onClick={(e) => {
-                            e.preventDefault()
-                            e.stopPropagation()
-                            triggerRefresh(refreshMode)
-                          }}
-                          className={cn(
-                            "relative flex size-6 shrink-0 items-center justify-center rounded-md transition-colors disabled:pointer-events-none",
-                            refreshState === "idle" && "text-muted-foreground hover:bg-secondary hover:text-foreground",
-                            refreshState === "loading" && "text-brand",
-                            refreshState === "done" && "text-brand",
-                            refreshState === "error" && "text-red-500",
-                          )}
-                          aria-label="Refresh Kijiji listings"
-                        >
-                          {/* Progress ring */}
-                          {refreshState === "loading" && (
-                            <svg
-                              className="absolute inset-0 w-full h-full -rotate-90"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                            >
-                              <circle
-                                cx="12" cy="12" r="10"
-                                stroke="currentColor"
-                                strokeOpacity="0.15"
-                                strokeWidth="2"
-                              />
-                              <circle
-                                cx="12" cy="12" r="10"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeDasharray="62.83"
-                                strokeDashoffset="47"
-                                className="animate-spin"
-                                style={{ animationDuration: "1.4s" }}
-                              />
-                            </svg>
-                          )}
-                          {refreshState === "idle" && <RefreshCw className="h-3 w-3" />}
-                          {refreshState === "loading" && <RefreshCw className="h-3 w-3 animate-spin" style={{ animationDuration: "1.4s" }} />}
-                          {refreshState === "done" && <Check className="h-3 w-3" />}
-                          {refreshState === "error" && <X className="h-3 w-3" />}
-                        </button>
-
-                        {/* Mode picker chevron */}
-                        {refreshState === "idle" && (
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault()
-                              e.stopPropagation()
-                              setModeMenuOpen((o) => !o)
-                            }}
-                            className="flex h-4 w-3.5 shrink-0 items-center justify-center rounded text-muted-foreground hover:text-foreground transition-colors"
-                            aria-label="Choose refresh mode"
-                          >
-                            <ChevronDown className="h-2.5 w-2.5" />
-                          </button>
-                        )}
-
-                        {/* Dropdown */}
-                        {modeMenuOpen && (
-                          <div className="absolute left-0 top-full mt-1 z-50 w-44 rounded-lg border border-border bg-card shadow-xl py-1">
-                            {(["prune", "scrape"] as const).map((m) => (
-                              <button
-                                key={m}
-                                type="button"
-                                onClick={(e) => {
-                                  e.preventDefault()
-                                  e.stopPropagation()
-                                  triggerRefresh(m)
-                                }}
-                                className="w-full flex items-center gap-2 px-3 py-2 text-xs text-left text-foreground transition-colors hover:bg-secondary"
-                              >
-                                <span className={cn("h-1.5 w-1.5 rounded-full shrink-0", refreshMode === m ? "bg-brand" : "bg-transparent")} />
-                                {m === "prune" ? "Prune dead listings" : "Prune + scrape new"}
-                              </button>
-                            ))}
-                          </div>
-                        )}
-
+                {PLACES.map(({ kind, label, icon }) => (
+                  <label key={kind} className="flex items-center justify-between py-1.5">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <div className={LAYER_ICON_SLOT}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={icon} alt="" width={20} height={20} className="size-5" />
                       </div>
+                      <span className="text-sm text-muted-foreground dark:text-zinc-300">{label}</span>
                     </div>
                     <PedestrianToggle
-                      checked={layers.kijijiListings}
-                      onCheckedChange={(checked) =>
-                        onLayersChange({ ...layers, kijijiListings: checked })
-                      }
-                      ariaLabel="Toggle Kijiji listings source"
+                      checked={places[kind]}
+                      onCheckedChange={(checked) => onPlacesChange({ ...places, [kind]: checked })}
+                      ariaLabel={`Toggle ${label.toLowerCase()} layer`}
                     />
                   </label>
-                  {/* Inline progress bar while refreshing */}
-                  {refreshState === "loading" && (
-                    <div className="mt-1 mb-1.5">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] text-muted-foreground truncate">{refreshStep}</span>
-                        <span className="text-[11px] font-medium text-foreground tabular-nums shrink-0 ml-2">{refreshProgress}%</span>
-                      </div>
-                      <div className="h-1 w-full rounded-full bg-secondary overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-brand transition-all duration-500 ease-out"
-                          style={{ width: `${refreshProgress}%` }}
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  {(refreshState === "done" || refreshState === "error") && refreshMessage && (
-                    <p className={cn(
-                      "text-[11px] mt-1 mb-0.5",
-                      refreshState === "done" ? "text-brand-muted dark:text-brand" : "text-red-400"
-                    )}>
-                      {refreshMessage}
-                    </p>
-                  )}
-
-                  {kijijiListOpen ? (
-                    <div>
-                      <KijijiListPanel
-                        items={kijijiListItems}
-                        savedItems={savedKijijiImports}
-                        selectedId={selectedKijijiId}
-                        onSelect={onFocusKijijiListing}
-                        onRemoveSaved={onRemoveSavedKijiji}
-                        onImported={onImportedKijiji}
-                      />
-                    </div>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-
-            {/* Map style */}
-            <div className="border-t border-border pt-5" style={section(280)}>
-              <div className="text-sm font-medium text-foreground mb-3">
-                Map style
-              </div>
-              <div
-                role="radiogroup"
-                aria-label="Map style"
-                className="relative grid grid-cols-2 rounded-lg bg-secondary p-1"
-              >
-                {/* Sliding highlight behind the selected option */}
-                <span
-                  aria-hidden
-                  className="absolute inset-y-1 left-1 rounded-md bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
-                  style={{
-                    width: `calc((100% - 0.5rem) / ${BASEMAP_OPTIONS.length})`,
-                    transform: `translateX(${Math.max(0, BASEMAP_OPTIONS.findIndex((opt) => opt.value === basemap)) * 100}%)`,
-                  }}
-                />
-                {BASEMAP_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    role="radio"
-                    aria-checked={basemap === opt.value}
-                    onClick={() => onBasemapChange(opt.value)}
-                    className={cn(
-                      "relative z-10 py-1.5 text-sm font-medium transition-colors duration-300",
-                      basemap === opt.value
-                        ? "text-background"
-                        : "text-muted-foreground hover:text-foreground",
-                    )}
-                  >
-                    {opt.label}
-                  </button>
                 ))}
               </div>
             </div>
           </div>
+          )}
         </div>
 
         {/* Footer */}
@@ -962,7 +889,7 @@ export function FilterPanel({
         </div>
       </aside>
 
-      <MapLegend sidebarOpen={isOpen} />
+      <MapLegend sidebarOpen={isOpen} needs={settings.needs} />
 
       {/* Backdrop overlay when open */}
       {isOpen && (

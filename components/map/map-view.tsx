@@ -5,7 +5,7 @@ import Map, { NavigationControl, GeolocateControl, Popup, Source, Layer, type Ma
 import type { MapMouseEvent } from "react-map-gl/mapbox"
 import type { GeoJSON, Feature, Point } from "geojson"
 import "mapbox-gl/dist/mapbox-gl.css"
-import { GroceryPopupCard } from "@/components/map/grocery-popup"
+import { AmenityPopupCard, GroceryPopupCard } from "@/components/map/grocery-popup"
 import { ListingPopupCard } from "@/components/map/listing-popup"
 import {
   mergeListingsWithPersonal,
@@ -16,8 +16,16 @@ import {
   isListingFeature,
   passesListingFilters,
 } from "@/lib/listing-filters"
+import {
+  AMENITY_KINDS,
+  applyNeeds,
+  isDefaultNeeds,
+  neededKinds,
+  type Needs,
+  type PlaceKind,
+} from "@/lib/places"
 import type { Basemap } from "@/lib/basemap"
-import { annotateNearestPois } from "@/lib/nearest-poi"
+import { annotateNearestPois, loadAmenities } from "@/lib/nearest-poi"
 import {
   fetchWalkZoneLayers,
   rescoreFeatureCollection,
@@ -66,8 +74,7 @@ interface Filters {
 }
 
 interface LayerVisibility {
-  groceries: boolean
-  transit: boolean
+  places: Record<PlaceKind, boolean>
   smoke: boolean
   kijijiListings: boolean
 }
@@ -88,6 +95,7 @@ export interface MapFocusListing {
 interface MapViewProps {
   filters: Filters
   layers: LayerVisibility
+  needs: Needs
   onStatsUpdate: (total: number, walkable: number) => void
   theme: "light" | "dark"
   basemap: Basemap
@@ -109,6 +117,7 @@ const POI_POPUP_OFFSET = 12
 export function MapView({
   filters,
   layers,
+  needs,
   onStatsUpdate,
   theme,
   basemap,
@@ -133,11 +142,14 @@ export function MapView({
   const [listings, setListings] = useState<GeoJSON.FeatureCollection | null>(null)
   const [groceries, setGroceries] = useState<GeoJSON.FeatureCollection | null>(null)
   const [stops,     setStops]     = useState<GeoJSON.FeatureCollection | null>(null)
+  const [amenities, setAmenities] = useState<GeoJSON.FeatureCollection | null>(null)
   const [smokeData, setSmokeData] = useState<GeoJSON.FeatureCollection | null>(null)
   const [hasScores, setHasScores] = useState(false)
   const [scoreError, setScoreError] = useState(false)
+  const [amenityError, setAmenityError] = useState(false)
   const [groceryIconReady, setGroceryIconReady] = useState(false)
   const [transitIconReady, setTransitIconReady] = useState(false)
+  const [amenityIconsReady, setAmenityIconsReady] = useState(false)
   const [houseIconReady, setHouseIconReady] = useState(false)
 
   const loadMapIcons = useCallback(() => {
@@ -167,6 +179,14 @@ export function MapView({
     loadIcon("grocery-badge", "/images/grocery-badge.png", setGroceryIconReady, 4)
     loadIcon("transit-badge", "/images/transit-badge.png", setTransitIconReady, 4)
 
+    let amenityLoaded = 0
+    for (const kind of AMENITY_KINDS) {
+      loadIcon(`${kind}-badge`, `/images/${kind}-badge.png`, () => {
+        amenityLoaded += 1
+        if (amenityLoaded >= AMENITY_KINDS.length) setAmenityIconsReady(true)
+      }, 4)
+    }
+
     let houseLoaded = 0
     const onHouseIconReady = () => {
       houseLoaded += 1
@@ -185,6 +205,7 @@ export function MapView({
     const syncIcons = () => {
       setGroceryIconReady(false)
       setTransitIconReady(false)
+      setAmenityIconsReady(false)
       setHouseIconReady(false)
       loadMapIcons()
     }
@@ -259,13 +280,30 @@ export function MapView({
 
   // Lazy-load transit stops when that layer is turned on
   useEffect(() => {
-    if (layers.transit && !stops) {
+    if (layers.places.transit && !stops) {
       fetch("/data/stops.geojson")
         .then(r => r.json())
         .then(setStops)
         .catch(() => console.warn("No stops data found"))
     }
-  }, [layers.transit, stops])
+  }, [layers.places.transit, stops])
+
+  const visibleAmenities = AMENITY_KINDS.filter((kind) => layers.places[kind])
+  const showAmenities = visibleAmenities.length > 0
+  const visibleAmenityKey = visibleAmenities.join()
+
+  useEffect(() => {
+    if (!visibleAmenityKey || amenities) return
+    let cancelled = false
+    loadAmenities()
+      .then((data) => {
+        if (!cancelled) setAmenities(data)
+      })
+      .catch(() => console.warn("Amenities failed to load"))
+    return () => {
+      cancelled = true
+    }
+  }, [visibleAmenityKey, amenities, scoreAttempt])
 
   useEffect(() => {
     if (!baseListings) return
@@ -297,11 +335,19 @@ export function MapView({
     if (!scoredListings) return
     let cancelled = false
     const merged = mergeListingsWithPersonal(scoredListings, savedKijijiImports, customListing)
-    setListings(merged)
+    const needsAmenities = AMENITY_KINDS.some((kind) => needs[kind])
     // Show pins right away; nearest store/stop details follow once that data loads
-    void annotateNearestPois(merged).then((annotated) => {
-      if (!cancelled) setListings(annotated)
-    })
+    if (!needsAmenities) {
+      setListings(applyNeeds(merged, needs))
+      setAmenityError(false)
+    }
+    void (async () => {
+      const amenityData = needsAmenities ? await loadAmenities().catch(() => null) : null
+      const annotated = await annotateNearestPois(merged, amenityData)
+      if (cancelled) return
+      setListings(applyNeeds(annotated, needs))
+      setAmenityError(needsAmenities && !amenityData)
+    })()
     const anyScores = merged.features.some((f) => {
       const p = f.properties
       return p != null && ("near_grocery" in p || "near_transit" in p)
@@ -310,7 +356,7 @@ export function MapView({
     return () => {
       cancelled = true
     }
-  }, [scoredListings, customListing, savedKijijiImports])
+  }, [scoredListings, customListing, savedKijijiImports, needs, scoreAttempt])
 
   useEffect(() => {
     if (listings) onListingsChange?.(listings)
@@ -364,10 +410,10 @@ export function MapView({
   const listingIconExpr = useMemo((): mapboxgl.DataDrivenPropertyValueSpecification<string> => {
     if (!hasScores) return "house-default"
     return [
-      "case",
-      ["==", ["get", "eligible"], true], "house-walkable",
-      ["==", ["get", "near_grocery"], true], "house-grocery",
-      ["==", ["get", "near_transit"], true], "house-transit",
+      "match", ["get", "walk_match"],
+      "walkable", "house-walkable",
+      ["grocery", "some"], "house-grocery",
+      "transit", "house-transit",
       "house-neither",
     ]
   }, [hasScores])
@@ -473,8 +519,15 @@ export function MapView({
     if (isListingFeature(p)) {
       // The popup may have opened before scores or walk times were ready
       const current = listings?.features.find((f) => String(f.properties?.id) === String(p.id))
+      const properties: Record<string, unknown> = { ...p, ...current?.properties }
+      // Until the chosen places are checked, the stored score only answers the default question
+      const isChecked = isDefaultNeeds(needs) || properties.walk_match != null
       return (
-        <ListingPopupCard properties={{ ...p, ...current?.properties }} showBadge={hasScores || isCustomListing(p.source)} />
+        <ListingPopupCard
+          properties={properties}
+          showBadge={isChecked && (hasScores || isCustomListing(p.source))}
+          needs={needs}
+        />
       )
     }
 
@@ -508,6 +561,10 @@ export function MapView({
       )
     }
 
+    if (info.layerId === "amenities-symbol") {
+      return <AmenityPopupCard properties={p} />
+    }
+
     if (p.name) {
       return <GroceryPopupCard properties={p} />
     }
@@ -515,9 +572,11 @@ export function MapView({
     return <p className="text-foreground text-sm">No details</p>
   }
 
-  const showGroceries = Boolean(groceries && layers.groceries && groceryIconReady)
-  // Keep stops under the grocery badges, whichever layer was turned on first
-  const stopsBeforeId = showGroceries ? "groceries-symbol" : undefined
+  const showGroceries = Boolean(groceries && layers.places.grocery && groceryIconReady)
+  // Keep other places under the grocery badges, whichever layer was turned on first
+  const placesBeforeId = showGroceries ? "groceries-symbol" : undefined
+
+  const zoneRoles = neededKinds(needs).map((kind) => `${kind}_zone`)
 
   return (
     <Map
@@ -532,6 +591,7 @@ export function MapView({
       interactiveLayerIds={[
         "listings-symbol",
         "groceries-symbol",
+        "amenities-symbol",
         "stops-circle",
         "stops-symbol",
         "smoke-centers",
@@ -544,12 +604,16 @@ export function MapView({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {scoreError && (
+      {(scoreError || amenityError) && (
         <div
           role="alert"
           className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3 rounded-xl border border-border bg-card/95 px-4 py-2.5 text-sm text-foreground shadow-lg"
         >
-          <span>Couldn&apos;t load {filters.walkMinutes}-min walk data. Pins may be out of date.</span>
+          <span>
+            {scoreError
+              ? <>Couldn&apos;t load {filters.walkMinutes}-min walk data. Pins may be out of date.</>
+              : <>Couldn&apos;t load pharmacies, libraries and hospitals, so walkable results are incomplete.</>}
+          </span>
           <button
             type="button"
             className="shrink-0 cursor-pointer font-medium underline underline-offset-2"
@@ -615,13 +679,13 @@ export function MapView({
       )}
 
       {/* ── Transit stops — dots, then badges once there is room for them ── */}
-      {stops && layers.transit && (
+      {stops && layers.places.transit && (
         <Source id="stops" type="geojson" data={stops}>
           <Layer
             id="stops-circle"
             type="circle"
             slot="top"
-            beforeId={stopsBeforeId}
+            beforeId={placesBeforeId}
             minzoom={11}
             maxzoom={transitIconReady ? STOP_BADGE_ZOOM : 24}
             paint={{
@@ -641,7 +705,7 @@ export function MapView({
               id="stops-symbol"
               type="symbol"
               slot="top"
-              beforeId={stopsBeforeId}
+              beforeId={placesBeforeId}
               minzoom={STOP_BADGE_ZOOM}
               layout={{
                 "icon-image": "transit-badge",
@@ -658,6 +722,30 @@ export function MapView({
         </Source>
       )}
 
+      {/* ── Hospitals, pharmacies, libraries ──────────────────────── */}
+      {amenities && showAmenities && amenityIconsReady && (
+        <Source id="amenities" type="geojson" data={amenities}>
+          <Layer
+            id="amenities-symbol"
+            type="symbol"
+            slot="top"
+            beforeId={placesBeforeId}
+            filter={["in", ["get", "kind"], ["literal", visibleAmenities]]}
+            layout={{
+              "icon-image": ["concat", ["get", "kind"], "-badge"],
+              "icon-size": [
+                "interpolate", ["linear"], ["zoom"],
+                10, 0.45,
+                14, 0.75,
+                18, 1,
+              ],
+              "icon-allow-overlap": true,
+              "icon-ignore-placement": true,
+            }}
+          />
+        </Source>
+      )}
+
       {/* ── Smoke / walk zones ───────────────────────────────────── */}
       {smokeData && layers.smoke && (
         <Source key={`smoke-${filters.walkMinutes}`} id="smoke" type="geojson" data={smokeData}>
@@ -665,7 +753,7 @@ export function MapView({
             id="smoke-zones-fill"
             type="fill"
             slot="middle"
-            filter={["in", ["get", "role"], ["literal", ["transit_zone", "grocery_zone"]]]}
+            filter={["in", ["get", "role"], ["literal", zoneRoles]]}
             paint={{
               "fill-color": [
                 "match", ["get", "role"],
@@ -681,7 +769,7 @@ export function MapView({
             id="smoke-zones-outline"
             type="line"
             slot="middle"
-            filter={["in", ["get", "role"], ["literal", ["transit_zone", "grocery_zone"]]]}
+            filter={["in", ["get", "role"], ["literal", zoneRoles]]}
             paint={{
               "line-width": 1.5,
               "line-color": ["match", ["get", "role"],
@@ -696,7 +784,7 @@ export function MapView({
             id="smoke-centers"
             type="circle"
             slot="middle"
-            filter={["==", ["get", "role"], "center"]}
+            filter={["all", ["==", ["get", "role"], "center"], ["in", ["get", "kind"], ["literal", neededKinds(needs)]]]}
             paint={{
               "circle-radius": 5,
               "circle-color": ["match", ["get", "kind"],

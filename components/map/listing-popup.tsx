@@ -1,26 +1,38 @@
-import { Apple, Bus, ExternalLink, type LucideIcon } from "lucide-react"
+import { Apple, BookOpen, Bus, ExternalLink, Hospital, Pill, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { isCustomListing } from "@/lib/custom-listing"
 import { estimateWalkMinutes } from "@/lib/nearest-poi"
+import { PLACES, walkMatch, type Needs, type PlaceKind, type WalkMatch } from "@/lib/places"
 
-type WalkabilityBadge = "walkable" | "grocery" | "transit" | "neither"
-
-const BADGE_CLASS: Record<WalkabilityBadge, string> = {
-  walkable:
-    "bg-brand/15 text-brand-muted dark:bg-brand-surface dark:text-brand",
-  grocery:
-    "bg-amber-500/15 text-amber-800 dark:bg-[#2a1f0e] dark:text-[#FBBF24]",
-  transit:
-    "bg-violet-500/15 text-violet-700 dark:bg-[#221430] dark:text-[#D8B4FE]",
-  neither:
-    "bg-zinc-200 text-zinc-600 dark:bg-[#18181b] dark:text-[#A1A1AA]",
+const BADGE: Record<WalkMatch, { label: string; className: string }> = {
+  walkable: {
+    label: "Walkable",
+    className: "bg-brand/15 text-brand-muted dark:bg-brand-surface dark:text-brand",
+  },
+  grocery: {
+    label: "Grocery only",
+    className: "bg-amber-500/15 text-amber-800 dark:bg-[#2a1f0e] dark:text-[#FBBF24]",
+  },
+  some: {
+    label: "Partly walkable",
+    className: "bg-amber-500/15 text-amber-800 dark:bg-[#2a1f0e] dark:text-[#FBBF24]",
+  },
+  transit: {
+    label: "Transit only",
+    className: "bg-violet-500/15 text-violet-700 dark:bg-[#221430] dark:text-[#D8B4FE]",
+  },
+  none: {
+    label: "Not walkable",
+    className: "bg-zinc-200 text-zinc-600 dark:bg-[#18181b] dark:text-[#A1A1AA]",
+  },
 }
 
-function walkabilityBadge(props: Record<string, unknown>): WalkabilityBadge {
-  if (props.eligible) return "walkable"
-  if (props.near_grocery) return "grocery"
-  if (props.near_transit) return "transit"
-  return "neither"
+const WALK_ICONS: Record<PlaceKind, LucideIcon> = {
+  grocery: Apple,
+  transit: Bus,
+  pharmacy: Pill,
+  library: BookOpen,
+  hospital: Hospital,
 }
 
 interface WalkLine {
@@ -31,8 +43,8 @@ interface WalkLine {
   near: boolean
 }
 
-/** "~6 min · Loblaws" rows for the nearest grocery store and transit stop. */
-function walkLines(props: Record<string, unknown>): WalkLine[] {
+/** "~6 min · Loblaws" rows for the nearest of each place that counts. */
+function walkLines(props: Record<string, unknown>, needs: Needs): WalkLine[] {
   const budget = Number(props.walk_minutes) || 10
   const lines: WalkLine[] = []
   const add = (icon: LucideIcon, label: string, meters: unknown, name: unknown, near: unknown) => {
@@ -46,8 +58,16 @@ function walkLines(props: Record<string, unknown>): WalkLine[] {
       near: Boolean(near),
     })
   }
-  add(Apple, "Nearest grocery", props.nearest_grocery_m, props.nearest_grocery_name, props.near_grocery)
-  add(Bus, "Nearest transit stop", props.nearest_transit_m, props.nearest_transit_name, props.near_transit)
+  for (const { kind, singular } of PLACES) {
+    if (!needs[kind]) continue
+    add(
+      WALK_ICONS[kind],
+      `Nearest ${singular.toLowerCase()}`,
+      props[`nearest_${kind}_m`],
+      props[`nearest_${kind}_name`],
+      props[`near_${kind}`],
+    )
+  }
   return lines
 }
 
@@ -109,9 +129,10 @@ function kijijiListingUrl(properties: Record<string, unknown>): string | null {
 interface ListingPopupCardProps {
   properties: Record<string, unknown>
   showBadge: boolean
+  needs: Needs
 }
 
-export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProps) {
+export function ListingPopupCard({ properties, showBadge, needs }: ListingPopupCardProps) {
   const custom = isCustomListing(properties.source)
   const rent = Number(properties.rent_cad)
   const contactPrice = Boolean(properties.price_contact)
@@ -119,8 +140,8 @@ export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProp
   const showContact = !custom && !showRent && contactPrice
   const beds = formatBedrooms(properties.bedrooms)
   const baths = formatBathrooms(properties.bathrooms)
-  const badge = walkabilityBadge(properties)
-  const walks = showBadge ? walkLines(properties) : []
+  const badge = BADGE[walkMatch(properties)]
+  const walks = showBadge ? walkLines(properties, needs) : []
 
   const rawAddress = String(properties.address || properties.title || "").trim()
   const { street, cityLine } = splitAddressLines(
@@ -137,16 +158,10 @@ export function ListingPopupCard({ properties, showBadge }: ListingPopupCardProp
         <span
           className={cn(
             "mb-3 inline-block rounded-md px-2 py-1 text-xs font-medium",
-            BADGE_CLASS[badge],
+            badge.className,
           )}
         >
-          {badge === "walkable"
-            ? "Walkable"
-            : badge === "grocery"
-              ? "Grocery only"
-              : badge === "transit"
-                ? "Transit only"
-                : "Not walkable"}
+          {badge.label}
         </span>
       ) : null}
 

@@ -51,7 +51,7 @@ export function minuteTag(minutes: number): string {
   return `${minutes}min`.replace(".", "p")
 }
 
-function walkThresholdMeters(minutes: number): number {
+export function walkThresholdMeters(minutes: number): number {
   return minutes * METERS_PER_MINUTE / DETOUR_FACTOR
 }
 

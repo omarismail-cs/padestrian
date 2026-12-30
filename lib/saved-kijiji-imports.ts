@@ -1,5 +1,6 @@
 import type { Feature, Point } from "geojson"
 import type { KijijiListItem } from "@/lib/kijiji-listings"
+import { walkMatch } from "@/lib/places"
 import type { PointScore } from "@/lib/score-point"
 
 export const SAVED_KIJIJI_STORAGE_KEY = "padestrian:saved-kijiji-imports"
@@ -198,8 +199,7 @@ export function savedKijijiToListItem(
     rent_cad: Number(p.rent_cad) || 0,
     bedrooms: Number(p.bedrooms) || 0,
     eligible: Boolean(p.eligible),
-    near_grocery: Boolean(p.near_grocery),
-    near_transit: Boolean(p.near_transit),
+    match: walkMatch(p),
     lon: Number(coords[0]),
     lat: Number(coords[1]),
     properties: { ...p },

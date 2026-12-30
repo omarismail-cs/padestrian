@@ -1,4 +1,5 @@
 import type { FeatureCollection } from "geojson"
+import { AMENITY_KINDS, type AmenityKind } from "@/lib/places"
 
 const METERS_PER_MINUTE = 5000 / 60
 // Straight-line distance understates a real walk; same factor the scorer uses
@@ -22,6 +23,7 @@ const RETRY_DELAY_MS = 2000
 
 let groceryPromise: Promise<Poi[]> | null = null
 let stopPromise: Promise<Poi[]> | null = null
+let amenityPromise: Promise<FeatureCollection> | null = null
 
 /** GTFS stop names are upper case ("LAVAL / LAURIER") — soften for display. */
 function titleCase(text: string): string {
@@ -41,8 +43,7 @@ async function fetchCollection(url: string): Promise<FeatureCollection> {
   }
 }
 
-async function loadPois(url: string, nameOf: (props: Record<string, unknown>) => string): Promise<Poi[]> {
-  const fc = await fetchCollection(url)
+function toPois(fc: FeatureCollection, nameOf: (props: Record<string, unknown>) => string): Poi[] {
   const pois: Poi[] = []
   for (const feature of fc.features) {
     if (feature.geometry?.type !== "Point") continue
@@ -51,6 +52,24 @@ async function loadPois(url: string, nameOf: (props: Record<string, unknown>) =>
     pois.push({ lon, lat, name: nameOf(feature.properties ?? {}) })
   }
   return pois
+}
+
+async function loadPois(url: string, nameOf: (props: Record<string, unknown>) => string): Promise<Poi[]> {
+  return toPois(await fetchCollection(url), nameOf)
+}
+
+/** Hospitals, pharmacies and libraries. Rejects when the download fails, and tries again next time. */
+export function loadAmenities(): Promise<FeatureCollection> {
+  amenityPromise ??= fetchCollection("/data/amenities.geojson").catch((err) => {
+    amenityPromise = null
+    throw err
+  })
+  return amenityPromise
+}
+
+function amenityPois(fc: FeatureCollection, kind: AmenityKind): Poi[] {
+  const features = fc.features.filter((f) => f.properties?.kind === kind)
+  return toPois({ ...fc, features }, (p) => String(p.name))
 }
 
 function loadGroceries(): Promise<Poi[]> {
@@ -97,17 +116,22 @@ function nearest(lon: number, lat: number, pois: Poi[]): { name: string; meters:
   return best ? { name: best.name, meters: Math.round(bestDist) } : null
 }
 
-/** Tag each point feature with its nearest grocery store and transit stop. */
-export async function annotateNearestPois(fc: FeatureCollection): Promise<FeatureCollection> {
+/** Tag each point feature with its nearest grocery store and transit stop, plus other places when given. */
+export async function annotateNearestPois(
+  fc: FeatureCollection,
+  amenities: FeatureCollection | null = null,
+): Promise<FeatureCollection> {
   const [groceries, stops] = await Promise.all([loadGroceries(), loadStops()])
-  if (groceries.length === 0 && stops.length === 0) return fc
+  const others = amenities
+    ? AMENITY_KINDS.map((kind) => ({ kind, pois: amenityPois(amenities, kind) }))
+    : []
 
   const features = fc.features.map((feature) => {
     if (feature.geometry?.type !== "Point") return feature
     const [lon, lat] = feature.geometry.coordinates
     if (!Number.isFinite(lon) || !Number.isFinite(lat)) return feature
 
-    const extra: NearestPoiProps = {}
+    const extra: NearestPoiProps & Record<string, unknown> = {}
     const grocery = nearest(lon, lat, groceries)
     if (grocery) {
       extra.nearest_grocery_name = grocery.name
@@ -117,6 +141,13 @@ export async function annotateNearestPois(fc: FeatureCollection): Promise<Featur
     if (stop) {
       extra.nearest_transit_name = stop.name
       extra.nearest_transit_m = stop.meters
+    }
+    for (const { kind, pois } of others) {
+      const place = nearest(lon, lat, pois)
+      if (place) {
+        extra[`nearest_${kind}_name`] = place.name
+        extra[`nearest_${kind}_m`] = place.meters
+      }
     }
     return { ...feature, properties: { ...feature.properties, ...extra } }
   })

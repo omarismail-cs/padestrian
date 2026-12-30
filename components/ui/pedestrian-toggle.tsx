@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 interface PedestrianToggleProps {
   checked: boolean
   onCheckedChange: (checked: boolean) => void
+  disabled?: boolean
   className?: string
   ariaLabel?: string
 }
@@ -56,6 +57,7 @@ const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)]'
 function PedestrianToggle({
   checked,
   onCheckedChange,
+  disabled,
   className,
   ariaLabel,
 }: PedestrianToggleProps) {
@@ -65,10 +67,12 @@ function PedestrianToggle({
       role="switch"
       aria-checked={checked}
       aria-label={ariaLabel ?? 'Toggle'}
+      disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
         'relative inline-flex h-7 w-12 cursor-pointer items-center justify-center rounded-full border',
         'transition-[background-color,border-color,scale] duration-[420ms] active:scale-95',
+        'disabled:cursor-not-allowed disabled:opacity-50',
         EASE,
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
         checked

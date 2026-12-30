@@ -139,6 +139,18 @@
   }
 }
 
+/* Theme switch: the browser cross-fades the whole page, so nothing else should animate */
+html.theme-fade,
+html.theme-fade * {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: ease-in-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
   body {

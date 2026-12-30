@@ -10,6 +10,7 @@ import {
   type KijijiListItem,
   type KijijiListSort,
 } from "@/lib/kijiji-listings"
+import type { WalkMatch } from "@/lib/places"
 import { KijijiImportForm } from "@/components/map/kijiji-import-form"
 import type { Feature, Point } from "geojson"
 import { savedKijijiToListItem } from "@/lib/saved-kijiji-imports"
@@ -27,20 +28,17 @@ function formatRentLabel(item: KijijiListItem): string | null {
   return null
 }
 
-function walkabilityDotClass(item: {
-  eligible: boolean
-  near_grocery: boolean
-  near_transit: boolean
-}): string {
-  if (item.eligible) return "bg-brand"
-  if (item.near_grocery) return "bg-amber-400"
-  if (item.near_transit) return "bg-violet-500"
-  return "bg-slate-500"
+const DOT_CLASS: Record<WalkMatch, string> = {
+  walkable: "bg-brand",
+  grocery: "bg-amber-400",
+  some: "bg-amber-400",
+  transit: "bg-violet-500",
+  none: "bg-slate-500",
 }
 
 function hiddenHint(item: KijijiListItem): string | null {
   if (item.visibleOnMap) return null
-  if (item.hiddenReason === "layer") return "Turn on Kijiji layer"
+  if (item.hiddenReason === "layer") return "Hidden in settings"
   return "Hidden by filters"
 }
 
@@ -87,7 +85,7 @@ function KijijiListRow({
         )}
       >
         <span
-          className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", walkabilityDotClass(item))}
+          className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", DOT_CLASS[item.match])}
           aria-hidden
         />
         <span className="min-w-0 flex-1">

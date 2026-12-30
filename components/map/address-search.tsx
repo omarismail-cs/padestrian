@@ -17,6 +17,7 @@ const MIN_QUERY_LEN = 3
 
 interface AddressSearchProps {
   walkMinutes: number
+  needsLabel: string
   /** Label of the restored/checked address pin, if any */
   checkedAddress: string | null
   isChecking: boolean
@@ -27,6 +28,7 @@ interface AddressSearchProps {
 
 export function AddressSearch({
   walkMinutes,
+  needsLabel,
   checkedAddress,
   isChecking,
   error,
@@ -270,7 +272,7 @@ export function AddressSearch({
         </p>
       ) : (
         <p className="text-xs leading-relaxed text-muted-foreground dark:text-zinc-400">
-          See if a place is within a {walkMinutes}-minute walk of grocery and transit.
+          See if a place is within a {walkMinutes}-minute walk of {needsLabel}.
         </p>
       )}
     </div>

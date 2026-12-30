@@ -14,7 +14,7 @@ from padestrian.groceries import export_grocery_points_geojson
 from padestrian.isochrones import run_smoke_isochrone
 from padestrian.transit_hubs import export_transit_hubs_geojson
 from padestrian.zones import run_build_zones
-from padestrian.filter_listings import score_listings
+from padestrian.filter_listings import WalkScorer, score_listings
 from padestrian.validate_scoring import print_report, run_validation
 from padestrian.check_mapbox import check_mapbox_token
 from padestrian.config import listings_backend
@@ -24,6 +24,7 @@ from padestrian.listings import (
     listings_to_features,
     load_catalog,
     validate_catalog,
+    validate_listing,
 )
 from padestrian.fetch_groceries import export_groceries_geojson
 from padestrian.prune_kijiji import run_prune_kijiji
@@ -217,6 +218,26 @@ def cmd_validate_scoring(args: argparse.Namespace) -> int:
     return 0
 
 
+# This many new ads with none readable means Kijiji's ad page changed
+_MIN_ADS_TO_JUDGE_SCRAPE = 10
+
+
+def _score_new_listings(
+    listings: list[dict[str, object]], scorer: WalkScorer
+) -> list[dict[str, object]]:
+    """Drop invalid rows and score the rest, so nothing goes live unscored."""
+    ready: list[dict[str, object]] = []
+    for listing in listings:
+        errors = validate_listing(listing, len(ready))
+        if errors:
+            print(f"  skip    {listing.get('id')}  ({'; '.join(errors)})", file=sys.stderr)
+            continue
+        score = scorer.score(float(listing["lon"]), float(listing["lat"]))
+        scored_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        ready.append({**listing, **score, "scored_at": scored_at})
+    return ready
+
+
 def cmd_scrape_listings(args: argparse.Namespace) -> int:
     """Scrape Kijiji rentals and upsert new listings (Supabase or JSON)."""
     from padestrian.config import listings_backend as backend
@@ -224,6 +245,11 @@ def cmd_scrape_listings(args: argparse.Namespace) -> int:
     if backend() == "supabase":
         from padestrian.db import fetch_kijiji_ids, upsert_listings
 
+        try:
+            scorer = WalkScorer()
+        except FileNotFoundError as exc:
+            print(exc, file=sys.stderr)
+            return 1
         known_ids = fetch_kijiji_ids()
     else:
         existing_root: dict[str, object] = {}
@@ -250,6 +276,9 @@ def cmd_scrape_listings(args: argparse.Namespace) -> int:
         }
 
     discovered = scrape_kijiji_urls(args.pages)
+    if not discovered:
+        print("No ads found on Kijiji: blocked, or the search page changed.", file=sys.stderr)
+        return 1
     candidates: list[str] = []
     skipped_known = 0
     seen_new_ids: set[str] = set()
@@ -286,7 +315,12 @@ def cmd_scrape_listings(args: argparse.Namespace) -> int:
                 context.close()
                 browser.close()
 
+        if not scraped_new and len(candidates) >= _MIN_ADS_TO_JUDGE_SCRAPE:
+            print(f"None of {len(candidates)} new ads could be read.", file=sys.stderr)
+            return 1
+
     if backend() == "supabase":
+        scraped_new = _score_new_listings(scraped_new, scorer)
         if scraped_new:
             upsert_listings(scraped_new)
         print(f"Discovered URLs: {len(discovered)}")
@@ -603,7 +637,7 @@ def cmd_export_listings(args: argparse.Namespace) -> int:
 def cmd_prune_kijiji(args: argparse.Namespace) -> int:
     """Remove expired Kijiji ads from data/listings.json."""
     try:
-        run_prune_kijiji(
+        stats = run_prune_kijiji(
             dry_run=args.dry_run,
             delay=max(0.0, args.delay),
             max_attempts=max(1, args.retries),
@@ -611,6 +645,10 @@ def cmd_prune_kijiji(args: argparse.Namespace) -> int:
         )
     except ListingValidationError as exc:
         print(exc, file=sys.stderr)
+        return 1
+    verifiable = stats.checked - stats.skipped
+    if verifiable and stats.errors == verifiable:
+        print("No ad could be verified: Kijiji is blocking us or its pages changed.", file=sys.stderr)
         return 1
     return 0
 

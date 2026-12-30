@@ -6,7 +6,10 @@ on:
   workflow_dispatch:         # run manually from GitHub Actions tab anytime
 
 permissions:
-  contents: read
+  contents: write  # commits the refreshed fallback file
+
+concurrency:
+  group: refresh-listings
 
 jobs:
   refresh:
@@ -42,11 +45,11 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           LISTINGS_BACKEND: supabase
         run: |
-          python -m padestrian scrape-listings --append
           python -m padestrian prune-kijiji
+          python -m padestrian scrape-listings --append
           python -m padestrian backfill-bathrooms --fetch
-          python -m padestrian validate-listings
           python -m padestrian filter-listings
+          python -m padestrian validate-listings
           python -m padestrian export-listings --output public/data/listings-scored.geojson
 
       - name: Verify Supabase listing count
@@ -58,6 +61,23 @@ jobs:
           from padestrian.db import fetch_active_listings
           rows = fetch_active_listings()
           eligible = sum(1 for r in rows if r.get('eligible'))
-          print(f'active: {len(rows)}, eligible: {eligible}')
+          unscored = sum(1 for r in rows if r.get('near_grocery') is None)
+          print(f'active: {len(rows)}, eligible: {eligible}, unscored: {unscored}')
           assert len(rows) > 0, 'no active listings in Supabase'
+          assert unscored == 0, f'{unscored} active listings have no score'
           "
+
+      # Also counts as repo activity: GitHub pauses schedules after 60 days without any
+      - name: Commit fallback listings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Start from the latest commit, in case someone pushed during the run
+          cp public/data/listings-scored.geojson "$RUNNER_TEMP/"
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --hard FETCH_HEAD
+          cp "$RUNNER_TEMP/listings-scored.geojson" public/data/
+          git add public/data/listings-scored.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "refresh fallback listings"
+          git push origin "HEAD:$GITHUB_REF_NAME"

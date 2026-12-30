@@ -67,7 +67,7 @@ padestrian puts that in one place: hover a pin, see rent and address, know at a 
 - **Check an address** or **Locate me** on the map: Ottawa autocomplete or GPS, then the same color-coded pin and walkability badge as rentals (saved in your browser until you clear it)  
 - **Kijiji list** (chevron beside the layer toggle): browse all live ads, click to pan and open the listing card  
 - **Personal Kijiji import** — paste listing URLs under the expanded Kijiji list; saved on **this device only** (`localStorage`), not the public catalog  
-- **Automated listing refresh** via GitHub Actions every 4 days (scrape → prune dead ads → score → deploy); sidebar **last updated** badge reflects the latest run  
+- **Automated listing refresh** via GitHub Actions every 4 days (prune dead ads → scrape → score → deploy); sidebar **last updated** badge reflects the latest run  
 - **Local dev tools**: sidebar Kijiji refresh (prune / scrape) and owner CLI `import-kijiji --to-db` for the global catalog
 
 ---

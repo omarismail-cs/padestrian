@@ -17,7 +17,7 @@
     "geojson": "^0.5.0",
     "lucide-react": "^0.564.0",
     "mapbox-gl": "^3.24.0",
-    "next": "16.2.6",
+    "next": "16.5.3",
     "react": "^19",
     "react-dom": "^19",
     "react-map-gl": "^8.1.1",

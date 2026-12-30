@@ -136,6 +136,14 @@ function attributesMap(listing: Record<string, unknown>): Record<string, string>
   return out
 }
 
+/** Kijiji stores price.amount in cents; return whole dollars. */
+function apolloPriceText(listing: Record<string, unknown>): string | null {
+  const price = listing.price as { amount?: unknown } | null | undefined
+  const amount = price?.amount
+  if (typeof amount !== "number" || !Number.isFinite(amount) || amount <= 0) return null
+  return String(Math.round(amount / 100))
+}
+
 function listingFromApollo(apollo: Record<string, unknown>): Partial<KijijiRawListing> | null {
   for (const [key, value] of Object.entries(apollo)) {
     if (!key.startsWith("RealEstateListing:") || !value || typeof value !== "object") continue
@@ -159,10 +167,7 @@ function listingFromApollo(apollo: Record<string, unknown>): Partial<KijijiRawLi
     return {
       title: firstText(listing, "title", "name"),
       description: firstText(listing, "description"),
-      price_text:
-        firstText(listing, "price", "priceAmount", "priceRaw", "rentMonthly") ??
-        attrs.rent ??
-        null,
+      price_text: apolloPriceText(listing),
       bedrooms_text:
         attrs.bedrooms ?? firstText(listing, "bedrooms", "numberOfBedrooms", "bedroomsText"),
       bathrooms_text:

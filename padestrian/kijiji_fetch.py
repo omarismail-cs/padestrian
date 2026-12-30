@@ -91,6 +91,15 @@ def _attributes_map(listing: dict[str, Any]) -> dict[str, str]:
     return out
 
 
+def _apollo_price_text(listing: dict[str, Any]) -> str | None:
+    """Kijiji stores price.amount in cents; return whole dollars."""
+    price = listing.get("price")
+    amount = price.get("amount") if isinstance(price, dict) else None
+    if not isinstance(amount, (int, float)) or isinstance(amount, bool) or amount <= 0:
+        return None
+    return str(round(amount / 100))
+
+
 def _listing_from_apollo(apollo: dict[str, Any]) -> dict[str, Any] | None:
     for key, value in apollo.items():
         if not key.startswith("RealEstateListing:") or not isinstance(value, dict):
@@ -110,10 +119,7 @@ def _listing_from_apollo(apollo: dict[str, Any]) -> dict[str, Any] | None:
             or _first_text(listing, "bathrooms", "numberOfBathrooms", "bathroomsText")
         )
 
-        price_text = (
-            _first_text(listing, "price", "priceAmount", "priceRaw", "rentMonthly")
-            or attrs.get("rent")
-        )
+        price_text = _apollo_price_text(listing)
         location = listing.get("location")
         loc_address = (
             _first_text(location, "address", "name")

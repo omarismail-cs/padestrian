@@ -1571,6 +1571,34 @@
     },
     {
       "type": "Feature",
+      "id": "kijiji-1736391660",
+      "properties": {
+        "id": "kijiji-1736391660",
+        "title": "Apartment for Rent at 360 Laurier, 360 Laurier West",
+        "address": "360 Laurier Avenue West, Ottawa, Ontario K1P 1C8, Canada",
+        "rent_cad": 2249,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/apartment-for-rent-at-360-laurier-360-laurier-west/1736391660",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "zone",
+        "nearest_stop_m": 145
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.700437,
+          45.417708
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kijiji-1736799391",
       "properties": {
         "id": "kijiji-1736799391",
@@ -2607,6 +2635,34 @@
     },
     {
       "type": "Feature",
+      "id": "kijiji-1742564755",
+      "properties": {
+        "id": "kijiji-1742564755",
+        "title": "Pet-Friendly Three Bedroom Two Bath with In-suite Laundry for Re",
+        "address": "350 Bobolink Ridge, Stittsville, Ontario K2V 0W3, Canada",
+        "rent_cad": 2448,
+        "bedrooms": 3,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 2.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/pet-friendly-three-bedroom-two-bath-with-in-suite-laundry-for-re/1742564755",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 372
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.890128,
+          45.27166
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kijiji-1742617629",
       "properties": {
         "id": "kijiji-1742617629",
@@ -3167,6 +3223,34 @@
     },
     {
       "type": "Feature",
+      "id": "kijiji-1744496597",
+      "properties": {
+        "id": "kijiji-1744496597",
+        "title": "Charming studio/bachelor - heart of Elgin Street",
+        "address": "337 Elgin Street, Ottawa, Ontario K2P 1M5, Canada",
+        "rent_cad": 1550,
+        "bedrooms": 0,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/charming-studio-bachelor-heart-of-elgin-street/1744496597",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 34
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.688375,
+          45.415889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kijiji-1744507400",
       "properties": {
         "id": "kijiji-1744507400",
@@ -3587,62 +3671,6 @@
     },
     {
       "type": "Feature",
-      "id": "kijiji-1745595704",
-      "properties": {
-        "id": "kijiji-1745595704",
-        "title": "2 Bedroom available at 800 Eagleson Rd, Kanata",
-        "address": "800 Eagleson Road, Kanata, Ontario K2S 6P1, Canada",
-        "rent_cad": 2260,
-        "bedrooms": 2,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/2-bedroom-available-at-800-eagleson-rd-kanata/1745595704",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 54
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.863027,
-          45.277627
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745595715",
-      "properties": {
-        "id": "kijiji-1745595715",
-        "title": "Beaconwood Village Townhomes - Townhouse (4 bedroom) available a",
-        "address": "1998 Beaconwood Drive, Gloucester, Ontario K1J 8M4, Canada",
-        "rent_cad": 2985,
-        "bedrooms": 4,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/beaconwood-village-townhomes-townhouse-4-bedroom-available-a/1745595715",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 150
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.598068,
-          45.447295
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "kijiji-1745595771",
       "properties": {
         "id": "kijiji-1745595771",
@@ -3676,7 +3704,7 @@
         "id": "kijiji-1745597871",
         "title": "1 bedroom apartment for rent in Carlington",
         "address": "1176 Merivale Road, Ottawa, Ontario K1Z 6B7, Canada",
-        "rent_cad": 1500,
+        "rent_cad": 1485,
         "bedrooms": 1,
         "neighborhood": "",
         "source": "kijiji",
@@ -3694,90 +3722,6 @@
         "coordinates": [
           -75.733011,
           45.373693
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745612886",
-      "properties": {
-        "id": "kijiji-1745612886",
-        "title": "Studio Apartment for Rent - 3360 Paul Anka Drive",
-        "address": "3360 Paul Anka Drive, Ottawa, Ontario K1V 9S2, Canada",
-        "rent_cad": 1449,
-        "bedrooms": 0,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/studio-apartment-for-rent-3360-paul-anka-drive/1745612886",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 62
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.674886,
-          45.349962
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745633068",
-      "properties": {
-        "id": "kijiji-1745633068",
-        "title": "1 Bedroom Apartment for Rent - 2880 Carling Avenue",
-        "address": "2880 Carling Avenue, Ottawa, Ontario K2B 8N9, Canada",
-        "rent_cad": 1549,
-        "bedrooms": 1,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/1-bedroom-apartment-for-rent-2880-carling-avenue/1745633068",
-        "near_grocery": false,
-        "near_transit": true,
-        "eligible": false,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 114
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.798915,
-          45.357309
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745633069",
-      "properties": {
-        "id": "kijiji-1745633069",
-        "title": "1 Bedroom Apartment for Rent - 1971 ST. LAURENT BLVD",
-        "address": "1971 St-Laurent Boulevard, Ottawa, Ontario K1G 3P8, Canada",
-        "rent_cad": 1549,
-        "bedrooms": 1,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/1-bedroom-apartment-for-rent-1971-st-laurent-blvd/1745633069",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 86
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.621511,
-          45.398109
         ]
       }
     },
@@ -3834,90 +3778,6 @@
         "coordinates": [
           -75.713967,
           45.398739
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745697250",
-      "properties": {
-        "id": "kijiji-1745697250",
-        "title": "Studio Apartment for Rent - 2181 Navaho Drive",
-        "address": "2181 Navaho Drive, Ottawa, Ontario K2C 3K3, Canada",
-        "rent_cad": 1525,
-        "bedrooms": 0,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/studio-apartment-for-rent-2181-navaho-drive/1745697250",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 247
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.757653,
-          45.356176
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745730236",
-      "properties": {
-        "id": "kijiji-1745730236",
-        "title": "Welcome to MacConnor Apartments – Massive 2 bedroom",
-        "address": "331 MacLaren Street, Ottawa, Ontario K2P 0M4, Canada",
-        "rent_cad": 2150,
-        "bedrooms": 2,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/welcome-to-macconnor-apartments-massive-2-bedroom/1745730236",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "zone",
-        "nearest_stop_m": 151
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.69433,
-          45.415579
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "kijiji-1745734364",
-      "properties": {
-        "id": "kijiji-1745734364",
-        "title": "1 Bed Centretown! Golden Triangle/Elgin/Bank/Downtown",
-        "address": "163 MacLaren Street, Ottawa, Ontario K2P 2G4, Canada",
-        "rent_cad": 1695,
-        "bedrooms": 1,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/1-bed-centretown-golden-triangle-elgin-bank-downtown/1745734364",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "zone",
-        "nearest_stop_m": 88
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.689422,
-          45.417612
         ]
       }
     },
@@ -4231,34 +4091,6 @@
     },
     {
       "type": "Feature",
-      "id": "kijiji-1746047164",
-      "properties": {
-        "id": "kijiji-1746047164",
-        "title": "1 Bedroom, 1 Bathroom Unit - Available February 1st, 2027",
-        "address": "150 Queen Elizabeth Driveway, Ottawa, Ontario K2P 1E7, Canada",
-        "rent_cad": 1549,
-        "bedrooms": 1,
-        "neighborhood": "",
-        "source": "kijiji",
-        "bathrooms": 1.0,
-        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/1-bedroom-1-bathroom-unit-available-february-1st-2027/1746047164",
-        "near_grocery": true,
-        "near_transit": true,
-        "eligible": true,
-        "walk_minutes": 10.0,
-        "transit_via": "nearest_stop",
-        "nearest_stop_m": 157
-      },
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -75.684414,
-          45.413117
-        ]
-      }
-    },
-    {
-      "type": "Feature",
       "id": "kijiji-1746169706",
       "properties": {
         "id": "kijiji-1746169706",
@@ -4394,6 +4226,34 @@
         "coordinates": [
           -75.682138,
           45.425895
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1746169731",
+      "properties": {
+        "id": "kijiji-1746169731",
+        "title": "61 McEwen: Apartment for rent in Lincoln Heights",
+        "address": "61 McEwen Avenue, Ottawa, Ontario K2B 5L3, Canada",
+        "rent_cad": 1739,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/61-mcewen:-apartment-for-rent-in-lincoln-heights/1746169731",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "zone",
+        "nearest_stop_m": 26
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.782608,
+          45.371972
         ]
       }
     },
@@ -4763,6 +4623,34 @@
     },
     {
       "type": "Feature",
+      "id": "kijiji-1746883133",
+      "properties": {
+        "id": "kijiji-1746883133",
+        "title": "Beautiful 3-Bedroom Townhouse for Rent in Stittsville/",
+        "address": "191 Harmattan Avenue, Stittsville, Ontario K2S 2R3, Canada",
+        "rent_cad": 2460,
+        "bedrooms": 3,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 2.5,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/beautiful-3-bedroom-townhouse-for-rent-in-stittsville/1746883133",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 362
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.916421,
+          45.290626
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kijiji-1746954417",
       "properties": {
         "id": "kijiji-1746954417",
@@ -4796,7 +4684,7 @@
         "id": "kijiji-1746954420",
         "title": "2357 DEMPSEY AVENUE Ottawa, Ontario",
         "address": "2357 Dempsey Avenue, Ottawa, Ontario K2C 1M1, Canada",
-        "rent_cad": 3150,
+        "rent_cad": 2900,
         "bedrooms": 3,
         "neighborhood": "",
         "source": "kijiji",
@@ -5020,7 +4908,7 @@
         "id": "kijiji-1747030864",
         "title": "February Move-in 2 Bedroom - Starting at $1,799",
         "address": "2201 Riverside Drive, Ottawa, Ontario K1H 8K9, Canada",
-        "rent_cad": 1799,
+        "rent_cad": 1679,
         "bedrooms": 2,
         "neighborhood": "",
         "source": "kijiji",
@@ -5351,6 +5239,34 @@
     },
     {
       "type": "Feature",
+      "id": "kijiji-1747060311",
+      "properties": {
+        "id": "kijiji-1747060311",
+        "title": "12 Jolliet",
+        "address": "12 Jolliet Avenue, Ottawa, Ontario K1L 5H5, Canada",
+        "rent_cad": 2260,
+        "bedrooms": 2,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 2.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/12-jolliet/1747060311",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 68
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.669675,
+          45.443501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kijiji-1747060316",
       "properties": {
         "id": "kijiji-1747060316",
@@ -5407,6 +5323,62 @@
     },
     {
       "type": "Feature",
+      "id": "kijiji-1747060331",
+      "properties": {
+        "id": "kijiji-1747060331",
+        "title": "12 Jolliet",
+        "address": "12 Jolliet Avenue, Ottawa, Ontario K1L 5H5, Canada",
+        "rent_cad": 2195,
+        "bedrooms": 2,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 2.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/12-jolliet/1747060331",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 68
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.669675,
+          45.443501
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1747060373",
+      "properties": {
+        "id": "kijiji-1747060373",
+        "title": "320 Perrier Avenue",
+        "address": "320 Perrier Avenue, Vanier, Ontario K1L 5C7, Canada",
+        "rent_cad": 1795,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/320-perrier-avenue/1747060373",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 149
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.658762,
+          45.442822
+        ]
+      }
+    },
+    {
+      "type": "Feature",
       "id": "kijiji-1747060389",
       "properties": {
         "id": "kijiji-1747060389",
@@ -5418,6 +5390,62 @@
         "source": "kijiji",
         "bathrooms": 1.0,
         "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/large-furnished-private-room-with-private-washroom-sandy-hill/1747060389",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "zone",
+        "nearest_stop_m": 191
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.679055,
+          45.424476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1747060660",
+      "properties": {
+        "id": "kijiji-1747060660",
+        "title": "4 Monk Street",
+        "address": "4 Monk Street, Ottawa, Ontario K1S 3Y6, Canada",
+        "rent_cad": 1795,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/4-monk-street/1747060660",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 85
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.688335,
+          45.401064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1747060695",
+      "properties": {
+        "id": "kijiji-1747060695",
+        "title": "September 2027: furnished private room near uOttawa - $1,350, fi",
+        "address": "150 Osgoode Street, Ottawa, Ontario K1N 6S6, Canada",
+        "rent_cad": 1350,
+        "bedrooms": 0,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/september-2027:-furnished-private-room-near-uottawa-1-350-fi/1747060695",
         "near_grocery": true,
         "near_transit": true,
         "eligible": true,
@@ -5458,6 +5486,34 @@
         "coordinates": [
           -75.679055,
           45.424476
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1747060706",
+      "properties": {
+        "id": "kijiji-1747060706",
+        "title": "Furnished 1-Bedroom in the ByWard Market – $1,900 All-Inclusive",
+        "address": "184 Murray Street, Ottawa, Ontario K1N 5M8, Canada",
+        "rent_cad": 1900,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/furnished-1-bedroom-in-the-byward-market-1-900-all-inclusive/1747060706",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 89
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.690292,
+          45.430815
         ]
       }
     },
@@ -6328,13 +6384,153 @@
           45.250211
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1748062535",
+      "properties": {
+        "id": "kijiji-1748062535",
+        "title": "3 Beds 2.5 Baths Townhouse",
+        "address": "59 Robusta Lane, Nepean, Ontario K2J 6Y7, Canada",
+        "rent_cad": 2750,
+        "bedrooms": 3,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 2.5,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/3-beds-2-5-baths-townhouse/1748062535",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 380
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.746225,
+          45.261502
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1748133548",
+      "properties": {
+        "id": "kijiji-1748133548",
+        "title": "2 Bedroom Apartment for Rent - 3528-3532, 3550 & 3590 Downpatric",
+        "address": "3590 Downpatrick Road, Gloucester, Ontario K1V 8T4, Canada",
+        "rent_cad": 1825,
+        "bedrooms": 2,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/2-bedroom-apartment-for-rent-3528-3532-3550-3590-downpatric/1748133548",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.662428,
+          45.34483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1748133549",
+      "properties": {
+        "id": "kijiji-1748133549",
+        "title": "Studio Apartment for Rent - 2181 Navaho Drive",
+        "address": "2181 Navaho Drive, Ottawa, Ontario K2C 3K3, Canada",
+        "rent_cad": 1525,
+        "bedrooms": 0,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/studio-apartment-for-rent-2181-navaho-drive/1748133549",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 247
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.757653,
+          45.356176
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1748133554",
+      "properties": {
+        "id": "kijiji-1748133554",
+        "title": "1 Bedroom Apartment for Rent - 2880 Carling Avenue",
+        "address": "2880 Carling Avenue, Ottawa, Ontario K2B 8N9, Canada",
+        "rent_cad": 1599,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/1-bedroom-apartment-for-rent-2880-carling-avenue/1748133554",
+        "near_grocery": false,
+        "near_transit": true,
+        "eligible": false,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 114
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.798915,
+          45.357309
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kijiji-1748134777",
+      "properties": {
+        "id": "kijiji-1748134777",
+        "title": "Ottawa Centretown – 1 Bdrm Apt +Balcony/Deck/AirCon/Laundry",
+        "address": "157 James Street, Ottawa, Ontario K1R 5M4, Canada",
+        "rent_cad": 2200,
+        "bedrooms": 1,
+        "neighborhood": "",
+        "source": "kijiji",
+        "bathrooms": 1.0,
+        "url": "https://www.kijiji.ca/v-apartments-condos/ottawa/ottawa-centretown-1-bdrm-apt-balcony-deck-aircon-laundry/1748134777",
+        "near_grocery": true,
+        "near_transit": true,
+        "eligible": true,
+        "walk_minutes": 10.0,
+        "transit_via": "nearest_stop",
+        "nearest_stop_m": 197
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.699972,
+          45.411474
+        ]
+      }
     }
   ],
   "city": "Ottawa, ON",
   "source": "supabase",
-  "listingCount": 226,
+  "listingCount": 233,
   "generator": "padestrian export-listings",
-  "generated_at": "2026-12-30T18:52:07+00:00",
-  "total": 226,
-  "eligible": 152
+  "generated_at": "2027-01-01T20:45:03+00:00",
+  "total": 233,
+  "eligible": 153
 }
